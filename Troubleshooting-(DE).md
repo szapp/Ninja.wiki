@@ -1,3 +1,5 @@
+<div align="right"><table><td><a href="Installation-(EN)#wiki-wrapper">Show this page in English <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png" /></a></td></table></div>
+
 Wenn ein Patch nicht richtig zu funktionieren scheint, kann das an Inkompatibilitäten liegen. Wenn Laden des Spiels möglich ist, sollte zuerst überprüft werden, ob Ninja aktiv ist (siehe [Kontrollieren, ob Ninja Aktiviert ist](#kontrollieren-ob-ninja-aktiviert-ist)) und ob der Patch geladen ist (siehe [Kontrollieren, ob ein Patch Geladen ist](#kontrollieren-ob-ein-patch-geladen-ist)).
 
 Falls das Spiel aber zuvor crasht oder sich einfach schließt, kann das Programm zSpy.exe (normalerweise in `[GothicOrdner]\_work\Tools\zSpy\` oder `[GothicOrdner]\System\` zu finden) vor dem Spielstart gestartet werden. Unter *Options → Logging* müssen alle Häkchen bei Categories gesetzt sein (Information, Warnings, Faults, Critical Errors).
