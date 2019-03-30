@@ -1,5 +1,5 @@
 [[Introduction|Introduction#wiki-wrapper]]  
- &nbsp; &nbsp; [[Virtual Disk File System (VDFS)|Introduction#virtual-disk-file-system-vdfs]]  
+ &nbsp; &nbsp; [[Virtual Disk File System|Introduction#virtual-disk-file-system-vdfs]]  
  &nbsp; &nbsp; [[Formats|Introduction#formats]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Single File Formats|Introduction#single-file-formats]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Collected File Formats|Introduction#collected-file-formats]]  
