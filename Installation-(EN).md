@@ -1,4 +1,4 @@
-<div align="right"><table><td><a href="Installation-(DE)#wiki-wrapper">Show this page in German <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" /></a></td></table></div>
+<div align="right"><table><td><a href="Installation-(DE)#wiki-wrapper">Show this page in German <img src="media/flagDE.png" /></a></td></table></div>
 
 Ninja is available for download [here](../releases/latest). This is the only official download link that always offers the latest version. To verify, the checksums are provided in [[Checksums|Checksums#wiki-wrapper]].
 

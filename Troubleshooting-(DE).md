@@ -1,4 +1,4 @@
-<div align="right"><table><td><a href="Troubleshooting-(EN)#wiki-wrapper">Show this page in English <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png" /></a></td></table></div>
+<div align="right"><table><td><a href="Troubleshooting-(EN)#wiki-wrapper">Show this page in English <img src="media/flagEN.png" /></a></td></table></div>
 
 Wenn ein Patch nicht richtig zu funktionieren scheint, kann das an Inkompatibilitäten liegen. Wenn Laden des Spiels möglich ist, sollte zuerst überprüft werden, ob Ninja aktiv ist (siehe [Kontrollieren, ob Ninja Aktiviert ist](#kontrollieren-ob-ninja-aktiviert-ist)) und ob der Patch geladen ist (siehe [Kontrollieren, ob ein Patch Geladen ist](#kontrollieren-ob-ein-patch-geladen-ist)).
 
