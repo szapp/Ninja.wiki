@@ -1,4 +1,4 @@
-<div align="right"><table><td><a href="Installation-(DE)#wiki-wrapper">Show this page in German <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" /></a></td></table></div>
+<div align="right"><table><td><a href="Troubleshooting-(DE)#wiki-wrapper">Show this page in German <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" /></a></td></table></div>
 
 If a patch does not seem to work properly, this might be due to incompatibilities. If you can manage to get into the game, first try to confirm that Ninja is active (see [Confirm That Ninja is Active](#confirm-that-ninja-is-active)) and if the patch is loaded (see [Confirm That a Patch is Loaded](#confirm-that-a-patch-is-loaded)).
 
