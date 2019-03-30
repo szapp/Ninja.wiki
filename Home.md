@@ -1,1 +1,64 @@
-Welcome to the Ninja wiki!
+<div align="center">
+
+# Ninja  
+Ninja introduces the possibility of true modular modifications for the  
+video games Gothic and Gothic 2 Night of the Raven.
+
+This documentation is written primarily for patch developers.  
+Relevant chapters for players can be found [[here|For-Players]].  
+&nbsp;</div>
+
+<div align="center">
+<table width="100%">
+<td align="left">
+
+[[Introduction|Introduction#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Virtual Disk File System (VDFS)|Introduction#virtual-disk-file-system-vdfs]]  
+ &nbsp; &nbsp; [[Formats|Introduction#formats]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Single File Formats|Introduction#single-file-formats]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Collected File Formats|Introduction#collected-file-formats]]  
+ &nbsp; &nbsp; [[Limitations to Overcome|Introduction#limitations-to-overcome]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Scripts|Introduction#scripts]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Animations|Introduction#animations]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]  
+[[Solution|Solution#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Implementation|Solution#implementation]]  
+ &nbsp; &nbsp; [[Patch Structure|Solution#patch-structure]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
+ &nbsp; &nbsp; [[Batch Script|Solution#batch-script]]  
+ &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]  
+[[Inject Changes|Inject-Changes#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Daedalus Scripts|Inject-Changes#daedalus-scripts]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Overwriting Symbols|Inject-Changes#overwriting-symbols]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Naming Conventions|Inject-Changes#naming-conventions]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Preserved Symbols|Inject-Changes#preserved-symbols]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Content Initialization Functions|Inject-Changes#content-initialization-functions]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Init_Global|Inject-Changes#init_global]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Menu Creation|Inject-Changes#menu-creation]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Ikarus and LeGo|Inject-Changes#ikarus-and-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Initializing LeGo|Inject-Changes#initializing-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Modifications to LeGo|Inject-Changes#modifications-to-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Daedalus Hooks|Inject-Changes#daedalus-hooks]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Inserting NPC|Inject-Changes#inserting-npc]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Disallow Saving|Inject-Changes#disallow-saving]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Further Information|Inject-Changes#further-information]]  
+ &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
+ &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]  
+[[Other Mechanics|Other-Mechanics#wiki-wrapper]]  
+[[Debugging|Debugging#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Console|Debugging#Console]]  
+ &nbsp; &nbsp; [[Logging|Debugging#Logging]]  
+[[Installation (EN)|Installation-(EN)#wiki-wrapper]] [[(DE)|Installation-(DE)#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Requirements (EN)|Installation-(EN)#requirements]] [[(DE)|Installation-(DE)#anforderungen]]  
+ &nbsp; &nbsp; [[Instructions (EN)|Installation-(EN)#installation-instructions]] [[(DE)|Installation-(DE)#installationsanleitung]]  
+[[Troubleshooting (EN)|Troubleshooting-(EN)#wiki-wrapper]] [[(DE)|Troubleshooting-(DE)#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Is Ninja Active (EN)|Troubleshooting-(EN)#confirm-that-ninja-is-active]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist]]  
+ &nbsp; &nbsp; [[Is Patch Loaded (EN)|Troubleshooting-(EN)#confirm-that-a-patch-is-loaded]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist]]  
+[Download](../releases/latest)  
+[[Checksums|Checksums#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Setup|Checksums#setup]]  
+ &nbsp; &nbsp; [[In-Game|Checksums#in-game]]  
+[[Changelog|Changelog#wiki-wrapper]]  
+[[Acknowledgements|Acknowledgements#wiki-wrapper]]  
+[[Contact and Discussion|Contact-and-Discussion#wiki-wrapper]]</td></table></div>
