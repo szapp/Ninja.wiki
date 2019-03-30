@@ -1,0 +1,337 @@
+The three types of resources – scripts, animations and output units – differ in their data representation and are completely independent. A patch may, for example, perform changes on the scripts but leave animations and output units untouched. For Ninja to detect what changes should be applied, they are expected in certain format and with specific file names in the virtual directory `\Ninja\PatchName\`. Any further files that these files refer to may be placed into subdirectories. These details are explained in the sections below.
+
+&nbsp;  
+<table><td>
+
+**Contents**  
+
+**[Daedalus Scripts](#daedalus-scripts)**  
+&nbsp;&nbsp;&nbsp;&nbsp;[Overwriting Symbols](#overwriting-symbols)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Naming Conventions](#naming-conventions)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Preserved Symbols](#preserved-symbols)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Content Initialization Functions](#content-initialization-functions)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Init_Global](#init_global)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Menu Creation](#menu-creation)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Ikarus and LeGo](#ikarus-and-lego)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Initializing LeGo](#initializing-lego)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Modifications to LeGo](#modifications-to-lego)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Daedalus Hooks](#daedalus-hooks)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Inserting NPC](#inserting-npc)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Disallow Saving](#disallow-saving)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Further Information](#further-information)  
+**[Animations and Armor](#animations-and-armor)**  
+**[Output Units](#output-units)**</td></table>
+
+&nbsp;  
+
+# Daedalus Scripts
+
+Modifying the Daedalus scripts with a patch is a very powerful feature. The scripts in Gothic are divided into 
+different categories, each with their own parser. Likewise they are treated independently by Ninja. Nevertheless, they are injected based on the same principles. After Gothic has loaded the respective scripts from the game or mod (i.e. the DAT file) Ninja looks for a corresponding file for each patch. If found it is parsed immediately after the DAT file. For multiple patches they are parsed in ascending order of their timestamps.
+
+Parser      | DAT File       | Expected File Path (Ninja) | Gothic 1 | Gothic 2 | Both
+----------- | -------------- | -------------------------- | -------- | -------- | ----
+Content     | Gothic.dat     | \Ninja\PatchName\Content   | _G1.src  | _G2.src  | -
+Menu        | Menu.dat       | \Ninja\PatchName\Menu      | _G1.src  | _G2.src  | .src
+Particle FX | ParticleFX.dat | \Ninja\PatchName\PFX       | _G1.src  | _G2.src  | .src
+Sound FX    | SFX.dat        | \Ninja\PatchName\SFX       | _G1.src  | _G2.src  | .src
+Visual FX   | VisualFX.dat   | \Ninja\PatchName\VFX       | _G1.src  | _G2.src  | .src
+Camera      | Camera.dat     | \Ninja\PatchName\Camera    | _G1.src  | _G2.src  | .src
+Fight AI    | Fight.dat      | \Ninja\PatchName\Fight     | _G1.src  | _G2.src  | .src
+
+The source files work the same way as usual: They list the D files or further SRC files to be parsed with relative paths. However, Ninja does not allow the use of wildcards (? and *) and all consecutive files have to be listed explicitly.
+
+As mentioned previously ([[Inter-Game Compatibilty|Solution#inter-game-compatibility]]), there can be separate files for both games indicated by their file name postfix. A need for this postfix is enforced for the content scripts, i.e. the only valid content sources files are `\Ninja\PatchName\Content_G1.src` and `\Ninja\PatchName\Content_G2.src`.
+
+Daedalus symbol indices of patches shift around if the player loads or unloads different patches between saving and loading. Since DAT files are always loaded into the symbol table first, this only affects the symbols introduced by patches, not those of the underlying game or mod. Under normal circumstances this is not an issue. It should be kept in mind not to save symbol indices in variables, but to always refer to symbols by their name.
+
+## Overwriting Symbols
+
+Simply parsing the scripts on top of prior loaded DAT files would only allow to add *new* content, but not modifying existing content. It would also not allow re-adding already existing content (e.g. "Error: Redefined identifier"). While this may seem like a reasonable limitation, it gets problematic when depending on necessary elements that are already present in some mods but not in others (e.g. Ikarus). To make patches work irrespective of the underlying mod, they are allowed to overwrite any existing Daedalus symbol. The different symbol types are treated as follows.
+
+Integer and string constants and variables are replaced. Existing functions are rewritten at a new position in the code stack. The code at their old position is changed to jump to the new position. This is comparable to how Ikarus replaces functions. Classes, prototypes and instances are merged. This means their variables can be changed and they may be extended, but not shrunk. Ninja does not only overwrite the content of a symbol of the same name, but also its properties including its type, number of elements (constants/variables), number of parameters (functions) and so on. Changing the type of an existing symbol will cause issues, as well as increasing the number of function parameters. This is circumvented as described below in [Naming Conventions](#naming-conventions).
+
+While overwriting symbols enables to re-add elements that may or may not be already in the mod, this also opens up possibilities to overwrite and to change content. Nevertheless, overwriting Daedalus symbols and their properties should be done carefully and sparingly. As an example, overwriting the `Init_Global` (in order to initialize something) would remove any initialization that the underlying mod might have made. Similarly, overwriting the main menu to add one new menu entry would cause any existing, modified menu entries of the mod to get lost. How to implement such changes in a safe way instead is explained below in [Content Initialization Functions](#content-initialization-functions).
+
+### Naming Conventions
+
+To prevent the unintentional overwriting of Daedalus symbols, a patch should avoid common symbol names (e.g. `Var1` or `a`, `b`, `c`) and instead choose patch specific names. Patches should adhere to the following naming convention of its symbols. (This includes variables, constants, classes, prototypes, instances and functions.)
+
+```D
+Ninja_PatchName_VariableName
+```
+
+### Preserved Symbols
+
+Some symbols will not be overwritten. This includes empty functions and a set of selected symbols that would jeopardize the functionality of the underlying mod. A list of these symbols can be found [here](../blob/master/src/data/symbols.asm#L5-L999). If a patch, however, relies on changing them, this can be done subsequently by setting them from inside a function. Preserved functions can, in turn, be hooked. For more details, see [Daedalus Hooks](#daedalus-hooks) below.
+
+## Content Initialization Functions
+
+In order to not only add, but to also change existing content (without replacing it completely), or to trigger, call and use these alterations, there are two initialization functions. These are new, patch-specific functions that are called from Ninja. Each patch can – but does not have to – provide either one or both of these functions and they will be called for all patches in order of their timestamps.
+
+### Init_Global
+
+One initialization function is for the content scripts. It is called every time directly after `Init_Global` and serves as a patch specific equivalent. The expected function signature is
+
+```D
+func void Ninja_PatchName_Init()
+```
+
+Since there is no `Init_Global` in Gothic 1, there the content initialization function is called after the respective `Init_[World]`. This function may serve to initialized Ikarus and LeGo. How to properly initialize LeGo in a patch is described below in [Initializing LeGo](#initializing-lego).
+
+### Menu Creation
+
+A second function is called every time a menu is created, that is, every time when it is opened. It can be used to manipulate the respective menu, e.g. to add a new entry. Additionally, because it is also called just before entering the main menu on game start, it can be used to perform initializations that have to happen before the very first loading or a new game. The expected function signature is
+
+```D
+func void Ninja_PatchName_Menu(var int menuPtr)
+```
+
+where `menuPtr` is a zCMenu pointer to the menu that is being opened. An example on how to use this function to add a new menu entry is supplied below.
+
+```D
+/*
+ * Create menu item from script instance name
+ */
+func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
+    const int zCMenuItem__Create_G1 = 5052784; //0x4D1970
+    const int zCMenuItem__Create_G2 = 5105600; //0x4DE7C0
+
+    var int strPtr; strPtr = _@s(scriptName);
+
+    const int call = 0;
+    if (CALL_Begin(call)) {
+        CALL_PtrParam(_@(strPtr));
+        CALL_PutRetValTo(_@(ret));
+        CALL__cdecl(MEMINT_SwitchG1G2(zCMenuItem__Create_G1,
+                                      zCMenuItem__Create_G2));
+        call = CALL_End();
+    };
+
+    var int ret;
+    return +ret;
+};
+
+// ...
+
+/*
+ * Menu initialization function called by Ninja every time a menu is opened
+ */
+func void Ninja_[PatchName]_Menu(var int menuPtr) {
+    MEM_InitAll();
+
+    // Get menu and menu item list, corresponds to C_MENU_DEF.items[]
+    var zCMenu menu; menu = _^(menuPtr);
+    var int items; items = _@(menu.m_listItems_array);
+
+    // Modify each menu by its name
+    if (Hlp_StrCmp(menu.name, "MENU_OPT_GAME")) {
+
+        // New menu instances
+        var string itm1Str; itm1Str = "MENUITEM_NINJA_[PATCHNAME]_INST";
+        var string itm2Str; itm2Str = "MENUITEM_NINJA_[PATCHNAME]_CHOICE";
+
+        // Get bottom most menu item and new menu items
+        var int itmL; itmL = MEM_ArrayPop(items); // Typically "BACK"
+        var int itm1; itm1 = MEM_GetMenuItemByString(itm1Str);
+        var int itm2; itm2 = MEM_GetMenuItemByString(itm2Str);
+
+        // If the new ones do not exist yet, create them the first time
+        if (!itm1) {
+            itm1 = Ninja_[PatchName]_CreateMenuItem(itm1Str);
+            itm2 = Ninja_[PatchName]_CreateMenuItem(itm2Str);
+
+            // Also adjust vertical positions of the menu items
+            var zCMenuItem itm;
+            itm = _^(itmL);
+            var int y; y = itm.m_parPosY;
+            itm.m_parPosY = y+300; // Move bottom item down
+
+            itm = _^(itm1);
+            itm.m_parPosY = y-250; // Move new item 1 up
+
+            itm = _^(itm2);
+            itm.m_parPosY = y-130; // Move new item 2 up
+        };
+
+        // (Re-)insert the menu items in the correct order
+        MEM_ArrayInsert(items, itm1);
+        MEM_ArrayInsert(items, itm2);
+        MEM_ArrayInsert(items, itmL);
+    };
+
+    /* Modify other menus as well:
+     .. else if (Hlp_StrCmp(menu.name, "XXXX")) {
+
+        // ...
+
+    }; */
+};
+```
+
+## Ikarus and LeGo
+
+The script extensions Ikarus and LeGo are handy if not necessary for most patches. Since LeGo is under active development, using it in a patch poses a severe risk of incompatibility to other patches and the underlying mod. A mod that contains a newer version than that of the patch would cause issues, because the older version from the patch would overwrite the newer version of the mod. To prevent such incompatibilities, Ninja not only compares and verifies the versions, but also ships with always the latest versions of both Ikarus and LeGo. These versions are also adjusted to work better with patches, as described below in [Modifications to LeGo](#modifications-to-lego).
+
+This should, however, not be misunderstood: Ninja merely supplies these scripts, but does not apply them. Only if a patch requires Ikarus or LeGo, they will be parsed. Without any patch active, Ninja does not perform any changes by itself.
+
+To enforce this compatibility, patches are consequently forbidden from containing Ikarus and LeGo themselves. To use these script packages, their names merely have to be added to the content source file (`Content_G1.src` and/or `Content_G2.src`) like so:
+
+```
+Ikarus
+LeGo
+
+// any other files
+```
+
+### Initializing LeGo
+
+The packages offered by LeGo require prior and continuous (i.e. on every loading) initialization. Since subsequent calls to `LeGo_Init` are ignored or may even do harm, Ninja supplies a wrapper function that merges prior initialization with new initializations of packages. If it is necessary, this function should be called from the [Content Initialization Functions](#content-initialization-functions), see above.
+
+```D
+LeGo_MergeFlags(var int flags)
+```
+
+Its usage is equivalent to `LeGo_Init`. Forbidden flags are `LeGo_All`, as a patch should only initialize what it really needs, and `LeGo_Bloodsplats`, because it would remain active in game saves even after removal of the patch.
+
+### Modifications to LeGo
+
+The saving of PermMem handles is slightly modified. Handles that involve patch-specific symbols are skipped on saving. More specifically, this means that any PermMem handle created by a patch, will not be stored in the game save. This ensures that game saves continue to be usable after a patch has been removed. For the creation of a patch this means to keep in mind that all created handles (e.g. FrameFunctions, Anim8, etc.) are non-persistent over game saves.
+
+Since patch-specific FrameFunctions must therefore be re-introduced on every initialization, they have been altered to work without handles, should they be registered from or pointing to a patch-specific function, to prevent unnecessary handle counter increase. In that case, their life is limited by each LeGo initialization.
+
+This solution, as well as it might work, should be regarded as a compromise. FrameFunctions as well as any other handle-dependent feature should be used sparingly if not omitted wherever possible. 
+
+## Daedalus Hooks
+
+As described above in [Preserved Symbols](#preserved-symbols), Ninja does not allow to overwrite specific functions. It is encouraged to hook before or after these functions instead to preserve their original functionality. LeGo offers documentation on how to register such hooks [here](https://lego.worldofplayers.de/?HookDaedalus) and [here](https://lego.worldofplayers.de/?Beispiele_HookDaedalus). Using the string-parameter function is recommended to prevent an error if the original function does not exist, e.g.
+
+```D
+HookDaedalusFuncS("function", "Ninja_PatchName_function");
+```
+
+## Inserting NPC
+
+NPC that are stored in a game save but do not exist in the scripts when loading cause the game to crash. To prevent this from happening when removing a patch from the game that inserted an NPC, Ninja does by default not archive any NPC of a patch-specific instance. More technically, when an NPC that is defined by a patch is inserted, Ninja will flag it as `dontWriteIntoArchive`. A patch must therefore deal with the non-persistence of NPC.
+
+Nevertheless, depending on the type of patch, this flag may be removed to add the NPC to the game save. An example might be a patch introducing a new story line with new characters and quests. Removal of the patch is will still be possible without compromising the game save, as described in [[Other Mechanics|Other-Mechanics#wiki-wrapper]]. The flag is therefore just an additional cautionary measure by Ninja.
+
+## Disallow Saving
+
+More elaborate patches might add a new world or similar. It should be noted that in such cases game saves will no longer work when removing the patch. This is due to the game loading a world that will then no longer exist. These aspects should always be kept in mind and the developer of the patch is expected to extend a lot of foresight about all the changes they introduce.
+
+If the gameplay that takes place in the new world is expected to be rather short, the developer could include the [EnforceSavingPolicy](https://forum.worldofplayers.de/forum/threads/?p=12449815) script to prevent the player from creating game saves during that portion of the game. Some of its functions are included in the preserved symbols list, and should be hooked instead, see [Preserved Symbols](#preserved-symbols) and [Daedalus Hooks](#daedalus-hooks).
+
+Alternatively, or if the period in the new world is expected to be longer resulting in a complete new story line, the patch should be advertised as such and educate the player thoroughly that removal of the patch is not possible once added.
+
+## Further Information
+
+It is very important to mention that a patch should never presuppose any, not even the most commonly used, variables (or symbols in general). A good example is AI variables of NPC. These are present in the original games and will mostly be used in the same way in mods. This assumption is simply too weak. Mods can and will rename and repurpose those variables, as well as any other symbol, of the original scripts. Every time a patch references a symbol that "should" exist in the mod, it is always better to refer to it only by its name in a string (to prevent parser errors, i.e. "Unknown Identifier") and check for its existence with the Ikarus function `MEM_FindParserSymbol`. If confirmed, its content can be read from `zCPar_Symbol.content` and if not, a default value should be readily available.
+
+```D
+var int value;
+if (MEM_FindParserSymbol("Variable")) {
+    var zCPar_Symbol symb; symb = _^(MEM_GetSymbol("Variable"));
+    value = symb.content;
+} else {
+    value = 10; // Default value if the variable does not exist
+};
+```
+
+As well as patches are inter-game compatible, they can also be easily designed to be multi-lingual, which is highly encouraged. This involves strings in content and menu scripts only. String constants can be adjusted according to language with suitable if-conditions in the initialization function, see [Content Initialization Functions](#content-initialization-functions). This may look like this.
+
+```D
+/*
+ * Guess localization (0 = EN, 1 = DE, 2 = PL, 3 = RU)
+ */
+func int Ninja_[PatchName]_GuessLocalization() { // Adjust the name!
+    var int pan; pan = MEM_GetSymbol("MOBNAME_PAN");
+    if (pan) {
+        var zCPar_Symbol panSymb; panSymb = _^(pan);
+        var string panName; panName = MEM_ReadString(panSymb.content);
+        if (Hlp_StrCmp(panName, "Pfanne")) { // DE
+            return 1;
+        } else if (Hlp_StrCmp(panName, "Patelnia")) { // PL
+            return 2;
+        } else if (Hlp_StrCmp(panName, "Сковорода")) { // RU
+            return 3;
+        };
+    };
+    return 0; // Otherwise EN
+};
+
+// ...
+
+const string Ninja_[PatchName]_SomeText = "This is English";
+
+// ...
+
+/*
+ * Function called from content or menu initialization function
+ */
+func void Ninja_[PatchName]_LocalizeTexts() {
+    var int lang; lang = Ninja_[PatchName]_GuessLocalization();
+    if (lang == 1) // DE
+    {
+        Ninja_[PatchName]_SomeText = "Das ist deutsch";
+    }
+    else if (lang == 2) // PL
+    {
+        Ninja_[PatchName]_SomeText = "To jest polski";
+    }
+    else if (lang == 3) // RU
+    {
+        Ninja_[PatchName]_SomeText = "Это русский";
+    };
+    // Else: Keep default -> English
+};
+```
+
+# Animations and Armor
+
+Animations and armor are collectively "registered" in the MDS files. (In Gothic 2 NotR these are additionally complied into MSB files. However, this detail is not important here.)
+
+Whenever Gothic is loading a model (`zCModelPrototype`) from its MDS/MSB file, Ninja looks for a file matching the model name and parses it directly afterwards. This means these changes are only applied once a model is loaded during the game. To replace or add new animations or register new armor, an MDS file corresponding to the respective model is required. The model is specified by the file name.
+
+Corresponding to | Expected File Path (Ninja) | Model    | Gothic 1 | Gothic 2 | Both
+---------------- | -------------------------- | -------- | -------- | -------- | ----
+Humans.mds       | \Ninja\PatchName\Anims_    | Humans   | _G1.mds  | _G2.mds  | .mds
+Bloodfly.mds     |                            | Bloodfly |          |          |
+Gobbo.mds        |                            | Gobbo    |          |          | 
+&nbsp;           |                            | ...      |          |          | 
+
+The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
+
+The files follow the same syntax of the MDS format. However, aside from the structure, only the new entries have to be included.
+
+```
+// Model descriptor, e.g. "HuS" for Humans
+Model ("HuS")
+{
+    // NEW ARMOR HERE
+
+    aniEnum
+    {
+        // NEW ANIMATIONS HERE
+    }
+}
+```
+
+Individual animation files referenced in the MDS must be provided in complied form in the usual directory, i.e. `\_work\Data\Anims\_compiled\`.
+
+It is possible to overwrite properties of existing animations (reverse flag, event block, etc.), but not the file name to existing animations themselves (will be ignored silently). In order to effectively overwrite an animation, the specific compiled animation file itself should be replaced.
+
+It is important to mention that Ninja prevents writing of MSB binary files. Ninja should not be used in a mod-kit installation of Gothic 2 NotR when expecting to compile new animations. (Gothic 1 is not affected by this.)
+
+# Output Units
+
+Output units (i.e. dialog lines) are collectively stored in a single file `OU.bin` or `OU.csl`. With Ninja new output units may be added as well as existing ones overwritten by supplying either one of these files containing the altered or new blocks. The file structure must be valid and it is encouraged to have the file generated from the scripts with Gothic Spacer or tools like [Redefix](https://forum.worldofplayers.de/forum/threads/745791) (as done usually).
+
+As with normal loading of output units, the BIN file takes priority. If (and only if) no BIN file is found, Ninja looks for the CSL file. For the sake of transparency it is encouraged to always use CSL files, because they can be more easily altered manually.
+
+Expected File Path (Ninja) | Gothic 1 | Gothic 2 | Both
+-------------------------- | -------- | -------- | ----
+\Ninja\PatchName\OU        | _G1.bin  | _G2.bin  | .bin
+&nbsp;                     | _G1.csl  | _G1.csl  | .csl
+
+The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
