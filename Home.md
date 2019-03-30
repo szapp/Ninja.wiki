@@ -35,7 +35,7 @@ Relevant chapters for players can be found [[here|For-Players]].
  &nbsp; &nbsp; &nbsp; &nbsp; [[Overwriting Symbols|Inject-Changes#overwriting-symbols]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Naming Conventions|Inject-Changes#naming-conventions]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Preserved Symbols|Inject-Changes#preserved-symbols]]  
- &nbsp; &nbsp; &nbsp; &nbsp; [[Content Initialization Functions|Inject-Changes#content-initialization-functions]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Initialization Functions|Inject-Changes#content-initialization-functions]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Init_Global|Inject-Changes#init_global]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Menu Creation|Inject-Changes#menu-creation]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Ikarus and LeGo|Inject-Changes#ikarus-and-lego]]  
@@ -54,13 +54,13 @@ Relevant chapters for players can be found [[here|For-Players]].
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
  &nbsp; &nbsp; [[Logging|Debugging#Logging]]
 
-[[Installation (EN)|Installation-(EN)#wiki-wrapper]] [[(DE)|Installation-(DE)#wiki-wrapper]]  
- &nbsp; &nbsp; [[Requirements (EN)|Installation-(EN)#requirements]] [[(DE)|Installation-(DE)#anforderungen]]  
- &nbsp; &nbsp; [[Instructions (EN)|Installation-(EN)#installation-instructions]] [[(DE)|Installation-(DE)#installationsanleitung]]
+<a href="Installation-(EN)#wiki-wrapper">Installation <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#wiki-wrapper"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Installation-(EN)#requirements">Requirements <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#anforderungen"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Installation-(EN)#installation-instructions">Instructions <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#installationsanleitung"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>
 
-[[Troubleshooting (EN)|Troubleshooting-(EN)#wiki-wrapper]] [[(DE)|Troubleshooting-(DE)#wiki-wrapper]]  
- &nbsp; &nbsp; [[Is Ninja Active (EN)|Troubleshooting-(EN)#confirm-that-ninja-is-active]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist]]  
- &nbsp; &nbsp; [[Is Patch Loaded (EN)|Troubleshooting-(EN)#confirm-that-a-patch-is-loaded]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist]]
+<a href="Troubleshooting-(EN)#wiki-wrapper">Troubleshooting <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#wiki-wrapper"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-ninja-is-active">Is Ninja Active <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>
 
 [Download](../releases/latest)
 
