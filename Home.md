@@ -20,14 +20,16 @@ Relevant chapters for players can be found [[here|For-Players]].
  &nbsp; &nbsp; [[Limitations to Overcome|Introduction#limitations-to-overcome]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Scripts|Introduction#scripts]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Animations|Introduction#animations]]  
- &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]
+
 [[Solution|Solution#wiki-wrapper]]  
  &nbsp; &nbsp; [[Implementation|Solution#implementation]]  
  &nbsp; &nbsp; [[Patch Structure|Solution#patch-structure]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
  &nbsp; &nbsp; [[Batch Script|Solution#batch-script]]  
- &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]  
+ &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]
+
 [[Inject Changes|Inject-Changes#wiki-wrapper]]  
  &nbsp; &nbsp; [[Daedalus Scripts|Inject-Changes#daedalus-scripts]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Overwriting Symbols|Inject-Changes#overwriting-symbols]]  
@@ -44,21 +46,30 @@ Relevant chapters for players can be found [[here|For-Players]].
  &nbsp; &nbsp; &nbsp; &nbsp; [[Disallow Saving|Inject-Changes#disallow-saving]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Further Information|Inject-Changes#further-information]]  
  &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
- &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]  
-[[Other Mechanics|Other-Mechanics#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]
+
+[[Other Mechanics|Other-Mechanics#wiki-wrapper]]
+
 [[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
- &nbsp; &nbsp; [[Logging|Debugging#Logging]]  
+ &nbsp; &nbsp; [[Logging|Debugging#Logging]]
+
 [[Installation (EN)|Installation-(EN)#wiki-wrapper]] [[(DE)|Installation-(DE)#wiki-wrapper]]  
  &nbsp; &nbsp; [[Requirements (EN)|Installation-(EN)#requirements]] [[(DE)|Installation-(DE)#anforderungen]]  
- &nbsp; &nbsp; [[Instructions (EN)|Installation-(EN)#installation-instructions]] [[(DE)|Installation-(DE)#installationsanleitung]]  
+ &nbsp; &nbsp; [[Instructions (EN)|Installation-(EN)#installation-instructions]] [[(DE)|Installation-(DE)#installationsanleitung]]
+
 [[Troubleshooting (EN)|Troubleshooting-(EN)#wiki-wrapper]] [[(DE)|Troubleshooting-(DE)#wiki-wrapper]]  
  &nbsp; &nbsp; [[Is Ninja Active (EN)|Troubleshooting-(EN)#confirm-that-ninja-is-active]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist]]  
- &nbsp; &nbsp; [[Is Patch Loaded (EN)|Troubleshooting-(EN)#confirm-that-a-patch-is-loaded]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist]]  
-[Download](../releases/latest)  
+ &nbsp; &nbsp; [[Is Patch Loaded (EN)|Troubleshooting-(EN)#confirm-that-a-patch-is-loaded]] [[(DE)|Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist]]
+
+[Download](../releases/latest)
+
 [[Checksums|Checksums#wiki-wrapper]]  
  &nbsp; &nbsp; [[Setup|Checksums#setup]]  
- &nbsp; &nbsp; [[In-Game|Checksums#in-game]]  
-[[Changelog|Changelog#wiki-wrapper]]  
-[[Acknowledgements|Acknowledgements#wiki-wrapper]]  
+ &nbsp; &nbsp; [[In-Game|Checksums#in-game]]
+
+[[Changelog|Changelog#wiki-wrapper]]
+
+[[Acknowledgements|Acknowledgements#wiki-wrapper]]
+
 [[Contact and Discussion|Contact-and-Discussion#wiki-wrapper]]</td></table></div>
