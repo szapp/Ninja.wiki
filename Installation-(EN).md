@@ -1,0 +1,16 @@
+Ninja is available for download [here](../releases/latest). This is the only official download link that always offers the latest version. To verify, the checksums are provided in [[Checksums|Checksums#wiki-wrapper]].
+
+# Requirements
+
+Ninja is compatible with both Gothic and Gothic 2 Night of the Raven. It only requires the following.
+
+Gothic            | Gothic 2 NotR
+----------------- | ---------------------
+Version 1.08k_mod | Reportversion 2.6.0.0
+
+
+If Gothic is installed in the Program Files directory, administrative privileges are necessary.
+
+# Installation Instructions
+
+The setup guides through the installation and will ask for the path to the installed game. If Gothic is installed in the Program Files directory, administrative privileges are necessary.
