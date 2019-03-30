@@ -1,0 +1,1 @@
+Although Ninja is a one-man project, there are a few people that I want to extend my gratitude to. I would like to thank [Cryp18Struct](Cryp18Struct) for his aid in preliminary tests regarding loading of Ninja 2.0 and Nico “NicoDE” Bendlin ([@nicodex](../../../nicodex)) for confirming deprecated functions of the Gothic engine.
