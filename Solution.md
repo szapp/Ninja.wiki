@@ -58,7 +58,7 @@ Due to the way that the timestamp is encoded in the header of a VDF volume, it c
 
 # Batch Script
 
-A Windows batch script is available to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. It can be downloaded [here](TBA). The script will create the necessary directories and initialize files depending on the choices provided.
+A Windows batch script is available to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. It can be downloaded [here](assets/init.bat) (right click, save as). The script will create the necessary directories and initialize files depending on the choices provided.
 
 To create a patch with Ninja, it is advised to first implement and to test all the desired changes in a normal Gothic mod-kit installation and to proceed once confident about the changes.
 
