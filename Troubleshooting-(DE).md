@@ -5,7 +5,7 @@ Ninja wird den laufenden zSpy erkennen und das Loggen automatisch einschalten. S
 
 # Kontrollieren, ob Ninja Aktiviert ist
 
-Um zu überprüfen, dass Ninja aktiviert ist, kann in der Konsole im Spiel `Ninja` eingegeben werden. Wenn Ninja korrekt installiert ist, sollten die Versions- und Build-Informationen angezeigt werden. Um die Integrität von Ninja zu bestätigen, kann die angezeigte CRC32 Prüfsumme mit diesen gültigen hier abgeglichen werden.
+Um zu überprüfen, dass Ninja aktiviert ist, kann in der Konsole im Spiel `Ninja` eingegeben werden. Wenn Ninja korrekt installiert ist, sollten die Versions- und Build-Informationen angezeigt werden. Um die Integrität von Ninja zu bestätigen, kann die angezeigte CRC32 Prüfsumme mit den gültigen in [[Checksums|Checksums#wiki-wrapper]] abgeglichen werden.
 
 Falls das Spiel im Programme Ordner installiert ist, benötigt Ninja administrative Rechte um korrekt funktionieren zu können.
 
