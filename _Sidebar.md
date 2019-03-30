@@ -1,0 +1,61 @@
+[[Introduction|Introduction#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Virtual Disk File System (VDFS)|Introduction#virtual-disk-file-system-vdfs]]  
+ &nbsp; &nbsp; [[Formats|Introduction#formats]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Single File Formats|Introduction#single-file-formats]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Collected File Formats|Introduction#collected-file-formats]]  
+ &nbsp; &nbsp; [[Limitations to Overcome|Introduction#limitations-to-overcome]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Scripts|Introduction#scripts]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Animations|Introduction#animations]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]
+
+[[Solution|Solution#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Implementation|Solution#implementation]]  
+ &nbsp; &nbsp; [[Patch Structure|Solution#patch-structure]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
+ &nbsp; &nbsp; [[Batch Script|Solution#batch-script]]  
+ &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]
+
+[[Inject Changes|Inject-Changes#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Daedalus Scripts|Inject-Changes#daedalus-scripts]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Overwriting Symbols|Inject-Changes#overwriting-symbols]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Naming Conventions|Inject-Changes#naming-conventions]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Preserved Symbols|Inject-Changes#preserved-symbols]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Initialization Functions|Inject-Changes#content-initialization-functions]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Init_Global|Inject-Changes#init_global]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Menu Creation|Inject-Changes#menu-creation]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Ikarus and LeGo|Inject-Changes#ikarus-and-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Initializing LeGo|Inject-Changes#initializing-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Modifications to LeGo|Inject-Changes#modifications-to-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Daedalus Hooks|Inject-Changes#daedalus-hooks]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Inserting NPC|Inject-Changes#inserting-npc]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Disallow Saving|Inject-Changes#disallow-saving]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Further Information|Inject-Changes#further-information]]  
+ &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
+ &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]
+
+[[Other Mechanics|Other-Mechanics#wiki-wrapper]]
+
+[[Debugging|Debugging#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Console|Debugging#Console]]  
+ &nbsp; &nbsp; [[Logging|Debugging#Logging]]
+
+<a href="Installation-(EN)#wiki-wrapper">Installation <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#wiki-wrapper"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Installation-(EN)#requirements">Requirements <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#anforderungen"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Installation-(EN)#installation-instructions">Instructions <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Installation-(DE)#installationsanleitung"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>
+
+<a href="Troubleshooting-(EN)#wiki-wrapper">Troubleshooting <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#wiki-wrapper"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-ninja-is-active">Is Ninja Active <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="https://raw.githubusercontent.com/wiki/szapp/GothicFreeAim/media/flagDE.png" height="11px"/></a>
+
+[Download](../releases/latest)
+
+[[Checksums|Checksums#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Setup|Checksums#setup]]  
+ &nbsp; &nbsp; [[In-Game|Checksums#in-game]]
+
+[[Changelog|Changelog#wiki-wrapper]]
+
+[[Acknowledgements|Acknowledgements#wiki-wrapper]]
+
+[[Contact and Discussion|Contact-and-Discussion#wiki-wrapper]]
