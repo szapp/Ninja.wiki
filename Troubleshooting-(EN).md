@@ -6,7 +6,7 @@ Ninja will detect when the zSpy is running and enable logging automatically. Wai
 
 # Confirm That Ninja is Active
 
-To confirm that Ninja is active, type `Ninja` into the default in-game console. If Ninja is correctly installed, the current version and build information should be displayed. To confirm the integrity of Ninja you can compare the CRC32 checksum with these valid ones listed here.
+To confirm that Ninja is active, type `Ninja` into the default in-game console. If Ninja is correctly installed, the current version and build information should be displayed. To confirm the integrity of Ninja you can compare the CRC32 checksum with these valid ones listed in [[Checksums|Checksums#wiki-wrapper]].
 
 If the game is installed in the program files directory, Ninja requires administrative privileges to properly run.
 
