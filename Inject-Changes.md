@@ -89,6 +89,9 @@ func void Ninja_PatchName_Menu(var int menuPtr)
 
 where `menuPtr` is a zCMenu pointer to the menu that is being opened. An example on how to use this function to add a new menu entry is supplied below.
 
+<details><summary>Click to show code</summary>
+<p>
+
 ```D
 /*
  * Create menu item from script instance name
@@ -169,6 +172,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) {
 };
 ```
 
+</p></details>
+
 ## Ikarus and LeGo
 
 The script extensions Ikarus and LeGo are handy if not necessary for most patches. Since LeGo is under active development, using it in a patch poses a severe risk of incompatibility to other patches and the underlying mod. A mod that contains a newer version than that of the patch would cause issues, because the older version from the patch would overwrite the newer version of the mod. To prevent such incompatibilities, Ninja not only compares and verifies the versions, but also ships with always the latest versions of both Ikarus and LeGo. These versions are also adjusted to work better with patches, as described below in [Modifications to LeGo](#modifications-to-lego).
@@ -240,6 +245,9 @@ if (MEM_FindParserSymbol("Variable")) {
 
 As well as patches are inter-game compatible, they can also be easily designed to be multi-lingual, which is highly encouraged. This involves strings in content and menu scripts only. String constants can be adjusted according to language with suitable if-conditions in the initialization function, see [Content Initialization Functions](#content-initialization-functions). This may look like this.
 
+<details><summary>Click to show code</summary>
+<p>
+
 ```D
 /*
  * Guess localization (0 = EN, 1 = DE, 2 = PL, 3 = RU)
@@ -286,6 +294,7 @@ func void Ninja_[PatchName]_LocalizeTexts() {
     // Else: Keep default -> English
 };
 ```
+</p></details>
 
 # Animations and Armor
 
