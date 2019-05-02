@@ -50,7 +50,7 @@ Aside from the resources, VDF volumes also contain metadata collected in the VDF
 
 Although not metadata, the file name of the patch is important. It defines the file path shown above, i.e. `\Ninja\PatchName\`. Since the patch will be identified by this name, it should not only be descriptive and concise, but can – for technical reasons – only contain alpha numeric characters and cannot start with a number.
 
-The VDF comment should be used to provide a brief description of the patch. This description will also be visible in the in-game console to players, see [[Troubleshooting|Troubleshooting#confirm-that-a-patch-is-loaded]]. Omitting this patch description possibly leaves players in the dark about what the patch does and they might be less inclined to use it.
+The VDF comment should be used to provide a brief description of the patch. This description will also be visible in the in-game console to players, see [[Troubleshooting|Troubleshooting-(EN)#confirm-that-a-patch-is-loaded]]. Omitting this patch description possibly leaves players in the dark about what the patch does and they might be less inclined to use it.
 
 The VDF timestamp decides the file preference among VDF volumes. Additionally, it determines the order in which Ninja processes them when injecting and initializing changes.
 
