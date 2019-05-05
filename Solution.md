@@ -7,6 +7,8 @@ Ninja is written in assembly mostly for "historical" reasons. Nevertheless, this
 
 Since version 2.0, Ninja is implemented as Dynamic Link Library (DLL) that is loaded at start of Gothic. Patches and Ninja are thereby independent from each other. This increases compatibility. If the game is installed in the program files directory, Ninja requires administrative privileges to function properly.
 
+For more information, see [[Technical Details|Technical-Details#wiki-wrapper]].
+
 # Patch Structure
 
 A patch is a VDF volume placed into the Data directory. Patches using Ninja are no different from traditional patches in any way. In fact, Ninja 2.0 was designed to extend the capabilities of traditional patches instead of evoking the idea of a new type of patch. Since Ninja 2.0 there is no such thing as a "Ninja patch".
