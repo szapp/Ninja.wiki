@@ -164,8 +164,8 @@ These hooks should look something like the following.
 func int Ninja_[PatchName]_Spell_ProcessMana(var int manaInvested) {
     var int activeSpell; activeSpell = Npc_GetActiveSpell(self);
 
-    if (activeSpell == SPL_SpellA     ) { return Spell_Logic_SpellA(manaInvested);   };
-    if (activeSpell == SPL_SpellB     ) { return Spell_Logic_SpellB(manaInvested);   };
+    if (activeSpell == SPL_SpellA) { return Spell_Logic_SpellA(manaInvested); };
+    if (activeSpell == SPL_SpellB) { return Spell_Logic_SpellB(manaInvested); };
     // More spells ...
 
     PassArgumentI(manaInvested);
@@ -174,8 +174,8 @@ func int Ninja_[PatchName]_Spell_ProcessMana(var int manaInvested) {
 func int Ninja_[PatchName]_Spell_ProcessMana_Release(var int manaInvested) {
     var int activeSpell; activeSpell = Npc_GetActiveSpell(self);
 
-    if (activeSpell == SPL_SpellA     ) { return SPL_SENDCAST;                      };
-    if (activeSpell == SPL_SpellB     ) { return SPL_SENDCAST;                      };
+    if (activeSpell == SPL_SpellA) { return SPL_SENDCAST;                     };
+    if (activeSpell == SPL_SpellB) { return SPL_SENDCAST;                     };
     // More spells ...
 
     PassArgumentI(manaInvested);
