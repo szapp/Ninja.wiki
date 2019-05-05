@@ -18,7 +18,7 @@ The three types of resources – scripts, animations and output units – differ
 &nbsp;&nbsp;&nbsp;&nbsp;[Daedalus Hooks](#daedalus-hooks)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Inserting NPC](#inserting-npc)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Disallow Saving](#disallow-saving)  
-&nbsp;&nbsp;&nbsp;&nbsp;[Help Symbols](#helper-symbols)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Helper Symbols](#helper-symbols)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_VERSION](#ninja_version)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_MODNAME](#ninja_modname)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_PATCHES](#ninja_patches)  
