@@ -3,7 +3,7 @@
 Wenn ein Patch nicht richtig zu funktionieren scheint, kann das an Inkompatibilitäten liegen. Wenn Laden des Spiels möglich ist, sollte zuerst überprüft werden, ob Ninja aktiv ist (siehe [Kontrollieren, ob Ninja Aktiviert ist](#kontrollieren-ob-ninja-aktiviert-ist)) und ob der Patch geladen ist (siehe [Kontrollieren, ob ein Patch Geladen ist](#kontrollieren-ob-ein-patch-geladen-ist)).
 
 Falls das Spiel aber zuvor crasht oder sich einfach schließt, kann das Programm zSpy.exe (normalerweise in `[GothicOrdner]\_work\Tools\zSpy\` oder `[GothicOrdner]\System\` zu finden) vor dem Spielstart gestartet werden. Unter *Options → Logging* müssen alle Häkchen bei Categories gesetzt sein (Information, Warnings, Faults, Critical Errors).
-Ninja wird den laufenden zSpy erkennen und das Loggen automatisch einschalten. Sobald der Crash passiert, kann der Log unter (*File → Save as...*) gespeichert und in diesem Forumthread mit samt Informationen zur benutzten Mod und geladenen Patches gepostet werden. Hilfe naht!
+Ninja wird den laufenden zSpy erkennen und das Loggen automatisch einschalten. Sobald der Crash passiert, kann der Log unter (*File → Save as...*) gespeichert und [[in diesem Forumthread|Contact-and-Discussion#wiki-wrapper]] mit samt Informationen zur benutzten Mod und geladenen Patches gepostet werden. Hilfe naht!
 
 # Kontrollieren, ob Ninja Aktiviert ist
 
