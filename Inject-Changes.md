@@ -18,6 +18,11 @@ The three types of resources – scripts, animations and output units – differ
 &nbsp;&nbsp;&nbsp;&nbsp;[Daedalus Hooks](#daedalus-hooks)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Inserting NPC](#inserting-npc)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Disallow Saving](#disallow-saving)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Help Symbols](#helper-symbols)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_VERSION](#ninja_version)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_MODNAME](#ninja_modname)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_PATCHES](#ninja_patches)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS_START](#ninja_symbols_start)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Common Symbols](#common-symbols)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Localization](#localization)  
 **[Animations and Armor](#animations-and-armor)**  
@@ -279,7 +284,7 @@ The version of the current instance of Ninja can be dynamically read from the co
 
 ```D
 if (NINJA_VERSION < 20) {
-    MEM_SendToSpy(zERR_TYPE_FATAL, "Invalid Ninja version! Please update Ninja to version 2.0 or higher.");
+    MEM_SendToSpy(zERR_TYPE_FATAL, "Please update Ninja to version 2.0 or higher.");
 };
 ```
 
@@ -323,11 +328,11 @@ if (!Hlp_StrCmp(NINJA_MODNAME, "SOMEMOD")) {
 
 Furthermore, patches (as well as mods) are granted insight into all loaded patches easily. The integer constant `NINJA_PATCHES` contains a pointer to an `zCArray`. Each element corresponds to one patch and has a size of 548 bytes with the following structure:
 
-| Size      | Type | Description |
-| --------- | ---- | ----------- |
-| 4 bytes   | int  | Timestamp   |
-| 288 bytes | char | Patchname   |
-| 256 bytes | char | Description |
+Size      | Type | Description
+--------- | ---- | -----------
+4 bytes   | int  | Timestamp
+288 bytes | char | Patchname
+256 bytes | char | Description
 
 How to access these fields is best illustrated by the following code with `Ninja_GetPatchName` and `Ninja_GetPatchDescription`.
 
