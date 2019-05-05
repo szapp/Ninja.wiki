@@ -260,3 +260,147 @@ Nevertheless, a huge disadvantage of the approach with a patch is that the symbo
 Extracting a list of all strings (including the auto-named inline strings) from a mod can be done with a [modified version](assets/d2_filtered.jar) of the tool [DecDat](https://forum.worldofplayers.de/forum/threads/1151032). This tool was originally developed by the [World of Players](https://worldofplayers.de) user [Gottfried](https://forum.worldofplayers.de/forum/members/28709). For proof of concept this program was only quickly extended to specifically extract the strings, but this modified version is not stable. Correctness and stability cannot be guaranteed and its usage is not recommended. To extract all string symbols, choose *Type* as the option and filter for "const string". Then click *Exportieren* → *Alle gefilterten Symbole...* and save the results to a D file. This file now contains all constant string symbol definitions including the inline strings.
 
 To edit the output units, they should be available in CSL format, as the binary counterpart (BIN format) is not easy to edit. Here as well, only as proof of concept, a [python script](assets/binToCsl.py) (right click, save as) was written to convert BIN files to CSL files. The script is not very optimized and very slow. Correctness and stability cannot be guaranteed and its usage is not recommended.
+
+Effectively, such a translation patch consists of three files (here exemplary snippets for the German mod [Legend of Ahssûn](http://legendofahssun.worldofgothic.com)).
+
+<details><summary><code>\Ninja\[PatchName]\Translation\Content.d</code></summary>
+<p>
+
+```D
+const string print_newlogentry = "Nouvelle entrée de journal";
+const string topic_cortezmisenakapone = "UV: Un nouveau départ";
+const string info_stadt = "La ville d'Ahssûn";
+const string ÿ26291 = "Entrée de journal en ";
+const string ÿ26299 = "LoA Trucs & astuces: ";
+const string topic_tipps = "LoA: Trucs et astuces";
+const string info_questbezeichner = "LoA: Trucs et astuces";
+const string kapwechsel_1 = "Chapitre 1";
+const string kapwechsel_1_loa_text = "Pas un bon début";
+const string dialog_ende = "Je vais aller ... (FIN)";
+const string dialog_back = "(retour)";
+const string ÿ76380 = "Comment je vais voir le prince?";
+const string ÿ76390 = "Que dois-je savoir sur cet endroit?";
+const string ÿ76398 = "Pourquoi parlez-vous de la ville 'actuelle'?";
+const string ÿ76404 = "Où puis-je me procurer de nouveaux vêtements?";
+const string ÿ82532 = "Comment ai-je fini ici?";
+const string ÿ71379 = "Peux-tu m'apprendre quelque chose?";
+// ...
+```
+</p></details>
+<details><summary><code>\Ninja\[PatchName]\Translation\Menu.d</code></summary>
+<p>
+
+```D
+const string diff_easy_label = "Simple";
+const string diff_medium_label = "Normal";
+const string diff_hard_label = "Difficile";
+const string diff_challenge_label = "Défi";
+const string diff_not_set_label = "Non disponible";
+const string ÿ10023 = "Commencer l'aventure sur Ahssûn";
+const string ÿ10024 = "Commencer une nouvelle aventure.";
+const string ÿ10026 = "Charger le jeu";
+const string ÿ10027 = "Charger une partie sauvegardée.";
+const string ÿ10029 = "Enregistrer le jeu";
+const string ÿ10030 = "Enregistrer la partie en cours.";
+const string ÿ10032 = "Continuer à jouer";
+const string ÿ10033 = "Continuer la partie en cours.";
+const string ÿ10034 = "Paramètres";
+const string ÿ10035 = "Ajustez le jeu, la vidéo, l'audio et le clavier.";
+const string ÿ10037 = "Paramètres de LoA";
+const string ÿ10038 = "Nouveaux paramètres (viser libre, réalisations).";
+const string ÿ10040 = "Jouer l'intro";
+const string ÿ10041 = "Jouer à nouveau la séquence d'introduction.";
+const string ÿ10042 = "LoA Credits";
+const string ÿ10043 = "Jouer les crédits de la modification.";
+const string ÿ10044 = "Quitter LoA";
+const string ÿ10045 = "Quitter le monde de LoA.";
+// ...
+```
+</p></details>
+<details><summary><code>\Ninja\[PatchName]\OU_G2.CSL</code></summary>
+<p>
+
+```
+ZenGin Archive
+ver 1
+zCArchiverGeneric
+ASCII
+saveGame 0
+date 6/3/2019 9:16:00 PM
+user Ninja
+END
+objects 118
+END
+
+[% zCCSLib 0 0]
+	NumOfItems=int:39
+	[% zCCSBlock 0 1]
+		blockName=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_00
+		numOfBlocks=int:1
+		subBlock0=float:0
+		[% zCCSAtomicBlock 0 2]
+			[% oCMsgConversation:oCNpcMessage:zCEventMessage 0 3]
+				subType=enum:0
+				text=string:Un autre de l'arène....
+				name=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_00.WAV
+			[]
+		[]
+	[]
+	[% zCCSBlock 0 4]
+		blockName=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_01
+		numOfBlocks=int:1
+		subBlock0=float:0
+		[% zCCSAtomicBlock 0 5]
+		[% oCMsgConversation:oCNpcMessage:zCEventMessage 0 6]
+		subType=enum:0
+		text=string:Servito et ses voyous ne font pas exception.
+		name=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_01.WAV
+		[]
+		[]
+	[]
+	[% zCCSBlock 0 7]
+		blockName=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_02
+		numOfBlocks=int:1
+		subBlock0=float:0
+		[% zCCSAtomicBlock 0 8]
+		[% oCMsgConversation:oCNpcMessage:zCEventMessage 0 9]
+		subType=enum:0
+		text=string:Ils ne traînent personne dans l'arène et le battent jusqu'à ce qu'il ait l'air de toi.
+		name=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_02.WAV
+		[]
+		[]
+	[]
+	[% zCCSBlock 0 10]
+		blockName=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_03
+		numOfBlocks=int:1
+		subBlock0=float:0
+		[% zCCSAtomicBlock 0 11]
+		[% oCMsgConversation:oCNpcMessage:zCEventMessage 0 12]
+		subType=enum:0
+		text=string:Je ne suis ni une mauviette ni personne! Quelque chose a mal tourné ici, mais personne ne m'écoute!
+		name=string:DIA_ST_K1_SQ_ANEWBEGINNING_1_CORTEZ_EINLEITUNG_03.WAV
+		[]
+		[]
+	[]
+
+...
+```
+</p></details>
+
+Additionally, the respective source files are necessary to complete this patch.
+<details><summary><code>\Ninja\[PatchName]\Content_G2.src</code></summary>
+<p>
+
+```
+Translation\Content.d
+```
+</p></details>
+<details><summary><code>\Ninja\[PatchName]\Menu_G2.src</code></summary>
+<p>
+
+```
+Translation\Menu.d
+```
+</p></details>
+
+Depending on the alphabet, the respective font files will also have to be included at their usual paths in the _work directory.
