@@ -49,6 +49,8 @@
 
 [[Technical Details|Technical-Details#wiki-wrapper]]
 
+[[Applications and Examples|Applications and Examples#wiki-wrapper]]
+
 [[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
  &nbsp; &nbsp; [[Logging|Debugging#Logging]]
@@ -68,8 +70,6 @@
  &nbsp; &nbsp; [[In-Game|Checksums#in-game]]
 
 [[Changelog|Changelog#wiki-wrapper]]
-
-[License](../blob/master/LICENSE)
 
 [[Acknowledgements|Acknowledgements#wiki-wrapper]]
 
