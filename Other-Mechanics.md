@@ -22,7 +22,7 @@ Since script features introduced by patches may already be included in certain m
 
 The purpose of this blacklist should not be misunderstood: Patches that introduce features that may cause balancing issues or that a mod developer simply does not like, should not be added to this list. It is reserved exclusively for technical incompatibilities. If this list is abused by mod developers to exclude more patches than necessary, players will catch wind of this setting and simply remove their favorite patches from the list (their perception of gameplay imbalance might be different). In that case, this incompatibility list will lose its purpose and mods will start to crash. This will fall back onto the mod developers having to deal with complaints about these very incompatibility issues. Consequently, it is expected from mod developers to use this blacklist sparingly and with reason.
 
-This list is an additional setting in the INI file of the mod, e.g. `System\ModName.ini`. Patches are specified by their name and separated by a space.
+This list is an additional setting in the INI file of the mod, e.g. `\System\ModName.ini`. Patches are specified by their name and separated by a space.
 
 ```INI
 ; ...
