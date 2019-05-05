@@ -316,7 +316,7 @@ if (Hlp_StrCmp(NINJA_MODNAME, "GOTHICGAME")) {
 };
 ```
 
-This can also be used to deal with incompatibilities with certain mods and may act as a complementary feature to Ninja's INI-setting **(TODO: link to `IncompatibleNinjaPatches`)** for mods.
+This can also be used to deal with incompatibilities with certain mods and may act as a patch-side complementary feature to Ninja's [[Incompatibility List for Mods|Other-Mechanics#incompatibility-list-for-mods]].
 
 ```D
 if (!Hlp_StrCmp(NINJA_MODNAME, "SOMEMOD")) {
