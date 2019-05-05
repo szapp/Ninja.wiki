@@ -69,7 +69,7 @@
 
 [[Changelog|Changelog#wiki-wrapper]]
 
-[License](../master/blob/LICENSE)
+[License](../blob/master/LICENSE)
 
 [[Acknowledgements|Acknowledgements#wiki-wrapper]]
 
