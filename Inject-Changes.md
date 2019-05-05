@@ -233,8 +233,10 @@ If the gameplay that takes place in the new world is expected to be rather short
 
 ```D
 /*
- * Hook saving policy (Ninja does not allow overwriting the saving policy functions, only hooking them)
- * This function is to be called from Ninja_[PatchName]_Init after proper initialization of Ikarus and LeGo
+ * Hook saving policy (Ninja does not allow overwriting the saving policy functions,
+ * only hooking them)
+ * This function is to be called from Ninja_[PatchName]_Init after proper
+ * initialization of Ikarus and LeGo
  */
 func void Ninja_[PatchName]_SavingPolicyInit() {
     HookDaedalusFunc(AllowSaving, Ninja_[PatchName]_SavingPolicy);
