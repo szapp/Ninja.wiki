@@ -18,7 +18,8 @@ The three types of resources – scripts, animations and output units – differ
 &nbsp;&nbsp;&nbsp;&nbsp;[Daedalus Hooks](#daedalus-hooks)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Inserting NPC](#inserting-npc)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Disallow Saving](#disallow-saving)  
-&nbsp;&nbsp;&nbsp;&nbsp;[Further Information](#further-information)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Common Symbols](#common-symbols)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Localization](#localization)  
 **[Animations and Armor](#animations-and-armor)**  
 **[Output Units](#output-units)**</td></table>
 
@@ -259,7 +260,154 @@ func int Ninja_[PatchName]_SavingPolicy() {
 
 Alternatively, or if the period in the new world is expected to be longer resulting in a complete new story line, the patch should be advertised as such and educate the player thoroughly that removal of the patch is not possible once added.
 
-## Further Information
+## Helper Symbols
+
+Ninja introduces a few additional Daedalus symbols with further information that can be handy to patch developers.
+
+```D
+int NINJA_VERSION
+string NINJA_MODNAME
+zCArray* NINJA_PATCHES
+instance NINJA_SYMBOLS_START
+```
+
+These symbols will be created by Ninja and do not have to exist in the scripts beforehand. If they already exist, they will be appropriately overwritten and filled.
+
+### NINJA_VERSION
+
+The version of the current instance of Ninja can be dynamically read from the constant `NINJA_VERSION`. This is an integer combining the base and major version of Ninja. For Ninja version `1.2` this integer will be `12`. This may be useful to make sure that certain features of Ninja are available based on the version number.
+
+```D
+if (NINJA_VERSION < 20) {
+    MEM_SendToSpy(zERR_TYPE_FATAL, "Invalid Ninja version! Please update Ninja to version 2.0 or higher.");
+};
+```
+
+This symbol is also useful for mods to infer if Ninja is installed. By creating a stub constant in the mod scripts
+
+```D
+const int NINJA_VERSION = 0;
+```
+
+and later checking if it has been filled with a different value allows to check for Ninja.
+
+```D
+const int NINJA_VERSION = 0;
+
+// ...
+
+if (NINJA_VERSION) {
+    // Ninja is installed!
+};
+```
+
+### NINJA_MODNAME
+
+Likewise a patch may restrict itself or parts of its features to certain mods. This can be easily checked without complicated extractions with
+
+```D
+if (Hlp_StrCmp(NINJA_MODNAME, "GOTHICGAME")) {
+    // The original game is running! Apply an exclusive feature here
+};
+```
+
+This can also be used to deal with incompatibilities with certain mods and may act as a complementary feature to Ninja's INI-setting **(TODO: link to `IncompatibleNinjaPatches`)** for mods.
+
+```D
+if (!Hlp_StrCmp(NINJA_MODNAME, "SOMEMOD")) {
+    // A feature is already included in "SOMEMOD"
+};
+```
+
+### NINJA_PATCHES
+
+Furthermore, patches (as well as mods) are granted insight into all loaded patches easily. The integer constant `NINJA_PATCHES` contains a pointer to an `zCArray`. Each element corresponds to one patch and has a size of 548 bytes with the following structure:
+
+| Size      | Type | Description |
+| --------- | ---- | ----------- |
+| 4 bytes   | int  | Timestamp   |
+| 288 bytes | char | Patchname   |
+| 256 bytes | char | Description |
+
+How to access these fields is best illustrated by the following code with `Ninja_GetPatchName` and `Ninja_GetPatchDescription`.
+
+<details><summary>Click to show code</summary>
+<p>
+
+```D
+/*
+ * Functions for retrieving information about loaded patches
+ */
+
+func int Ninja_GetPatchNum() {
+    if (!NINJA_PATCHES) {
+        return 0;
+    };
+    var zCArray arr; arr = _^(NINJA_PATCHES);
+    return arr.numInArray;
+};
+
+func int Ninja_GetPatchObj(var int index) {
+    if (index >= Ninja_GetPatchNum()) {
+        MEM_Error("Ninja_GetPatchObj: Index out of bounds!");
+        return 0;
+    };
+    return MEM_ArrayRead(NINJA_PATCHES, index);
+};
+
+func string Ninja_GetPatchName(var int index) {
+    var int patch; patch = Ninja_GetPatchObj(index);
+    if (patch) {
+        return STR_FromChar(patch+4);
+    };
+};
+
+func string Ninja_GetPatchDescription(var int index) {
+    var int patch; patch = Ninja_GetPatchObj(index);
+    if (patch) {
+        return STR_FromChar(patch+4+288);
+    };
+};
+```
+</p></details>
+
+This information can also be used from inside a mod project. As demonstrated for the symbol `NINJA_VERSION` above, a mod can create a stub constant in the mod scripts
+
+```D
+const int NINJA_PATCHES = 0;
+```
+
+and later check if it has been filled with a pointer to a `zCArray`.
+
+```D
+const int NINJA_PATCHES = 0;
+
+// ...
+
+repeat(i, Ninja_GetPatchNum()); var int i;
+    if (Hlp_StrCmp(Ninja_GetPatchName(i), "PATCHNAME")) {
+        // The patch "PATCHNAME" is installed!
+        break;
+    };
+end;
+```
+
+### NINJA_SYMBOLS_START
+
+To differentiate between Daedalus symbols present in the underlying mod (DAT file) and the ones introduced by patches, Ninja adds a divider symbol to the symbol tables before adding any symbols from the patches. Internally this is used to add exceptions for patch specific symbols.
+
+Likewise, a patch can make use of this divider symbol. Since this symbol is an instance, the comparison by symbol index is very convenient.
+
+```D
+var int id; id = MEM_GetSymbolIndex("Variable");
+if (id < NINJA_SYMBOLS_START) {
+    // Symbol was introduced by the mod
+} else {
+    // Symobl is part of a patch
+};
+```
+
+## Common Symbols
 
 It is very important to mention that a patch should never presuppose any, not even the most commonly used, variables (or symbols in general). A good example is AI variables of NPC. These are present in the original games and will mostly be used in the same way in mods. This assumption is simply too weak. Mods can and will rename and repurpose those variables, as well as any other symbol, of the original scripts. Every time a patch references a symbol that "should" exist in the mod, it is always better to refer to it only by its name in a string (to prevent parser errors, i.e. "Unknown Identifier") and check for its existence with the Ikarus function `MEM_FindParserSymbol`. If confirmed, its content can be read from `zCPar_Symbol.content` and if not, a default value should be readily available.
 
@@ -272,6 +420,8 @@ if (MEM_FindParserSymbol("Variable")) {
     value = 10; // Default value if the variable does not exist
 };
 ```
+
+## Localization
 
 As well as patches are inter-game compatible, they can also be easily designed to be multi-lingual, which is highly encouraged. This involves strings in content and menu scripts only. String constants can be adjusted according to language with suitable if-conditions in the initialization function, see [Content Initialization Functions](#content-initialization-functions). This may look like this.
 
