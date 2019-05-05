@@ -4,7 +4,7 @@ If a patch does not seem to work properly, this might be due to incompatibilitie
 
 If the game crashes or closes down before that, start the zSpy.exe application (usually in `[GothicDirectory]\_work\Tools\zSpy\` or `[GothicDirectory]\System\`). In *Options → Logging*, add checkmarks for all categories (information, warnings, faults and critical errors).
 
-Ninja will detect when the zSpy is running and enable logging automatically. Wait for the crash to happen, save the log (*File → Save as...*) and post it in this forum thread along with information about the used mod and any other active patches. Help is on the way!
+Ninja will detect when the zSpy is running and enable logging automatically. Wait for the crash to happen, save the log (*File → Save as...*) and post it in [[this forum thread|Contact-and-Discussion#wiki-wrapper]] along with information about the used mod and any other active patches. Help is on the way!
 
 # Confirm That Ninja is Active
 
