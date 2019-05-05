@@ -47,6 +47,8 @@
  &nbsp; &nbsp; [[Detect zSpy|Other-Mechanics#detect-zspy]]  
  &nbsp; &nbsp; [[Incompatibility List for Mods|Other-Mechanics#incompatibility-list-for-mods]]
 
+[[Technical Details|Technical-Details#wiki-wrapper]]
+
 [[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
  &nbsp; &nbsp; [[Logging|Debugging#Logging]]
@@ -66,6 +68,8 @@
  &nbsp; &nbsp; [[In-Game|Checksums#in-game]]
 
 [[Changelog|Changelog#wiki-wrapper]]
+
+[License](../master/blob/LICENSE)
 
 [[Acknowledgements|Acknowledgements#wiki-wrapper]]
 
