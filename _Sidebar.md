@@ -30,7 +30,7 @@
  &nbsp; &nbsp; &nbsp; &nbsp; [[Daedalus Hooks|Inject-Changes#daedalus-hooks]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Inserting NPC|Inject-Changes#inserting-npc]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Disallow Saving|Inject-Changes#disallow-saving]]  
- &nbsp; &nbsp; &nbsp; &nbsp; [[Help Symbols|Inject-Changes#helper-symbols]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Helper Symbols|Inject-Changes#helper-symbols]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_VERSION|Inject-Changes#ninja_version]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_MODNAME|Inject-Changes#ninja_modname]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_PATCHES|Inject-Changes#ninja_patches]]  
