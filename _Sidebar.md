@@ -49,7 +49,12 @@
 
 [[Technical Details|Technical-Details#wiki-wrapper]]
 
-[[Applications and Examples|Applications and Examples#wiki-wrapper]]
+[[Applications and Examples|Applications and Examples#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Add New NPC|Applications-and-Examples#add-new-npc]]  
+ &nbsp; &nbsp; [[Add New Dialogs|Applications-and-Examples#add-new-dialogs]]  
+ &nbsp; &nbsp; [[Add New Spells|Applications-and-Examples#add-new-spells]]  
+ &nbsp; &nbsp; [[Add New World|Applications-and-Examples#add-new-world]]  
+ &nbsp; &nbsp; [[Translation Patch|Applications-and-Examples#translation-patch]]
 
 [[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
