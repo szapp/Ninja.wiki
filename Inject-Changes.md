@@ -227,6 +227,34 @@ More elaborate patches might add a new world or similar. It should be noted that
 
 If the gameplay that takes place in the new world is expected to be rather short, the developer could include the [EnforceSavingPolicy](https://forum.worldofplayers.de/forum/threads/?p=12449815) script to prevent the player from creating game saves during that portion of the game. Some of its functions are included in the preserved symbols list, and should be hooked instead, see [Preserved Symbols](#preserved-symbols) and [Daedalus Hooks](#daedalus-hooks).
 
+
+<details><summary>Click to show code</summary>
+<p>
+
+```D
+/*
+ * Hook saving policy (Ninja does not allow overwriting the saving policy functions, only hooking them)
+ * This function is to be called from Ninja_[PatchName]_Init after proper initialization of Ikarus and LeGo
+ */
+func void Ninja_[PatchName]_SavingPolicyInit() {
+    HookDaedalusFunc(AllowSaving, Ninja_[PatchName]_SavingPolicy);
+};
+
+/*
+ * Disallow saving when in the unknown world (hooks AllowSaving)
+ */
+func int Ninja_[PatchName]_SavingPolicy() {
+    if (Ninja_[PatchName]_Quest == Ninja_[PatchName]_InWorld) {
+        // If the player is currently in the new world, disallow saving by all means
+        return FALSE;
+    } else {
+        // Otherwise continue with the original saving policy of the mod (if present)
+        ContinueCall();
+    };
+};
+```
+</p></details>
+
 Alternatively, or if the period in the new world is expected to be longer resulting in a complete new story line, the patch should be advertised as such and educate the player thoroughly that removal of the patch is not possible once added.
 
 ## Further Information
