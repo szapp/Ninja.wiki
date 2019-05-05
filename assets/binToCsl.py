@@ -141,7 +141,8 @@ def convertOU(file):
 
 if __name__ == '__main__':
     if len(sys.argv) <= 1:
-        print('Usage: %s directory-containing-bin' % os.path.basename(sys.argv[0]))
+        print('Usage: %s directory-containing-bin'
+              % os.path.basename(sys.argv[0]))
         exit(1)
 
     os.chdir(sys.argv[1])
