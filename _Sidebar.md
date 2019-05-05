@@ -40,7 +40,12 @@
  &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
  &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]
 
-[[Other Mechanics|Other-Mechanics#wiki-wrapper]]
+[[Other Mechanics|Other-Mechanics#wiki-wrapper]]  
+ &nbsp; &nbsp; [[Remove Invalid NPC|Other-Mechanics#remove-invalid-npc]]  
+ &nbsp; &nbsp; [[Safety Checks in Externals|Other-Mechanics#safety-checks-in-externals]]  
+ &nbsp; &nbsp; [[Preserve Integer Variables|Other-Mechanics#preserve-integer-variables]]  
+ &nbsp; &nbsp; [[Detect zSpy|Other-Mechanics#detect-zspy]]  
+ &nbsp; &nbsp; [[Incompatibility List for Mods|Other-Mechanics#incompatibility-list-for-mods]]
 
 [[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
