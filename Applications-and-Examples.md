@@ -184,7 +184,7 @@ func int Ninja_[PatchName]_Spell_ProcessMana_Release(var int manaInvested) {
 ```
 </p></details>
 
-Following the [[Localization|Inject-Changes#localization] example, the spell names and descriptions can be made auto-adjustable on the mod language.
+Following the [[Localization|Inject-Changes#localization]] example, the spell names and descriptions can be made auto-adjustable on the mod language.
 
 To get a complete picture, it is recommended to view the source code of the FirstMageKit patch.
 
@@ -403,4 +403,4 @@ Translation\Menu.d
 ```
 </p></details>
 
-Depending on the alphabet, the respective font files will also have to be included at their usual paths in the _work directory.
+Depending on the alphabet, the respective font files will also have to be included at their usual paths in the `\_work\Data\Textures\` directory.
