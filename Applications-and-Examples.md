@@ -30,9 +30,9 @@ When making the NPC persistent in game saves instead (which seems to be the easi
 
 # Add New Dialogs
 
-Adding new dialogs does not differ from the conventional way. A dialog script is created - of course with unique names following the [[Naming Conventions|Inject-Changes#naming-conventions]]. Ninja will add the new dialog instances to the cutscene info library. The output units can be extracted from the new script with the Gothic Spacer or tools like [Redefix](https://forum.worldofplayers.de/forum/threads/745791). The resulting output unit file is added to patch and the new dialog is fully integrated into patch.
+Adding new dialogs does not differ from the conventional way. A dialog script is created - of course with unique names following the [[Naming Conventions|Inject-Changes#naming-conventions]]. Ninja will add the new dialog instances to the cutscene info library. The output units can be extracted from the new script with the Gothic Spacer or tools like [Redefix](https://forum.worldofplayers.de/forum/threads/745791). The resulting output unit file is also added to the patch and the new dialog is fully integrated into patch.
 
-Across saving and loading Gothic will remember which dialogs were told and which weren't. However, if removing the patch is unloaded this information will be lost when saving the game.
+Across saving and loading Gothic will remember which dialogs were told and which weren't. However, if the patch is unloaded this information will be lost when saving the game.
 
 # Add New Spells
 
