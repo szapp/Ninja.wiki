@@ -38,9 +38,9 @@ Across saving and loading Gothic will remember which dialogs were told and which
 
 First and foremost, the idea of adding new spells to the game is controversial. From the annual Gothic modding meeting in April 2019 it became apparent that mod developers have different opinions on adding spells to a mod that was not intended to provide them. Aside from balancing issues on mana usage and combat, new spells may inherently break the entire game.
 
-Keeping that in mind, it is also very difficult to add new spells on a technical level. This is due to the various static Daedalus arrays that spells, their animations and effects are registered in. These static arrays (`spellFxInstanceNames`, `spellFxAniLetters` and `TXT_SPELLS`) cannot be enlarged by Ninja without completely rewriting their content. This is of course no option, because mods will have different spells in these arrays.
+Keeping that in mind, it is also very difficult to add new spells on a technical level. This is due to the various static Daedalus arrays that spells, their animations and effects are registered in. These static arrays (`spellFxInstanceNames`, `spellFxAniLetters` and `TXT_SPELLS`) cannot be enlarged by Ninja without completely rewriting their content. This is of course not an option, because mods will have different spells in these arrays.
 
-To still be able to incorporate new spells into the game with a patch, these static arrays can be enlarged "after the fact", that is, dynamically with Daedalus using Ikarus at initialization of the patch. The scripts below were developed for the FirstMageKit patch, but kindly is provided here for re-use (mentioning this page as the source is highly encouraged).
+To still be able to incorporate new spells into the game with a patch, these static arrays can be enlarged "after the fact", that is, dynamically with Daedalus using Ikarus at initialization of the patch. The scripts below were developed for the FirstMageKit patch, but are kindly provided here for re-use (mentioning this page as the source is highly encouraged).
 
 <details><summary>Click to show code</summary>
 <p>
