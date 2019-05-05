@@ -207,7 +207,8 @@ To actually change the world from within the game, the following function will b
 
 ```D
 func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
-    const int oCGame__TriggerChangeLevel = 7109360; //0x6C7AF0
+    const int oCGame__TriggerChangeLevel_G1 = 6542464; //0x63D480
+    const int oCGame__TriggerChangeLevel_G2 = 7109360; //0x6C7AF0
 
     var int waypointPtr; waypointPtr = _@s(waypoint);
     var int levelPtr; levelPtr = _@s(level);
@@ -217,7 +218,8 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
     if (CALL_Begin(call)) {
         CALL_PtrParam(_@(waypointPtr));
         CALL_PtrParam(_@(levelPtr));
-        CALL__thiscall(_@(gamePtr), oCGame__TriggerChangeLevel);
+        CALL__thiscall(_@(gamePtr), MEMINT_SwitchG1G2(oCGame__TriggerChangeLevel_G1,
+                                                      oCGame__TriggerChangeLevel_G1));
         call = CALL_End();
     };
 };
