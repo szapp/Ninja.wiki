@@ -188,7 +188,7 @@ Following the [[Localization|Inject-Changes#localization] example, the spell nam
 
 To get a complete picture, it is recommended to view the source code of the FirstMageKit patch.
 
-# Handle New World
+# Add New World
 
 Adding a new world with a patch usual presupposes a new story/quest line. Whether a patch is the best place to add new story elements is questionable, difficult to implement (conceptually and technically), requires a lot of technical foresight, but is definitely possible.
 
