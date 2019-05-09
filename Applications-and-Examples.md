@@ -261,7 +261,7 @@ Extracting a list of all strings (including the auto-named inline strings) from 
 
 To edit the output units, they should be available in CSL format, as the binary counterpart (BIN format) is not easy to edit. Here as well, only as proof of concept, a [python script](assets/binToCsl.py) (right click, save as) was written to convert BIN files to CSL files. The script is not very optimized and very slow. Correctness and stability cannot be guaranteed and its usage is not recommended.
 
-Effectively, such a translation patch consists of three files (here exemplary snippets for the German mod [Legend of Ahssûn](http://legendofahssun.worldofgothic.com)).
+Effectively, such a translation patch consists of three files (here exemplary snippets for the German mod [Legend of Ahssûn](http://legendofahssun.worldofgothic.com) translated to French).
 
 <details><summary><code>\Ninja\[PatchName]\Translation\Content.d</code></summary>
 <p>
@@ -402,5 +402,7 @@ Translation\Content.d
 Translation\Menu.d
 ```
 </p></details>
+
+Because of overwriting inline strings, this patch is almost guaranteed to crash with any other mod. Thus, it is high recommended to specify the name of the mod within the patch name, e.g. `LoAFrench`.
 
 Depending on the alphabet, the respective font files will also have to be included at their usual paths in the `\_work\Data\Textures\` directory.
