@@ -65,6 +65,7 @@ Relevant chapters for players can be found [[here|For-Players#wiki-content]].
 
 [[Applications and Examples|Applications and Examples#wiki-wrapper]]  
  &nbsp; &nbsp; [[Add New NPC|Applications-and-Examples#add-new-npc]]  
+ &nbsp; &nbsp; [[Set AI Variables|Applications-and-Examples#set-ai-variables]]  
  &nbsp; &nbsp; [[Add New Dialogs|Applications-and-Examples#add-new-dialogs]]  
  &nbsp; &nbsp; [[Add New Spells|Applications-and-Examples#add-new-spells]]  
  &nbsp; &nbsp; [[Add New World|Applications-and-Examples#add-new-world]]  
