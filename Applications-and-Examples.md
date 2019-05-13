@@ -28,6 +28,41 @@ Although not required for inserting the NPC, the player (`hero`) is waited for t
 
 When making the NPC persistent in game saves instead (which seems to be the easier option), it should be kept in mind that the NPC will vanish from the game save if the patch is unloaded. Thus, checking if the NPC still exists on initialization is inevitable in either approach.
 
+Additionally, it is important to not presuppose any items, or AI variables a new NPC might have. The underlying mods might not have them.
+
+# Set AI Variables
+
+While adding a new NPC to the game, setting certain AI variables may be necessary. However, mods may rename, replace or delete them, such that the simple line
+```D
+aivar[AIV_IgnoresArmor] = TRUE;
+```
+may cause a crash (actually parsing error) for any mod that may have removed the constant `AIV_IgnoresArmor`.
+
+In order to approach this in a more secure way, here is a function that checks for the existence of an AI variable before setting it. If the constant of the AI variable does not exist, nothing happens.
+```D
+func void Ninja_[PatchName]_SetAIVarSafe(var C_Npc slf, var string AIVarName, var int value) {
+    var int symb; symb = MEM_GetParserSymbol(AIVarName);
+    if (symb) {
+        var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
+        MEM_WriteStatArr(slf.aivar, idx, value);
+    };
+};
+```
+The recommended approach is to remove any AI variables from the NPC instance script and instead set them afterwards in a separate function. Here is an example:
+```D
+func void Ninja_[PatchName]_InitSomeAIVars(var C_Npc slf) {
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_IgnoresArmor",       TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_IgnoresFakeGuild",   TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Murder",      TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Theft",       TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Sheepkiller", TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_NoFightParker",      TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_NewsOverride",       TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_EnemyOverride",      TRUE);
+    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
+};
+```
+
 # Add New Dialogs
 
 Adding new dialogs does not differ from the conventional way. A dialog script is created - of course with unique names following the [[Naming Conventions|Inject-Changes#naming-conventions]]. Ninja will add the new dialog instances to the cutscene info library. The output units can be extracted from the new script with the Gothic Spacer or tools like [Redefix](https://forum.worldofplayers.de/forum/threads/745791). The resulting output unit file is also added to the patch and the new dialog is fully integrated into patch.
