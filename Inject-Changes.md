@@ -364,6 +364,8 @@ func string Ninja_GetPatchName(var int index) {
     var int patch; patch = Ninja_GetPatchObj(index);
     if (patch) {
         return STR_FromChar(patch+4);
+    } else {
+        return "";
     };
 };
 
@@ -371,6 +373,8 @@ func string Ninja_GetPatchDescription(var int index) {
     var int patch; patch = Ninja_GetPatchObj(index);
     if (patch) {
         return STR_FromChar(patch+4+288);
+    } else {
+        return "";
     };
 };
 ```
