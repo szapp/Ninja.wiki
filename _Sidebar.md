@@ -34,7 +34,7 @@
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_VERSION|Inject-Changes#ninja_version]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_MODNAME|Inject-Changes#ninja_modname]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_PATCHES|Inject-Changes#ninja_patches]]  
- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_SYMBOLS_START|Inject-Changes#ninja_symbols_start]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[NINJA_SYMBOL_…|Inject-Changes#ninja_symbols_start]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Common Symbols|Inject-Changes#common-symbols]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Localization|Inject-Changes#localization]]  
  &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
