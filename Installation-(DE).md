@@ -1,6 +1,6 @@
 <div align="right"><table><td><a href="Installation-(EN)#wiki-wrapper">Show this page in English <img src="media/flagEN.png" /></a></td></table></div>
 
-Ninja kann (hier)(../releases/latest) heruntergeladen werden. Das ist der einzig offizielle Downloadlink, der immer die aktuellste Version bereitstellt. Zur selbstständigen Überprüfung können die Prüfsummen in [[Checksums|Checksums#wiki-wrapper]] gefunden werden.
+Ninja kann [hier](../releases/latest) heruntergeladen werden. Das ist der einzig offizielle Downloadlink, der immer die aktuellste Version bereitstellt. Zur selbstständigen Überprüfung können die Prüfsummen in [[Checksums|Checksums#wiki-wrapper]] gefunden werden.
 
 # Anforderungen
 
