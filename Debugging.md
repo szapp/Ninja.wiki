@@ -2,12 +2,12 @@ Ninja provides limited but sufficient options for debugging. These are both rele
 
 # Console
 
-Ninja adds itself as command to the in-game default console. By typing Ninja into the console, version and build information of Ninja is displayed as well as a list of active patches in ascending order of their timestamps.
-Entering Ninja PatchName, for any of the active patches displays a short description of the patch. This description corresponds to the VDF header comment, as mentioned in [[VDF Header|Solution#vdf-header]].
+Ninja adds itself as command to the in-game default console. By typing `Ninja` into the console, version and build information of Ninja is displayed as well as a list of active patches in ascending order of their timestamps.
+Entering `Ninja PatchName`, for any of the active patches displays a short description of the patch. This description corresponds to the VDF header comment, as mentioned in [[VDF Header|Solution#vdf-header]].
 
 # Logging
 
-As mentioned in 4, Ninja enables the zSpy if it is open at game start and sets its logging to level five if not already higher. The filter of the zSpy is required to be set to all events including information (not just warnings and errors).
+As mentioned in [[Other Mechanics|Other-Mechanics#detect-zspy]], Ninja enables the zSpy if it is open at game start and sets its logging to level five if not already higher. The filter of the zSpy is required to be set to all events including information (not just warnings and errors).
 
 Ninja itself logs the most significant of its actions with level five. More detailed information is available at level six or higher. All messages are indicated by the unique author-prefix "J:" as well as a message prefix "NINJA:". This allows setting the text filter specifically to show Ninja messages only.
 
