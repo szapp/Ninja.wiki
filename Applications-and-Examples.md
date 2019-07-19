@@ -51,15 +51,15 @@ func void Ninja_[PatchName]_SetAIVarSafe(var C_Npc slf, var string AIVarName, va
 The recommended approach is to remove any AI variables from the NPC instance script and instead set them afterwards in a separate function. Here is an example:
 ```D
 func void Ninja_[PatchName]_InitSomeAIVars(var C_Npc slf) {
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_IgnoresArmor",       TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_IgnoresFakeGuild",   TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Murder",      TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Theft",       TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_Ignore_Sheepkiller", TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_NoFightParker",      TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_NewsOverride",       TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_EnemyOverride",      TRUE);
-    Ninja_OldRelics_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresArmor",       TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresFakeGuild",   TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Murder",      TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Theft",       TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Sheepkiller", TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_NoFightParker",      TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_NewsOverride",       TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_EnemyOverride",      TRUE);
+    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
 };
 ```
 
