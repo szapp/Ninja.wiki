@@ -280,10 +280,10 @@ These symbols will be created by Ninja and do not have to exist in the scripts b
 
 ### NINJA_VERSION
 
-The version of the current instance of Ninja can be dynamically read from the constant `NINJA_VERSION`. This is an integer combining the base and major version of Ninja. For Ninja version `1.2` this integer will be `12`. This may be useful to make sure that certain features of Ninja are available based on the version number.
+The version of the current instance of Ninja can be dynamically read from the constant `NINJA_VERSION`. This is an integer combining the base (one digit), major (one digit) and minor (two digits) version of Ninja. For Ninja version `2.0.01` this integer will be `2001`. This may be useful to make sure that certain features of Ninja are available based on the version number.
 
 ```D
-if (NINJA_VERSION < 20) {
+if (NINJA_VERSION < 2000) {
     MEM_SendToSpy(zERR_TYPE_FATAL, "Please update Ninja to version 2.0 or higher.");
 };
 ```
