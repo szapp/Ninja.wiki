@@ -1,4 +1,4 @@
-### v2.0: TBA
+### v2.0.01: Nov 4, 2019
 * Remove Ninja from the patches, into a DLL for compatibility
 * Remove dependency on the SystemPack
 * Unify Ninja for Gothic and Gothic 2 NotR for inter-game compatible patches
@@ -12,7 +12,7 @@
 * Supply (but don’t apply) suitably modified versions of Ikarus and LeGo, such as non-persistent PermMem handles for patches, and merging of LeGo flags on consecutive initializations
 * Supply Ninja version, current mod name and index of patch symbols to Daedalus
 * Log more events in the zSpy
-* Detect and enable the zSpy for logging
+* Detect and enable the zSpy for logging (if open)
 * Add cautionary measures for adding NPC with a patch
 * Remove invalid NPC objects on game loading
 * Introduce minor safety checks to three external functions
