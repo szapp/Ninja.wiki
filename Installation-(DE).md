@@ -15,3 +15,5 @@ Falls Gothic im Programme Ordner installiert ist, sind administrative Rechte erf
 # Installationsanleitung
 
 Das Setup führt durch den Installationsprozess und fragt nach dem Pfad zum installierten Spiel. Falls Gothic im Programme Ordner installiert ist, sind administrative Rechte erforderlich.
+
+Bei Problemen, siehe [[Troubleshooting|Troubleshooting-(DE)#wiki-wrapper]].
