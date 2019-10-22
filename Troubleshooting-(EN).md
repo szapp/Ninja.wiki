@@ -18,14 +18,14 @@ To confirm, that a patch is loaded, type `Ninja` into the default in-game consol
 
 Entering `Ninja PatchName` into the console will give you a brief description about the patch named `PatchName`.
 
-# Errors
+# Error Messages
 
 Click to expand and view the explanations.
 
 <details><summary><b>One of your patches is outdated (Ninja <= 1.2)</b></summary>
 <p>
 
-One of the installed patches uses Ninja <= 1.2 and is thus outdated. Update or remove that patch to proceed.
+One of the installed patches uses an old version of Ninja and is thus outdated. Update or remove that patch to proceed.
 <br><br>
 </p></details>
 <details><summary><b>Ninja was attached too late (after VDFS)</b></summary>
