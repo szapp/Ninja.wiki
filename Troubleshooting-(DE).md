@@ -16,3 +16,33 @@ Falls das Spiel im Programme Ordner installiert ist, benötigt Ninja administrat
 Um zu überprüfen, dass ein Patch geladen ist, kann in der Konsole im Spiel `Ninja` eingegeben werden. Unter den Versionsinformationen zu Ninja werden alle geladenen Patches aufgelistet. Falls der Patch in Frage nicht angezeigt wird, wurde er entweder nicht richtig installiert oder ist inkompatibel mit der aktiven Mod.
 
 Über Eingabe von `Ninja PatchName` in die Konsole wird eine kurze Beschreibung zu dem Patch mit dem Namen `PatchName` angezeigt.
+
+# Fehlermeldungen
+
+Zum Zeigen der Erklärungen aufklappen.
+
+<details><summary><b>One of your patches is outdated (Ninja <= 1.2)</b></summary>
+<p>
+
+Ein installierter Patch nutzt eine veraltete Version von Ninja. Der Patch muss entweder aktualisiert oder entfernt werden, um fortzufahren.
+<br><br>
+</p></details>
+<details><summary><b>Ninja was attached too late (after VDFS)</b></summary>
+<p>
+
+Ninja wird falsch geladen. Eine Neuinstallation von Ninja behebt dieses Problem in den meisten Fällen.  
+Bei Benutzung von Union, muss `Ninja.dll**` in der `PluginList` in der `Union.ini` eingetragen sein und Union muss mindestens auf Version 1.0e aktualisiert sein.
+<br><br>
+</p></details>
+<details><summary><b>Version mismatch of [Ikarus/LeGo]</b></summary>
+<p>
+
+Ein ungültiger Patch ist installiert. Der Patch muss entfernt werden, um fortzufahren.
+<br><br>
+</p></details>
+<details><summary><b>The [Ikarus/LeGo] version of the game is newer than that of Ninja</b></summary>
+<p>
+
+Die installierte Version von Ninja ist veraltet. Die neuste Version findet sich [hier](../../releases/latest).
+<br><br>
+</p></details>
