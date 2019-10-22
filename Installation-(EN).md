@@ -16,3 +16,5 @@ If Gothic is installed in the Program Files directory, administrative privileges
 # Installation Instructions
 
 The setup guides through the installation and will ask for the path to the installed game. If Gothic is installed in the Program Files directory, administrative privileges are necessary.
+
+When encountering problems, check [[Troubleshooting|Troubleshooting-(EN)#wiki-wrapper]].
