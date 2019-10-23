@@ -21,7 +21,8 @@ The complete table of contents can be found [[here|Home#wiki-content]].
 
 <a href="Troubleshooting-(EN)#wiki-wrapper">Troubleshooting <img src="media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#wiki-wrapper"><img src="media/flagDE.png" height="11px"/></a>  
  &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-ninja-is-active">Is Ninja Active <img src="media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist"><img src="media/flagDE.png" height="11px"/></a>  
- &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="media/flagDE.png" height="11px"/></a>
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="media/flagDE.png" height="11px"/></a>  
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#error-messages">Error Messages <img src="media/flagEN.png"  height="11px"/></a> <a href="Troubleshooting-(DE)#fehlermeldungen"><img src="media/flagDE.png" height="11px"/></a>
 
 [Download](../releases/latest)
 
