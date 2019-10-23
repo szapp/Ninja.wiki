@@ -44,6 +44,6 @@ There is a malformatted patch installed. Remove the patch to continue.
 <details><summary><b>The [Ikarus/LeGo] version of the game is newer than that of Ninja</b></summary>
 <p>
 
-Your Ninja version is outdated. Install the newest version found [here](../../releases/latest).
+Your Ninja version is outdated. Install the newest version found [here](../releases/latest).
 <br><br>
 </p></details>
