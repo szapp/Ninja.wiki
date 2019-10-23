@@ -43,6 +43,6 @@ Ein ungültiger Patch ist installiert. Der Patch muss entfernt werden, um fortzu
 <details><summary><b>The [Ikarus/LeGo] version of the game is newer than that of Ninja</b></summary>
 <p>
 
-Die installierte Version von Ninja ist veraltet. Die neuste Version findet sich [hier](../../releases/latest).
+Die installierte Version von Ninja ist veraltet. Die neuste Version findet sich [hier](../releases/latest).
 <br><br>
 </p></details>
