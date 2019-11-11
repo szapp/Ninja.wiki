@@ -34,13 +34,13 @@ Ninja wird falsch geladen. Eine Neuinstallation von Ninja behebt dieses Problem 
 Bei Benutzung von Union, muss `Ninja.dll**` in der `PluginList` in der `Union.ini` eingetragen sein und Union muss mindestens auf Version 1.0e aktualisiert sein.
 <br><br>
 </p></details>
-<details><summary><b>Version mismatch of [Ikarus/LeGo]</b></summary>
+<details><summary><b>Version mismatch of [Ikarus/LeGo]. Ikarus/LeGo must not be contained in any patch.</b></summary>
 <p>
 
 Ein ungültiger Patch ist installiert. Der Patch muss entfernt werden, um fortzufahren.
 <br><br>
 </p></details>
-<details><summary><b>The [Ikarus/LeGo] version of the game is newer than that of Ninja</b></summary>
+<details><summary><b>Version mismatch of [Ikarus/LeGo]. Game: [x], Ninja: [y]</b></summary>
 <p>
 
 Die installierte Version von Ninja ist veraltet. Die neuste Version findet sich [hier](../releases/latest).
