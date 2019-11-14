@@ -69,7 +69,7 @@ Ninja_PatchName_VariableName
 
 ### Preserved Symbols
 
-Some symbols will not be overwritten. This includes empty functions and a set of selected symbols that would jeopardize the functionality of the underlying mod. A list of these symbols can be found [here](../blob/master/src/data/symbols.asm#L5-L999). If a patch, however, relies on changing them, this can be done subsequently by setting them from inside a function. Preserved functions can, in turn, be hooked. For more details, see [Daedalus Hooks](#daedalus-hooks) below.
+Some symbols will not be overwritten. This includes empty functions and a set of selected symbols that would jeopardize the functionality of the underlying mod. A list of these symbols can be found [here](../blob/master/src/data/symbols.asm#L8-L999). If a patch, however, relies on changing them, this can be done subsequently by setting them from inside a function. Preserved functions can, in turn, be hooked. For more details, see [Daedalus Hooks](#daedalus-hooks) below.
 
 ## Content Initialization Functions
 
