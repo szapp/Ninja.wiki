@@ -491,12 +491,12 @@ Animations and armor are collectively "registered" in the MDS files. (In Gothic 
 
 Whenever Gothic is loading a model (`zCModelPrototype`) from its MDS/MSB file, Ninja looks for a file matching the model name and parses it directly afterwards. This means these changes are only applied once a model is loaded during the game. To replace or add new animations or register new armor, an MDS file corresponding to the respective model is required. The model is specified by the file name.
 
-Corresponding to | Expected File Path (Ninja) | Model    | Gothic 1 | Gothic 2 | Both
----------------- | -------------------------- | -------- | -------- | -------- | ----
-Humans.mds       | \Ninja\PatchName\Anims_    | Humans   | _G1.mds  | _G2.mds  | .mds
-Bloodfly.mds     |                            | Bloodfly |          |          |
-Gobbo.mds        |                            | Gobbo    |          |          | 
-&nbsp;           |                            | ...      |          |          | 
+Corresponds to | Expected File Path (Ninja) | Model    | Gothic 1 | Gothic 2 | Both
+-------------- | -------------------------- | -------- | -------- | -------- | ----
+Humans.mds     | \Ninja\PatchName\Anims_    | Humans   | _G1.mds  | _G2.mds  | .mds
+Bloodfly.mds   |                            | Bloodfly |          |          |
+Gobbo.mds      |                            | Gobbo    |          |          | 
+&nbsp;         |                            | ...      |          |          | 
 
 The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
 
