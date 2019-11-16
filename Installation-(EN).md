@@ -11,6 +11,8 @@ Gothic            | Gothic 2 NotR
 Version 1.08k_mod | Reportversion 2.6.0.0
 
 
+Ninja is compatible with both SystemPack (>= 1.7) and Union (>= 1.0e).
+
 If Gothic is installed in the Program Files directory, administrative privileges are necessary.
 
 # Installation Instructions
