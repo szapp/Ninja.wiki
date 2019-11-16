@@ -4,9 +4,17 @@ Ninja’s integrity may be verified by its setup file and by its installed binar
 
 The integrity of the installation setup can be verified with the checksum below.
 
-File name        || SHA-256
------------------|-| ----------------------------------------------------------------
-Ninja-2.0.01.exe || E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
+File name        | SHA-256
+---------------- | ----------------------------------------------------------------
+Ninja-2.0.01.exe | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
+
+<table><thead><tr><th>File name</th><th>SHA-256</th></tr></thead>
+<thead><tr><td width="150">
+Ninja-2.0.01.exe
+</td><td>
+E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
+</td></tr></thead></table>
+
 
 # In-Game
 
