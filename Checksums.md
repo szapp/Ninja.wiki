@@ -6,15 +6,7 @@ The integrity of the installation setup can be verified with the checksum below.
 
 File name        | SHA-256
 ---------------- | ----------------------------------------------------------------
-Ninja-2.0.01.exe | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
-
-<table><thead><tr><th width="40%">File name</th><th>SHA-256</th></tr></thead>
-<tbody><tr><td width="40%">
-Ninja-2.0.01.exe
-</td><td>
-E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
-</td></tr></tbody></table>
-
+`Ninja-2.0.01.exe` | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
 
 # In-Game
 
