@@ -8,8 +8,8 @@ File name        | SHA-256
 ---------------- | ----------------------------------------------------------------
 Ninja-2.0.01.exe | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
 
-<table><thead><tr><th width="500">File name</th><th>SHA-256</th></tr></thead>
-<thead><tr><td width="500">
+<table><thead><tr><th width="500px">File name</th><th>SHA-256</th></tr></thead>
+<thead><tr><td width="500px">
 Ninja-2.0.01.exe
 </td><td>
 E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
