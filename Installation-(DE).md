@@ -10,7 +10,7 @@ Gothic            | Gothic 2 dNdR
 ----------------- | ---------------------
 Version 1.08k_mod | Reportversion 2.6.0.0
 
-Ninja ist sowohl mit SystemPack (>= 1.7) also auch mit Union (>= 1.0e) kompatibel.
+Ninja ist sowohl mit SystemPack (>= 1.7), wie auch mit Union (>= 1.0e) kompatibel, als auch ohne beides.
 
 Falls Gothic im Programme Ordner installiert ist, sind administrative Rechte erforderlich.
 
