@@ -217,7 +217,7 @@ func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust nam
  * Copy essential properties from one to another menu entry
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPtr) { // Adjust name
+func void Ninja_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPtr) {
     if (!dstPtr) || (!srcPtr) {
         return;
     };
@@ -252,7 +252,8 @@ func int Ninja_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
     var int fontHeight;
     const int call = 0;
     if (CALL_Begin(call)) {
-        CALL__thiscall(_@(fontPtr), MEMINT_SwitchG1G2(zCFont__GetFontY_G1, zCFont__GetFontY_G2));
+        CALL__thiscall(_@(fontPtr), MEMINT_SwitchG1G2(zCFont__GetFontY_G1,
+                                                      zCFont__GetFontY_G2));
         CALL_PutRetValTo(_@(fontHeight));
         call = CALL_End();
     };
@@ -273,7 +274,9 @@ func int Ninja_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
  * Insert value into array at specific position
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr, var int pos, var int value) { // Adjust name
+func void Ninja_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
+                                             var int pos,
+                                             var int value) { // Adjust name
     const int zCArray__InsertAtPos_G1 = 6267728; //0x5FA350
     const int zCArray__InsertAtPos_G2 = 6458144; //0x628B20
 
@@ -283,7 +286,8 @@ func void Ninja_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr, var int pos, v
     if (CALL_Begin(call)) {
         CALL_IntParam(_@(pos));
         CALL_PtrParam(_@(valuePtr));
-        CALL__thiscall(_@(zCArray_ptr), MEMINT_SwitchG1G2(zCArray__InsertAtPos_G1, zCArray__InsertAtPos_G2));
+        CALL__thiscall(_@(zCArray_ptr), MEMINT_SwitchG1G2(zCArray__InsertAtPos_G1,
+                                                          zCArray__InsertAtPos_G2));
         call = CALL_End();
     };
 };
