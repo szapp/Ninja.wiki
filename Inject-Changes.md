@@ -252,9 +252,9 @@ func int Ninja_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
     var int fontHeight;
     const int call = 0;
     if (CALL_Begin(call)) {
+        CALL_PutRetValTo(_@(fontHeight));
         CALL__thiscall(_@(fontPtr), MEMINT_SwitchG1G2(zCFont__GetFontY_G1,
                                                       zCFont__GetFontY_G2));
-        CALL_PutRetValTo(_@(fontHeight));
         call = CALL_End();
     };
 
