@@ -11,7 +11,7 @@ from struct import unpack
 import sys
 
 
-def convertOU(file):
+def convertOU(file, enc='utf-8'):
     """
     Convert output units bin to csl
 
@@ -43,25 +43,25 @@ def convertOU(file):
     output = ''
 
     with open(file, 'rb') as f:
-        if f.readline().rstrip() != 'ZenGin Archive':
+        if f.readline().rstrip().decode(enc) != 'ZenGin Archive':
             raise ValueError('Header: Not a ZenGin archive')
-        if f.readline().rstrip() != 'ver 1':
+        if f.readline().rstrip().decode(enc) != 'ver 1':
             raise ValueError('Header: Incorrect version')
-        if f.readline().rstrip() != 'zCArchiverBinSafe':
+        if f.readline().rstrip().decode(enc) != 'zCArchiverBinSafe':
             raise ValueError('Header: Incorrect class')
-        if f.readline().rstrip() != 'BIN_SAFE':
+        if f.readline().rstrip().decode(enc) != 'BIN_SAFE':
             raise ValueError('Header: Incorrect mode')
-        if f.readline().rstrip() != 'saveGame 0':
+        if f.readline().rstrip().decode(enc) != 'saveGame 0':
             raise ValueError('Header: Expected savegame state')
-        date = f.readline().rstrip()
+        date = f.readline().rstrip().decode(enc)
         if not date.startswith('date '):
             raise ValueError('Header: Expected date')
         date = date[date.find(' ')+1:]
-        user = f.readline().rstrip()
+        user = f.readline().rstrip().decode(enc)
         if not user.startswith('user '):
             raise ValueError('Header: Expected user')
         user = user[user.find(' ')+1:]
-        if f.readline().rstrip() != 'END':
+        if f.readline().rstrip().decode(enc) != 'END':
             raise ValueError('Header: Expected END')
 
         # date = datetime.now().strftime('%d.%m.%Y %H:%M:%S')
@@ -96,7 +96,7 @@ def convertOU(file):
             ind_val = unpack('<h', f.read(2))[0]
             hash_val = unpack('<i', f.read(4))[0]
 
-            textbuffer = f.read(str_len)
+            textbuffer = f.read(str_len).decode(enc)
             textbuffer = textbuffer[:str_len]  # + chr(0)
             var_names[ind_val] = textbuffer
         f.seek(pos_seek, 0)
@@ -113,7 +113,7 @@ def convertOU(file):
 
             if byte == 1:
                 str_len, = unpack('<h', f.read(2))
-                line = f.read(str_len)
+                line = f.read(str_len).decode(enc)
                 if line != '[]':
                     next_block = True
                     idx = int(line[line.rfind(' '):-1])
@@ -125,7 +125,7 @@ def convertOU(file):
                 type_n = type_names[ord(f.read(1))]
                 if type_n == 'string':
                     str_len, = unpack('<h', f.read(2))
-                    line = var_n + '=' + type_n + ':' + f.read(str_len)
+                    line = var_n + '=' + type_n + ':' + f.read(str_len).decode(enc)
                 else:
                     val, = unpack('<i', f.read(4))
                     line = var_n + '=' + type_n + ':' + str(val)
@@ -146,6 +146,8 @@ if __name__ == '__main__':
         exit(1)
 
     os.chdir(sys.argv[1])
-    out = convertOU('OU.BIN')
+    enc = sys.argv[2] if len(sys.argv) >= 3 else 'utf-8'
+
+    out = convertOU('OU.BIN', enc)
     with open('OU.csl', 'wb') as f:
-        f.write(out)
+        f.write(bytes(out, enc))
