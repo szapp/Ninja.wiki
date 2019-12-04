@@ -95,7 +95,7 @@ func void Ninja_PatchName_Menu(var int menuPtr)
 
 where `menuPtr` is a zCMenu pointer to the menu that is being opened.
 
-A simple way to use this function to add a new menu entry is demonstrated below. This example adds a new set of menu items to the game settings just above the "BACK" option.
+The simplest way to add a new menu entry with this function is demonstrated below. This example adds a new set of menu items to the game settings just above the "BACK" option. However, this script does not adjust the new menu entries to the existing ones, possibly resulting in an ill-formatted menu. For more a more seamless integration, view the second example.
 
 <details><summary>Click to show code</summary>
 <p>
@@ -184,7 +184,7 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) {
 
 </p></details>
 
-Other menus require more elaborate injections. For example, adding a new entry to the key binding menu properly requires more code, if the new entry is supposed to fit in seamlessly:
+To integrate new menu entries more seamlessly, more elaborate code is necessary. The example below shows how to add a new entry to the key bindings menu while mimiking the existing entries in postion, font and size.
 
 <details><summary>Click to show code</summary>
 <p>
@@ -317,12 +317,12 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
         // If the new ones do not exist yet, create them the first time
         if (!itm1) {
             var zCMenuItem itm;
-            itm1 = Ninja_[PatchName]_CreateMenuItem(itm1Str); // Adjust name
-            itm2 = Ninja_[PatchName]_CreateMenuItem(itm2Str); // Adjust name
+            itm1 = Ninja_[PatchName]_CreateMenuItem(itm1Str);
+            itm2 = Ninja_[PatchName]_CreateMenuItem(itm2Str);
 
             // Copy properties of first key binding entry (left column)
             var int itmF_left; itmF_left = MEM_ArrayRead(items, 1);
-            Ninja_[PatchName]_CopyMenuItemProperties(itm1, itmF_left); // Adjust name
+            Ninja_[PatchName]_CopyMenuItemProperties(itm1, itmF_left);
             itm = _^(itmF_left);
             var int ypos_l; ypos_l = itm.m_parPosY;
 
@@ -331,20 +331,21 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
             rightname = STR_SubStr(rightname, 4, STR_Len(rightname)-4);
             var int itmF_right; itmF_right = MEM_GetMenuItemByString(rightname);
             if (itmF_right) {
-                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_right); // Adjust name
+                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_right);
             } else { // If not found, copy from left column
-                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_left); // Adjust name
+                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_left);
                 itm = _^(itm2);
                 itm.m_parPosX += 2700; // Default x position
             };
             itm = _^(itmF_right);
             var int ypos_r; ypos_r = itm.m_parPosY;
 
-            // Find "BACK" menu item by its selection action (to add the new ones above)
+            // Find "BACK" menu item by its action (to add the new ones above)
             const int index = 0;
             repeat(index, MEM_ArraySize(items));
                 itm = _^(MEM_ArrayRead(items, index));
-                if (itm.m_parOnSelAction == /*SEL_ACTION_BACK*/ 1) && (itm.m_parItemFlags & /*IT_SELECTABLE*/ 4) {
+                if (itm.m_parOnSelAction == /*SEL_ACTION_BACK*/ 1)
+                && (itm.m_parItemFlags & /*IT_SELECTABLE*/ 4) {
                     break;
                 };
             end;
@@ -354,11 +355,11 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
             itm = _^(itm1);
             itm.m_parPosY = y;
             itm = _^(itm2);
-            itm.m_parPosY = y + (ypos_r - ypos_l); // Maintain possible height difference
+            itm.m_parPosY = y + (ypos_r - ypos_l); // Maintain possible difference
 
             // Get maximum height of new entries
-            var int ystep; ystep = Ninja_[PatchName]_MenuItemGetHeight(itm1); // Adjust name
-            var int ystep_r; ystep_r = Ninja_[PatchName]_MenuItemGetHeight(itm2); // Adjust name
+            var int ystep; ystep = Ninja_[PatchName]_MenuItemGetHeight(itm1);
+            var int ystep_r; ystep_r = Ninja_[PatchName]_MenuItemGetHeight(itm2);
             if (ystep_r > ystep) {
                 ystep = ystep_r;
             };
@@ -371,8 +372,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
         };
 
         // Add new entries at the correct position
-        Ninja_[PatchName]_ArrayInsertAtPos(items, index, itm1); // Adjust name
-        Ninja_[PatchName]_ArrayInsertAtPos(items, index+1, itm2); // Adjust name
+        Ninja_[PatchName]_ArrayInsertAtPos(items, index, itm1);
+        Ninja_[PatchName]_ArrayInsertAtPos(items, index+1, itm2);
     };
 
     /* Modify other menus as well:
