@@ -555,6 +555,7 @@ How to access these fields is best illustrated by the following code with `Ninja
 ```D
 /*
  * Functions for retrieving information about loaded patches
+ * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#helper-symbols
  */
 
 func int Ninja_GetPatchNum() {
@@ -653,6 +654,7 @@ As well as patches are inter-game compatible, they can also be easily designed t
 ```D
 /*
  * Guess localization (0 = EN, 1 = DE, 2 = PL, 3 = RU)
+ * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#localization
  */
 func int Ninja_[PatchName]_GuessLocalization() { // Adjust the name!
     var int pan; pan = MEM_GetSymbol("MOBNAME_PAN");
@@ -678,6 +680,7 @@ const string Ninja_[PatchName]_SomeText = "This is English";
 
 /*
  * Function called from content or menu initialization function
+ * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#localization
  */
 func void Ninja_[PatchName]_LocalizeTexts() {
     var int lang; lang = Ninja_[PatchName]_GuessLocalization();
