@@ -636,7 +636,7 @@ It is very important to mention that a patch should never presuppose any, not ev
 
 ```D
 var int value;
-if (MEM_FindParserSymbol("Variable")) {
+if (MEM_FindParserSymbol("Variable") != -1) {
     var zCPar_Symbol symb; symb = _^(MEM_GetSymbol("Variable"));
     value = symb.content;
 } else {
