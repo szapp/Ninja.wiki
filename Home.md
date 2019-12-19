@@ -5,7 +5,7 @@ Ninja introduces the possibility of true modular modifications for the
 video games Gothic and Gothic 2 Night of the Raven.
 
 This documentation is written primarily for patch developers.  
-Relevant chapters for players can be found [[here|For-Players#wiki-content]].  
+**Relevant chapters for players can be found [[here|For-Players#wiki-content]].**  
 &nbsp;</div>
 
 <div align="center">
