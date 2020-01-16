@@ -71,3 +71,7 @@ It is important to note that Ninja is a bad place to start if new to Gothic modd
 All patches are compatible with both Gothic and Gothic 2 NotR by design. On the one hand, this makes maintaining patches easier (there is no need for separate patches). And on the other hand, it encourages developers to create patches compatible with both games from the start.
 
 When injecting changes from a patch, Ninja first looks for the files with a postfix specific to the current game (e.g. `_G1` or `_G2`) and only if not found, falls back to files without postfix. This behavior is useful to deal with subtle differences between the games. It also allows (parts of) a patch to be exclusive to one game while being ignored by the other.
+
+---
+
+To find out how the changes are put in place, read on in the chapter [[Inject Changes|Inject-Changes#wiki-wrapper]].
