@@ -75,7 +75,7 @@ First and foremost, the idea of adding new spells to the game is controversial. 
 
 Keeping that in mind, it is also very difficult to add new spells on a technical level. This is due to the various static Daedalus arrays that spells, their animations and effects are registered in. These static arrays (`spellFxInstanceNames`, `spellFxAniLetters` and `TXT_SPELLS`) cannot be enlarged by Ninja without completely rewriting their content. This is of course not an option, because mods will have different spells in these arrays.
 
-To still be able to incorporate new spells into the game with a patch, these static arrays can be enlarged "after the fact", that is, dynamically with Daedalus using Ikarus at initialization of the patch. The scripts below were developed for the FirstMageKit patch, but are kindly provided here for re-use (mentioning this page as the source is highly encouraged).
+To still be able to incorporate new spells into the game with a patch, these static arrays can be enlarged "after the fact", that is, dynamically with Daedalus using Ikarus at initialization of the patch. The scripts below were developed for the [FirstMageKit](https://www.worldofgothic.de/dl/download_620.htm) patch, but are kindly provided here for re-use (mentioning this page as the source is highly encouraged).
 
 <details><summary>Click to show code</summary>
 <p>
@@ -221,7 +221,7 @@ func int Ninja_[PatchName]_Spell_ProcessMana_Release(var int manaInvested) {
 
 Following the [[Localization|Inject-Changes#localization]] example, the spell names and descriptions can be made auto-adjustable on the mod language.
 
-To get a complete picture, it is recommended to view the source code of the FirstMageKit patch.
+To get a complete picture, it is recommended to view the source code of the [FirstMageKit](https://www.worldofgothic.de/dl/download_620.htm) patch.
 
 # Add New World
 
