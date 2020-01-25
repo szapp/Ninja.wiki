@@ -32,7 +32,7 @@ One of the installed patches uses an old version of Ninja and is thus outdated. 
 <p>
 
 Ninja is not being loaded correctly. Reinstalling Ninja may fix the problem.  
-If using Union, make sure `Ninja.dll**` is added to the `PluginList` in `Union.ini` and Union is updated to version 1.0e or higher.
+If using Union, make sure `Ninja.dll**` is added to the `PluginList` in `Union.ini` and Union is updated to version 1.0e or higher. When using Spine, this is done automatically and should not be done manually.
 <br><br>
 </p></details>
 <details><summary><b>Version mismatch of [Ikarus/LeGo]. Ikarus/LeGo must not be contained in any patch.</b></summary>
