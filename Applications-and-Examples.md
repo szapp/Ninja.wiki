@@ -62,6 +62,30 @@ func void Ninja_[PatchName]_InitSomeAIVars(var C_Npc slf) {
     Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
 };
 ```
+Similarly, checking for AI variables should be done analogously.
+```D
+func int Ninja_[PatchName]_GetAIVarSafe(var C_Npc slf, var string AIVarName, var int dflt) {
+    var int symb; symb = MEM_GetParserSymbol(AIVarName);
+    if (symb) {
+        var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
+        return MEM_ReadStatArr(slf.aivar, idx);
+    } else {
+        return dflt; // Return default value, e.g. 0
+    };
+};
+```
+The same holds for checking properties like the NPC guild. All these constants can never be presupposed. Here is an example of how to check for the guild membership of an NPC.
+```D
+func int  Ninja_[PatchName]_GetNpcGuild(var C_Npc slf, var string GIL_NAME) {
+    var int symb; symb = MEM_GetParserSymbol(GIL_NAME);
+    if (symb) {
+        var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
+        return slf.guild == idx;
+    } else {
+        return FALSE;
+    };
+};
+```
 
 # Add New Dialogs
 
