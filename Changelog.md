@@ -1,3 +1,8 @@
+### v2.1.02: TBA
+* Supply index of patch symbols by each patch
+* Improve compatibility
+* ...
+
 ### v2.0.01: Nov 17, 2019
 * Remove Ninja from the patches, into a DLL for compatibility
 * Remove dependency on the SystemPack
