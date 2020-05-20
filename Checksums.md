@@ -4,14 +4,16 @@ Ninja’s integrity may be verified by its setup file and by its installed binar
 
 The integrity of the installation setup can be verified with the checksum below.
 
-File name        | SHA-256
----------------- | ----------------------------------------------------------------
-Ninja-2.0.01.exe | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
+&nbsp;   | File name            | SHA-256
+-------: | -------------------- | ----------------------------------------------------------------
+&#x2794; | **Ninja-2.1.01.exe** | 91E0A88DBB9CBBBF11D9C575EE8DF01D5E312DC7D91ADABADA51D0CD6B070484
+&nbsp;   | ~Ninja-2.0.01.exe~  | E87A73300989C6C0399C1CDB9993825A4B98BB90798F6BE3A7D016AEB832F0EC
 
 # In-Game
 
 The in-game console, as well as the zSpy, provides the CRC32 checksum for comparison. Only the versions listed below are official builds of Ninja.
 
-Version       | Build               | CRC32
-------------- | ------------------- | ----------
-2.0.01        | 2019-11-16 16:16:29 | 0xA01D3681
+&nbsp;   | Version       | Build               | CRC32
+-------: | ------------- | ------------------- | ----------
+&#x2794; | **2.1.01**    | 2020-05-20 08:19:14 | 0x1977B56A
+&nbsp;   | ~2.0.01~     | 2019-11-16 16:16:29 | 0xA01D3681
