@@ -22,7 +22,8 @@ Entering `Ninja PatchName` into the console will give you a brief description ab
 
 Click to expand and view the explanations.
 
-<details><summary><b>One of your patches is outdated (Ninja <= 1.2)</b></summary>
+<details><summary><b>One of your patches is outdated (Ninja <= 1.2)<br>
+ </b><i>or</i><b> Outdated patch found (Ninja < 2)</b></summary>
 <p>
 
 One of the installed patches uses an old version of Ninja and is thus outdated. Update or remove that patch to proceed.
