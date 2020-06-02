@@ -21,7 +21,8 @@ Um zu überprüfen, dass ein Patch geladen ist, kann in der Konsole im Spiel `Ni
 
 Zum Zeigen der Erklärungen aufklappen.
 
-<details><summary><b>One of your patches is outdated (Ninja <= 1.2)</b></summary>
+<details><summary><b>One of your patches is outdated (Ninja <= 1.2)<br>
+</b><i>oder</i><b> Outdated patch found (Ninja < 2)</b></summary>
 <p>
 
 Ein installierter Patch nutzt eine veraltete Version von Ninja. Der Patch muss entweder aktualisiert oder entfernt werden, um fortzufahren.
