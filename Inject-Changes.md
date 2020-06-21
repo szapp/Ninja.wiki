@@ -431,20 +431,21 @@ This solution, as well as it might work, should be regarded as a compromise. Fra
 
 Since Ninja 2.2.02 LeGo-PermMem handles are persistent across saving and loading. This allows even more powerful script features. Created handles are stored in the same fashion as PermMem, but in patch-specific files separate from the files of the mod. This way, removal of a patch that introduces handles no longer leads to problems. Aside from LeGo classes, a patch may even introduce new classes and save handles based on them without issues.
 
-Nevertheless, there remain some technical limitations for handles created through LeGo as part of certain packages. The followning packages are not allowed for use in patches.
+For patches using this functionality it is very important to include a version check of [NINJA_VERSION](#ninja_version) against `2202` to ensure that at least version 2.2.02 of Ninja is installed.
+
+Nevertheless, there remain some technical limitations for handles created through LeGo as part of certain LeGo packages. The followning packages are not allowed for use in patches.
 
 Package        | Access               | Reason/Notes
 -------------- | :------------------: | -----------
-Buffs          | &#10060;          | If the mod or any other patch was using buffs, buffs in a patch would lead to undefined behavior once the patch was removed.
-Talents        | &#10060;          | It cannot be safely established which one is the next free AI-variable.
-Names          | &#10060;          | It relies on the package Talents (see above).
-Gamestate      | &#10060;          | Since there can only be one gamestate event, gamestate listeners from patches cannot be ensured to work across mod and patches and are not guaranteed to be saved (see EventHandler). Alternatives are very easy to implement (e.g. using FrameFunctions).
+Buffs          | &#10060;             | If the mod or any other patch was using buffs, buffs in a patch would lead to undefined behavior once the patch was removed.
+Talents        | &#10060;             | It cannot be safely established which one is the next free AI-variable.
+Names          | &#10060;             | It relies on the package Talents (see above).
+Gamestate      | &#10060;             | Since there can only be one gamestate event, gamestate listeners from patches cannot be ensured to work across mod and patches and are not guaranteed to be saved (see EventHandler). Alternatives are very easy to implement (e.g. using FrameFunctions).
 EventHandler   | strongly discouraged | If the event and its listeners do not both originate from the mod or the same patch, the respective listener will not be archived at all, i.e. it will be lost on saving and loading. Events will only work properly if both the event and all its listeners are created from the identical patch.
 Focusnames     | not recommended      | The function `_Focusnames` is non-overwritable. In order to set coloring of focus names, the function can be hooked instead, using [Daedalus Hooks](#daedalus-hooks). Very careful coding and a lot of foresight is required to not interfere with the scripts of the underlying mod and other patches.
 Saves          | &nbsp;               | The functions `BW_Savegame` and `BR_Savegame` are non-overwritable. In order to run code on saving/loading, the functions can be hooked instead, using [Daedalus Hooks](#daedalus-hooks).
 |              |                      |
 User Constants | &nbsp;               | LeGo's user constants (`Userconst.d`) are non-overwritable. These are dictated by the mod.
-
 
 ## Daedalus Hooks
 
