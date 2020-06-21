@@ -1,11 +1,11 @@
-### v2.2.02: TBA
-* Write patch-specific PermMem save-files to support handles
+### v2.2.02: June 21, 2020
+* Write patch-specific PermMem save-files to support handles ([details](https://github.com/szapp/Ninja/wiki/Inject-Changes#permmem-and-handles))
 * Do not archive non-persistent logical NPC to ease patch removal
 * Update setup to properly detect Union 1.0h if present
 
 ### v2.1.01: May 20, 2020
 * Add workaround for Parser Extender
-* Supply index of patch symbols by each patch
+* Supply index of patch symbols by each patch ([details](https://github.com/szapp/Ninja/wiki/Inject-Changes#ninja_symbols_startend_patchname))
 
 ### v2.0.01: Nov 17, 2019
 * Remove Ninja from the patches, into a DLL for compatibility
