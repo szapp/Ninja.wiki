@@ -24,7 +24,7 @@ The three types of resources – scripts, animations and output units – differ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_MODNAME](#ninja_modname)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_PATCHES](#ninja_patches)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS_START](#ninja_symbols_start)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS_START/END_PATCHNAME](#ninja_symbols_startend_patchname)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS…PATCHNAME](#ninja_symbols_startend_patchname)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Common Symbols](#common-symbols)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Localization](#localization)  
 **[Animations and Armor](#animations-and-armor)**  
