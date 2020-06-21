@@ -27,6 +27,7 @@
  &nbsp; &nbsp; &nbsp; &nbsp; [[Ikarus and LeGo|Inject-Changes#ikarus-and-lego]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Initializing LeGo|Inject-Changes#initializing-lego]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Modifications to LeGo|Inject-Changes#modifications-to-lego]]  
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[PermMem and Handles|Inject-Changes#permmem-and-handles]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Daedalus Hooks|Inject-Changes#daedalus-hooks]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Inserting NPC|Inject-Changes#inserting-npc]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Disallow Saving|Inject-Changes#disallow-saving]]  
