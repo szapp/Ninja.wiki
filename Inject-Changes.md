@@ -418,15 +418,13 @@ The packages offered by LeGo require prior and continuous (i.e. on every loading
 LeGo_MergeFlags(var int flags)
 ```
 
-Its usage is equivalent to `LeGo_Init`. Forbidden flags are `LeGo_All`, as a patch should only initialize what it really needs, and `LeGo_Bloodsplats`, because it would remain active in game saves even after removal of the patch.
+Its usage is equivalent to `LeGo_Init`. Forbidden flags are `LeGo_All`, as a patch should only initialize what it really needs, and a few others listed in [PermMem and Handles](#permmem-and-handles).
 
 ### Modifications to LeGo
 
-The saving of PermMem handles is slightly modified. Handles that involve patch-specific symbols are skipped on saving. More specifically, this means that any PermMem handle created by a patch, will not be stored in the game save. This ensures that game saves continue to be usable after a patch has been removed. For the creation of a patch this means to keep in mind that all created handles (e.g. FrameFunctions, Anim8, etc.) are non-persistent over game saves.
+As of Version 2.2.02 PermMem handles are no longer skipped on saving. More details in [PermMem and Handles](#permmem-and-handles). There are only few other technical adjustments to LeGo.
 
-Since patch-specific FrameFunctions must therefore be re-introduced on every initialization, they have been altered to work without handles, should they be registered from or pointing to a patch-specific function, to prevent unnecessary handle counter increase. In that case, their life is limited by each LeGo initialization.
-
-This solution, as well as it might work, should be regarded as a compromise. FrameFunctions as well as any other handle-dependent feature should be used sparingly if not omitted wherever possible. 
+Any handle-dependent feature should be used sparingly if not omitted wherever possible.
 
 ### PermMem and Handles
 
