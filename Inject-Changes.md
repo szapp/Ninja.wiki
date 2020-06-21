@@ -24,6 +24,7 @@ The three types of resources – scripts, animations and output units – differ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_MODNAME](#ninja_modname)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_PATCHES](#ninja_patches)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS_START](#ninja_symbols_start)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NINJA_SYMBOLS_START/END_PATCHNAME](#ninja_symbols_startend_patchname)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Common Symbols](#common-symbols)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Localization](#localization)  
 **[Animations and Armor](#animations-and-armor)**  
@@ -508,6 +509,8 @@ int NINJA_VERSION
 string NINJA_MODNAME
 zCArray* NINJA_PATCHES
 instance NINJA_SYMBOLS_START
+instance NINJA_SYMBOLS_START_{PATCHNAME}
+instance NINJA_SYMBOLS_END_{PATCHNAME}
 ```
 
 These symbols will be created by Ninja and do not have to exist in the scripts beforehand. If they already exist, they will be appropriately overwritten and filled.
@@ -648,6 +651,17 @@ if (id < NINJA_SYMBOLS_START) {
     // Symbol was introduced by the mod
 } else {
     // Symobl is part of a patch
+};
+```
+
+### NINJA_SYMBOLS_START/END_PATCHNAME
+
+Since Ninja 2.1.01 Daedalus symbols can further be differentiated. Additional divider symbols describe the lower and upper bounds for each loaded patch and allow to find the patch which introduced a symbol. This works analogous as demonstrated in [NINJA_SYMBOLS_START](#ninja_symbols_start).
+
+```D
+var int id; id = MEM_GetSymbolIndex("Variable");
+if (NINJA_SYMBOLS_START_MYPATCH < id) && (id < NINJA_SYMBOLS_END_MYPATCH) {
+    // Symbol was introduced by the patch called MYPATCH
 };
 ```
 
