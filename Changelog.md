@@ -1,3 +1,6 @@
+### v2.2.03: July 19, 2020
+* Support the latest changes of LeGo (i.e. fix hooks of external engine functions)
+
 ### v2.2.02: June 21, 2020
 * Write patch-specific PermMem save-files to support handles ([details](https://github.com/szapp/Ninja/wiki/Inject-Changes#permmem-and-handles))
 * Do not archive non-persistent logical NPC to ease patch removal
