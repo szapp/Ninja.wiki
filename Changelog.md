@@ -1,5 +1,5 @@
 ### v2.2.04: July 20, 2020
-* Support the latest changes of LeGo (i.e. hot fix for latest change)
+* Support the latest changes of LeGo (i.e. hotfix for latest change)
 
 ### v2.2.03: July 19, 2020
 * Support the latest changes of LeGo (i.e. fix hooks of external engine functions)
