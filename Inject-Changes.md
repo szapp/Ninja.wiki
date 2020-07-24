@@ -442,7 +442,7 @@ Names          | &#10060;             | It relies on the package Talents (see ab
 Gamestate      | &#10060;             | Since there can only be one gamestate event, gamestate listeners from patches cannot be ensured to work across mod and patches and are not guaranteed to be saved (see EventHandler). Alternatives are very easy to implement (e.g. using FrameFunctions).
 EventHandler   | strongly discouraged | If the event and its listeners do not both originate from the mod or the same patch, the respective listener will not be archived at all, i.e. it will be lost on saving and loading. Events will only work properly if both the event and all its listeners are created from the identical patch.
 Focusnames     | not recommended      | The function `_Focusnames` is non-overwritable. In order to set coloring of focus names, the function can be hooked instead, using [Daedalus Hooks](#daedalus-hooks). Very careful coding and a lot of foresight is required to not interfere with the scripts of the underlying mod and other patches.
-Saves          | &nbsp;               | The functions `BW_Savegame` and `BR_Savegame` are non-overwritable. In order to run code on saving/loading, the functions can be hooked instead, using [Daedalus Hooks](#daedalus-hooks).
+Saves          | &nbsp;               | The functions `BW_Savegame` and `BR_Savegame` are non-overwritable. In order to run code on saving/loading, the the engine function these function are hooking can be hooked instead.
 |              |                      |
 User Constants | &nbsp;               | LeGo's user constants (`Userconst.d`) are non-overwritable. These are dictated by the mod.
 
