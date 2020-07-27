@@ -694,11 +694,11 @@ func int Ninja_[PatchName]_GuessLocalization() { // Adjust the name!
     if (pan) {
         var zCPar_Symbol panSymb; panSymb = _^(pan);
         var string panName; panName = MEM_ReadString(panSymb.content);
-        if (Hlp_StrCmp(panName, "Pfanne")) { // DE
+        if (Hlp_StrCmp(panName, "Pfanne")) { // DE (Windows 1252)
             return 1;
-        } else if (Hlp_StrCmp(panName, "Patelnia")) { // PL
+        } else if (Hlp_StrCmp(panName, "Patelnia")) { // PL (Windows 1250)
             return 2;
-        } else if (Hlp_StrCmp(panName, "Сковорода")) { // RU
+        } else if (Hlp_StrCmp(panName, "Сковорода")) { // RU (Windows 1251)
             return 3;
         };
     };
@@ -717,15 +717,15 @@ const string Ninja_[PatchName]_SomeText = "This is English";
  */
 func void Ninja_[PatchName]_LocalizeTexts() {
     var int lang; lang = Ninja_[PatchName]_GuessLocalization();
-    if (lang == 1) // DE
+    if (lang == 1) // DE (Windows 1252)
     {
         Ninja_[PatchName]_SomeText = "Das ist deutsch";
     }
-    else if (lang == 2) // PL
+    else if (lang == 2) // PL (Windows 1250)
     {
         Ninja_[PatchName]_SomeText = "To jest polski";
     }
-    else if (lang == 3) // RU
+    else if (lang == 3) // RU (Windows 1251)
     {
         Ninja_[PatchName]_SomeText = "Это русский";
     };
