@@ -161,12 +161,41 @@ func void Ninja_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNew
 
 
 /*
+ * Obtain number spells in a safe way
+ */
+func int Ninja_FirstMageKit_GetMaxSpell() {
+    var int symbPtr; symbPtr = MEM_GetSymbol("spellFxInstanceNames");
+    if (symbPtr) {
+        var zCPar_Symbol symb; symb = _^(symbPtr);
+        return (symb.bitfield & zCPar_Symbol_bitfield_ele);
+    } else {
+        // That should be near impossible
+        MEM_SendToSpy(zERR_TYPE_FATAL, "Symbol 'spellFxInstanceNames' not found.");
+        return -1;
+    };
+};
+
+
+/*
+ * Set MAX_SPELL if the symbol exists
+ */
+func void Ninja_FirstMageKit_SetMaxSpell(var int value) {
+    var int symbPtr; symbPtr = MEM_GetSymbol("MAX_SPELL");
+    if (symbPtr) {
+        var zCPar_Symbol symb; symb = _^(symbPtr);
+        symb.content = value;
+    };
+};
+
+
+/*
  * Add a new spell at "runtime" (kind of). Expects the static arrays to be already enlarged (see above)
  */
 func int Ninja_[PatchName]_SetSpell(var string spellFxInst, var string spellFxAniLetter, var string spellTxt) {
     // Increase index
-    var int spellID; spellID = MAX_SPELL;
-    MAX_SPELL += 1;
+    var int spellID; spellID = Ninja_[PatchName]_GetMaxSpell();
+    var int MAX_SPELL; MAX_SPELL = spellID + 1;
+    Ninja_[PatchName]_SetMaxSpell(MAX_SPELL);
 
     // Set static arrays
     MEM_WriteStatStringArr(spellFxInstanceNames, spellID, spellFxInst);
@@ -186,6 +215,9 @@ The usage is straight forward as shown below. The script should be called once f
 // ... 
 
 const int NumNewSpells = 2;
+
+// Get MAX_SPELL (this constant might not exist in the mod, e.g. sometimes missing in translated scripts)
+var int MAX_SPELL; MAX_SPELL = Ninja_[PatchName]_GetMaxSpell();
 
 // Enlarge static arrays
 Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxInstanceNames"), MAX_SPELL + NumNewSpells);
