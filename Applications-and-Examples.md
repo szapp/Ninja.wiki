@@ -161,18 +161,47 @@ func void Ninja_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNew
 
 
 /*
- * Obtain number spells in a safe way
+ * Obtain number of spells in a safe way
  */
 func int Ninja_FirstMageKit_GetMaxSpell() {
-    var int symbPtr; symbPtr = MEM_GetSymbol("spellFxInstanceNames");
+    var int symbPtr; var zCPar_Symbol symb;
+    var int ret;
+
+    // Get MAX_SPELL if exists
+    symbPtr = MEM_GetSymbol("MAX_SPELL");
     if (symbPtr) {
-        var zCPar_Symbol symb; symb = _^(symbPtr);
-        return (symb.bitfield & zCPar_Symbol_bitfield_ele);
+        symb = _^(symbPtr);
+        ret = symb.content;
+    };
+
+    // Get number of elements in spellFxInstanceNames
+    symbPtr = MEM_GetSymbol("spellFxInstanceNames");
+    if (symbPtr) {
+        symb = _^(symbPtr);
+        if (ret < (symb.bitfield & zCPar_Symbol_bitfield_ele)) {
+            ret = (symb.bitfield & zCPar_Symbol_bitfield_ele);
+        };
     } else {
         // That should be near impossible
         MEM_SendToSpy(zERR_TYPE_FATAL, "Symbol 'spellFxInstanceNames' not found.");
         return -1;
     };
+
+    // Get number of elements in spellFxAniLetters
+    symbPtr = MEM_GetSymbol("spellFxAniLetters");
+    if (symbPtr) {
+        symb = _^(symbPtr);
+        if (ret < (symb.bitfield & zCPar_Symbol_bitfield_ele)) {
+            ret = (symb.bitfield & zCPar_Symbol_bitfield_ele);
+        };
+    } else {
+        // That should be near impossible
+        MEM_SendToSpy(zERR_TYPE_FATAL, "Symbol 'spellFxAniLetters' not found.");
+        return -1;
+    };
+
+    // Return the most number of elements
+    return ret;
 };
 
 
@@ -191,18 +220,12 @@ func void Ninja_FirstMageKit_SetMaxSpell(var int value) {
 /*
  * Add a new spell at "runtime" (kind of). Expects the static arrays to be already enlarged (see above)
  */
-func int Ninja_[PatchName]_SetSpell(var string spellFxInst, var string spellFxAniLetter, var string spellTxt) {
-    // Increase index
-    var int spellID; spellID = Ninja_[PatchName]_GetMaxSpell();
-    var int MAX_SPELL; MAX_SPELL = spellID + 1;
-    Ninja_[PatchName]_SetMaxSpell(MAX_SPELL);
-
+func void Ninja_[PatchName]_SetSpell(var int spellID, var string spellFxInst, var string spellFxAniLetter,
+                                    var string spellTxt) {
     // Set static arrays
     MEM_WriteStatStringArr(spellFxInstanceNames, spellID, spellFxInst);
     MEM_WriteStatStringArr(spellFxAniLetters,    spellID, spellFxAniLetter);
     MEM_WriteStatStringArr(TXT_SPELLS,           spellID, spellTxt);
-
-    return spellID;
 };
 ```
 </p></details>
@@ -224,10 +247,15 @@ Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxInstanceNames"), MA
 Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxAniLetters"),    MAX_SPELL + NumNewSpells);
 Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("TXT_SPELLS"),           MAX_SPELL + NumNewSpells);
 
+// Assign new spell ID
+SPL_SpellA = MAX_SPELL;
+SPL_SpellB = MAX_SPELL + 1;
+Ninja_FirstMageKit_SetMaxSpell(MAX_SPELL + NumNewSpells);
+
 // Add spells (also increments MAX_SPELL)
-// Spell ID                             spellFXInstanceNames   spellFxAniLetters   TXT_SPELLS
-SPL_SpellA = Ninja_[PatchName]_SetSpell("SpellA",              "FIB",              NAME_SPL_SpellA);
-SPL_SpellB = Ninja_[PatchName]_SetSpell("SpellB",              "SLE",              NAME_SPL_SpellB);
+//                         Spell ID    spellFXInstanceNames   spellFxAniLetters   TXT_SPELLS
+Ninja_[PatchName]_SetSpell(SPL_SpellA, "SpellA",              "FIB",              NAME_SPL_SpellA);
+Ninja_[PatchName]_SetSpell(SPL_SpellB, "SpellB",              "SLE",              NAME_SPL_SpellB);
 // More spells ...
 ```
 
