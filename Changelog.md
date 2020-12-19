@@ -1,4 +1,4 @@
-### v2.2.05: December 19, 2020
+### v2.2.05: Dec 19, 2020
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/438bd60d8faa60a3b9380bdf3c4dfdddecf6d258...06addb0e5954e63b7118c2625bde992fbe2aba06)
 
 ### v2.2.04: July 20, 2020
