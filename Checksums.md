@@ -25,3 +25,6 @@ The in-game console, as well as the zSpy, provides the CRC32 checksum for compar
 &nbsp;   | ~2.2.02~      | 2020-06-21 09:22:37 | 0xCEDBA54F
 &nbsp;   | ~2.1.01~      | 2020-05-20 08:19:14 | 0x1977B56A
 &nbsp;   | ~2.0.01~      | 2019-11-16 16:16:29 | 0xA01D3681
+&nbsp;   | ~1.2~         | 2018-03-23          | 
+&nbsp;   | ~1.1~         | 2018-03-14          | 
+&nbsp;   | ~1.0~         | 2018-03-07          | 
