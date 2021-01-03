@@ -1,3 +1,7 @@
+### v2.3.06: Jan 3, 2021
+* Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/06addb0e5954e63b7118c2625bde992fbe2aba06...e843171ddef093633c0fc840edee51699f454bc6)
+* Add checks in parser manipulation to increase compatibility
+
 ### v2.2.05: Dec 19, 2020
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/438bd60d8faa60a3b9380bdf3c4dfdddecf6d258...06addb0e5954e63b7118c2625bde992fbe2aba06)
 
