@@ -141,7 +141,7 @@ def convertOU(file, enc='utf-8'):
 
 if __name__ == '__main__':
     if len(sys.argv) <= 1:
-        print('Usage: %s directory-containing-bin'
+        print('Usage: %s directory-containing-bin [encoding]'
               % os.path.basename(sys.argv[0]))
         exit(1)
 
