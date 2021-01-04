@@ -6,7 +6,7 @@ The integrity of the installation setup can be verified with the checksum below.
 
 &nbsp;   | File name            | SHA-256
 -------: | -------------------- | ----------------------------------------------------------------
-&#x2794; | **Ninja-2.3.06.exe** | DE223D0170F3A04BF9D0D00C96C67A5CDE3F0D53410F9DBD3E0B77D708E56A3D
+&#x2794; | **Ninja-2.3.06.exe** | 0EF0AC58D11782E5BAA742E1F13C4070434B67A1170129D54E2BA461C74E9ABB
 &nbsp;   | ~Ninja-2.2.05.exe~   | 3421FF91FBC25770D596572CBC07C3BF8ABEF89170836B7BA55EE61E4AB67E82
 &nbsp;   | ~Ninja-2.2.04.exe~   | 8E7D3B085412D615ADC958311D5706032862A3D11A3FD555315255B873A05FA2
 &nbsp;   | ~Ninja-2.2.03.exe~   | 88075AC6CA220BA4C38ECB33DCC948818D4BD81B3424141DDCB45F36E9A0CEA1
