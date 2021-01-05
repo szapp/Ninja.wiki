@@ -313,7 +313,7 @@ To get a complete picture, it is recommended to view the source code of the [Fir
 
 Adding a new world with a patch usual presupposes a new story/quest line. Whether a patch is the best place to add new story elements is questionable, difficult to implement (conceptually and technically), requires a lot of technical foresight, but is definitely possible.
 
-This implementation necessitates to [[Disallow Saving|Inject-Changes#disallow-saving]]. Alternatively, as described, the player can be educated that a game save will depend on the patch once it has been installed.
+This implementation necessitates to [[Disallow Saving|Inject-Changes#disallow-saving]]. Alternatively, as described, the player can be educated that a game save will depend on the patch once it has been installed and that the patch can no longer be removed.
 
 The new world will require a world-specific initialization function as done usually as well. The guild attitudes should be set as well. However, it is not given that the function `B_InitMonsterAttitudes` still exists all mods, as they may have renamed or deleted it. Therefore such an approach is advisable:
 ```D
@@ -322,7 +322,7 @@ if (MEM_GetSymbol("B_InitMonsterAttitudes")) {
 };
 ```
 
-Alternatively, the guild attitudes can be set manually (`Wld_SetGuildAttitude`). This sould work easily, since the monsters/Npc in the added world are known to the patch creator.
+Alternatively, the guild attitudes can be set manually (`Wld_SetGuildAttitude`). This sould work easily, since the monsters/NPC in the added world are known to the patch creator.
 
 To actually change the world from within the game, the following function will become handy.
 <details><summary>Click to show code</summary>
@@ -350,7 +350,7 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
 </p></details>
 
 To actually traverse back and forth between the worlds the following wrapper functions are very useful. There, the variable `Ninja_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world. The last world as well as the nearest waypoint is stored before entering the new world. This allows to return exactly to where the player left the previous world.  
-However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem (included in the code below).
+However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem (included in the code below). The package `LeGo_PermMem` will have to be initialized, see [[Initializing LeGo|Inject-Changes#initializing-lego]].
 ```D
 var int Ninja_[PatchName]_ReturnWld; // Handle
 var int Ninja_[PatchName]_ReturnWP; // Handle
