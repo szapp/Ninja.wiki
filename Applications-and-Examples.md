@@ -26,6 +26,8 @@ func void Ninja_[PatchName]_Init() {
 ```
 Although not required for inserting the NPC, the player (`hero`) is waited for to obtain a valid way point (remember: we cannot make any assumptions about existing way points in any mod). Afterwards the actual geographical position of the NPC is determined by applying its routine "SOMEROUTINE".
 
+One could remember the last known position of the NPC by saving the nearest waypoint as a string. However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem. An example of storing strings across saving and loading is giving in the code accompanying [[Add New World|Applications-and-Examples#add-new-world]] below.
+
 When making the NPC persistent in game saves instead (which seems to be the easier option), it should be kept in mind that the NPC will vanish from the game save if the patch is unloaded. Thus, checking if the NPC still exists on initialization is inevitable in either approach.
 
 Additionally, it is important to not presuppose any items, or AI variables a new NPC might have. The underlying mods might not have them.
@@ -320,6 +322,8 @@ if (MEM_GetSymbol("B_InitMonsterAttitudes")) {
 };
 ```
 
+Alternatively, the guild attitudes can be set manually (`Wld_SetGuildAttitude`). This sould work easily, since the monsters/Npc in the added world are known to the patch creator.
+
 To actually change the world from within the game, the following function will become handy.
 <details><summary>Click to show code</summary>
 <p>
@@ -345,28 +349,62 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
 ```
 </p></details>
 
-To actually traverse back and forth between the worlds these wrapper functions are very useful. There, the last world as well as the nearest way point is stored before entering the new world. This allows to return exactly to where the player left the previous world. However, this only works if the saving is disallowed, because these string variables are not persistent across saving and loading. The variable `Ninja_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world.
+To actually traverse back and forth between the worlds the following wrapper functions are very useful. There, the variable `Ninja_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world. The last world as well as the nearest waypoint is stored before entering the new world. This allows to return exactly to where the player left the previous world.  
+However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem (included in the code below).
 ```D
-var string Ninja_[PatchName]_ReturnWld;
-var string Ninja_[PatchName]_ReturnWP;
-var int Ninja_[PathName]_NewWorld;
+var int Ninja_[PatchName]_ReturnWld; // Handle
+var int Ninja_[PatchName]_ReturnWP; // Handle
+var int Ninja_[PatchName]_NewWorld; // Boolean
 
 /*
  * Enter the unknown world
+ * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
-func void Ninja_[PathName]_EnterWorld() {
-    Ninja_[PathName]_ReturnWld = MEM_World.worldFilename; // Remember where we came from
-    Ninja_[PathName]_ReturnWP = Npc_GetNearestWP(hero); // Remember waypoint to return to
-    Ninja_[PathName]_ChangeWorld("NINJA[PATHNAME].ZEN", "SOMEWAYPOINT");
-    Ninja_[PathName]_NewWorld = TRUE; // Be aware of where we are currently
+func void Ninja_[PatchName]_EnterWorld() {
+    var _string str;
+
+    // Create PermMem handles on first use
+    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWld)) {
+        Ninja_[PatchName]_ReturnWld = new(string@);
+    };
+    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWP)) {
+        Ninja_[PatchName]_ReturnWP = new(string@);
+    };
+
+    // Remember where we came from
+    str = get(Ninja_[PatchName]_ReturnWld);
+    str.s = MEM_World.worldFilename;
+
+    // Remember waypoint to return to
+    str = get(Ninja_[PatchName]_ReturnWP);
+    str.s = Npc_GetNearestWP(hero);
+
+    // Enter the new world
+    Ninja_[PatchName]_ChangeWorld("NINJA[PATCHNAME].ZEN", "SOMEWAYPOINT");
+    Ninja_[PatchName]_NewWorld = TRUE; // Remember where we are currently
 };
 
 /*
  * There is no place like ~
+ * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
-func void Ninja_[PathName]_LeaveWorld() {
-    Ninja_[PathName]_ChangeWorld(Ninja_[PathName]_ReturnWld, Ninja_[PathName]_ReturnWP);
-    Ninja_[PathName]_NewWorld = FALSE; // Be aware of where we are currently
+func void Ninja_[PatchName]_LeaveWorld() {
+    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWld))
+    || (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWP)) {
+        // With proper use, this should never happen
+        MEM_Error("Ninja_[PatchName]_LeaveWorld: World/waypoint not found!");
+        return;
+    };
+
+    // Obtain string containing the world where we came from
+    var _string returnWld; returnWld = get(Ninja_[PatchName]_ReturnWld);
+
+    // Obtain string containing the waypoint to return to
+    var _string returnWP; returnWP = get(Ninja_[PatchName]_ReturnWP);
+
+    // Return to the previous world and waypoint
+    Ninja_[PatchName]_ChangeWorld(returnWld.s, returnWP.s);
+    Ninja_[PatchName]_NewWorld = FALSE; // Remember where we are currently
 };
 ```
 
@@ -374,9 +412,9 @@ func void Ninja_[PathName]_LeaveWorld() {
 
 Ninja allows a very convenient way to translate mods. By replacing localized Daedalus strings of the content and menu scripts as well as the output units, the mod remains untouched, does not need to be recompiled and redistributed. This has the advantage of stability as de- and re-compiling is prone to cause bugs or subtle problems.
 
-Nevertheless, a huge disadvantage of the approach with a patch is that the symbol names of the inline strings change if the scripts change. Thus, if the mod was ever updated after it has been translated, the translation has to be redone or the symbol names at least confirmed and rearranged.
+Nevertheless, a huge disadvantage of the approach with a patch is that the symbol names of the inline strings (e.g. `ÿ10023`) change if the scripts change. Thus, if the mod was ever updated after it has been translated, the translation has to be redone or the symbol names at least confirmed and rearranged.
 
-Extracting a list of all strings (including the auto-named inline strings) from a mod can be done with a [modified version](assets/d2_filtered.jar) of the tool [DecDat](https://forum.worldofplayers.de/forum/threads/1151032). This tool was originally developed by the [World of Players](https://worldofplayers.de) user [Gottfried](https://forum.worldofplayers.de/forum/members/28709). For proof of concept this program was only quickly extended to specifically extract the strings, but this modified version is not stable. Correctness and stability cannot be guaranteed and its usage is not recommended. To extract all string symbols, choose *Type* as the option and filter for "const string". Then click *Exportieren* → *Alle gefilterten Symbole...* and save the results to a D file. This file now contains all constant string symbol definitions including the inline strings.
+Extracting a list of all strings (including the auto-named inline strings, e.g. `ÿ10023`) from a mod can be done with a [modified version](assets/d2_filtered.jar) of the tool [DecDat](https://forum.worldofplayers.de/forum/threads/1151032). This tool was originally developed by the [World of Players](https://worldofplayers.de) user [Gottfried](https://forum.worldofplayers.de/forum/members/28709). For proof of concept this program was only quickly extended to specifically extract the strings, but this modified version is not stable. Correctness and stability cannot be guaranteed and its usage is not recommended. To extract all string symbols, choose *Type* as the option and filter for "const string". Then click *Exportieren* → *Alle gefilterten Symbole...* and save the results to a D file. This file now contains all constant string symbol definitions including the inline strings.
 
 To edit the output units, they should be available in CSL format, as the binary counterpart (BIN format) is not easy to edit. Here as well, only as proof of concept, a [python script](assets/binToCsl.py) (right click, save as) was written to convert BIN files to CSL files. The script is not very optimized and very slow. Correctness and stability cannot be guaranteed and its usage is not recommended.
 
@@ -522,6 +560,6 @@ Translation\Menu.d
 ```
 </p></details>
 
-Because of overwriting inline strings, this patch is almost guaranteed to crash with any other mod. Thus, it is high recommended to specify the name of the mod within the patch name, e.g. `LoAFrench`.
+Because of overwriting inline strings, this patch is almost guaranteed to crash with any other mod. Thus, it is highly recommended to specify the name of the mod within the patch name, e.g. `LoAFrench`.
 
 Depending on the alphabet, the respective font files will also have to be included at their usual paths in the `\_work\Data\Textures\` directory.
