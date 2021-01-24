@@ -186,7 +186,7 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) {
 
 </p></details>
 
-To integrate new menu entries more seamlessly, more elaborate code is necessary. The example below shows how to add a new entry to the key bindings menu while mimiking the existing entries in postion, font and size.
+To integrate new menu entries more seamlessly, more elaborate code is necessary. The example below shows how to add a new entry to the key bindings menu while mimicking the existing entries in position, font and size.
 
 <details><summary>Click to show code</summary>
 <p>
@@ -430,6 +430,9 @@ func void Ninja_[PatchName]_SetMenuLocalization() { // Adjust name
     };
 };
 ```
+
+</p></details>
+
 Within the individual menu instances, this constant aids in setting the strings according to the detected lanuage. Here an example
 ```D
 const int Ninja_[PatchName]_Lang = 0; // Will be set automatically
