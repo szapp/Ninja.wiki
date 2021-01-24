@@ -393,7 +393,65 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
 
 </p></details>
 
-As for the content scripts, it is also important to keep in mind avoid usage of constants in the menu scripts as well.
+To support localization a constant can be placed in the menu scripts
+```D
+const int Ninja_[PatchName]_Lang = 0; // Will be set automatically
+```
+that may be adjusted from the menu initialization function. The below script requires the language function as explained in [Localization](#localization).
+
+<details><summary>Click to show code</summary>
+<p>
+
+```D
+/*
+ * Set localization indicator in menu scripts
+ * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
+ */
+func void Ninja_[PatchName]_SetMenuLocalization() { // Adjust name
+    const int zCPar_SymbolTable__GetSymbol_G1 = 7316336; //0x6FA370
+    const int zCPar_SymbolTable__GetSymbol_G2 = 8011328; //0x7A3E40
+
+    var string symbolName; symbolName = "Ninja_[PatchName]_Lang"; // Adjust name
+    var int symTab; symTab = MEM_ReadInt(menuParserPointerAddress) + 16;
+    var int namePtr; namePtr = _@s(symbolName);
+
+    const int call = 0;
+    if (CALL_Begin(call)) {
+        CALL_PtrParam(_@(namePtr));
+        CALL_PutRetValTo(_@(symbPtr));
+        CALL__thiscall(_@(symTab), MEMINT_SwitchG1G2(zCPar_SymbolTable__GetSymbol_G1, zCPar_SymbolTable__GetSymbol_G2));
+        call = CALL_End();
+    };
+
+    var int symbPtr;
+    if (symbPtr) {
+        var zCPar_Symbol symb; symb = _^(symbPtr);
+        symb.content = Ninja_[PatchName]_GuessLocalization(); // Adjust name
+    };
+};
+```
+Within the individual menu instances, this constant aids in setting the strings according to the detected lanuage. Here an example
+```D
+const int Ninja_[PatchName]_Lang = 0; // Will be set automatically
+
+
+instance MenuItem_Ninja_[PatchName]_Menu(C_MENU_ITEM_DEF) {
+    // Set the text display according to the language
+    if (Ninja_[PatchName]_Lang == 1) { // DE (Windows 1252)
+        text[0] = "Das ist deutsch";
+    } else if (Ninja_[PatchName]_Lang == 2) { // PL (Windows 1250)
+        text[0] = "To jest polski";
+    } else if (Ninja_[PatchName]_Lang == 3) { // RU (Windows 1251)
+        text[0] = "Это русский";
+    } else { // EN
+        text[0] = "This is English";
+    };
+
+    // ...
+};
+```
+
+Like in the content scripts, it is also important to keep in mind avoid usage of constants in the menu scripts as well.
 
 ## Ikarus and LeGo
 
