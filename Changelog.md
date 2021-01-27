@@ -1,3 +1,7 @@
+### v2.3.08: Jan 27, 2021
+* Fix script initialization issues in Gothic 1
+* Avoid looping on loading re-added patches that contain frame functions
+
 ### v2.3.07: Jan 11, 2021
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/e843171ddef093633c0fc840edee51699f454bc6...708e36fa87e3045f3bd48ac233b2dd7560b1bc96)
 
