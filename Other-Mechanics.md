@@ -10,7 +10,7 @@ In very rare cases shifts in the symbol table will cause a crash in conjunction 
 
 # Preserve Integer Variables
 
-On loading a game, Gothic only restores the contents of variables that exist in the scripts. Any other variable that may have been introduced earlier will be removed from the game save at this point. For technical reasons in conjunction with merging LeGo flags, Ninja will force Gothic to create any such missing variable. This small change, also allows the remove and re-adding of patches without resetting its impact on the game. Since a patch (ideally) introduces variables with unique patch-specific names, this does not compromise the game in any way.
+On loading a game, Gothic only restores the contents of variables that exist in the scripts. Any other variable that may have been introduced earlier will be removed from the game save at this point. Ninja will force Gothic to create any such missing variable. This small change, also allows the remove and re-adding of patches without resetting its impact on the game. Since a patch (ideally) introduces variables with unique patch-specific names, this does not compromise the game in any way.
 
 # Detect zSpy
 
