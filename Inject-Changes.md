@@ -724,7 +724,7 @@ if (NINJA_SYMBOLS_START_MYPATCH < id) && (id < MEM_FindParserSymbol("NINJA_SYMBO
 };
 ```
 
-Note, that `NINJA_SYMBOLS_END_MYPATCH` cannot be reference directly, because it is parsed after the patch. Therefore, it is wrapped into `MEM_FindParserSymbol` here.
+Note that `NINJA_SYMBOLS_END_MYPATCH` cannot be referenced directly, because it is parsed after the patch and the symbol does not exist at this point yet. Therefore, it is wrapped into `MEM_FindParserSymbol` here.
 
 ## Common Symbols
 
