@@ -719,10 +719,12 @@ Since Ninja 2.1.01 Daedalus symbols can further be differentiated. Additional di
 
 ```D
 var int id; id = MEM_GetSymbolIndex("Variable");
-if (NINJA_SYMBOLS_START_MYPATCH < id) && (id < NINJA_SYMBOLS_END_MYPATCH) {
+if (NINJA_SYMBOLS_START_MYPATCH < id) && (id < MEM_FindParserSymbol("NINJA_SYMBOLS_END_MYPATCH")) {
     // Symbol was introduced by the patch called MYPATCH
 };
 ```
+
+Note, that `NINJA_SYMBOLS_END_MYPATCH` cannot be reference directly, because it is parsed after the patch. Therefore, it is wrapped into `MEM_FindParserSymbol` here.
 
 ## Common Symbols
 
