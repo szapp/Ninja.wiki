@@ -352,8 +352,8 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
 To actually traverse back and forth between the worlds the following wrapper functions are very useful. There, the variable `Ninja_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world. The last world as well as the nearest waypoint is stored before entering the new world. This allows to return exactly to where the player left the previous world.  
 However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem (included in the code below). The package `LeGo_PermMem` will have to be initialized, see [[Initializing LeGo|Inject-Changes#initializing-lego]].
 ```D
-var int Ninja_[PatchName]_ReturnWld; // Handle
-var int Ninja_[PatchName]_ReturnWP; // Handle
+var string Ninja_[PatchName]_ReturnWld;
+var string Ninja_[PatchName]_ReturnWP;
 var int Ninja_[PatchName]_NewWorld; // Boolean
 
 /*
@@ -361,23 +361,15 @@ var int Ninja_[PatchName]_NewWorld; // Boolean
  * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
 func void Ninja_[PatchName]_EnterWorld() {
-    var _string str;
-
-    // Create PermMem handles on first use
-    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWld)) {
-        Ninja_[PatchName]_ReturnWld = new(string@);
-    };
-    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWP)) {
-        Ninja_[PatchName]_ReturnWP = new(string@);
-    };
+    // Bind strings to make them save/load persistent
+    PM_BindString(Ninja_[PatchName]_ReturnWld);
+    PM_BindString(Ninja_[PatchName]_ReturnWP);
 
     // Remember where we came from
-    str = get(Ninja_[PatchName]_ReturnWld);
-    str.s = MEM_World.worldFilename;
+    Ninja_[PatchName]_ReturnWld = MEM_World.worldFilename;
 
     // Remember waypoint to return to
-    str = get(Ninja_[PatchName]_ReturnWP);
-    str.s = Npc_GetNearestWP(hero);
+    Ninja_[PatchName]_ReturnWP = Npc_GetNearestWP(hero);
 
     // Enter the new world
     Ninja_[PatchName]_ChangeWorld("NINJA[PATCHNAME].ZEN", "SOMEWAYPOINT");
@@ -389,21 +381,8 @@ func void Ninja_[PatchName]_EnterWorld() {
  * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
 func void Ninja_[PatchName]_LeaveWorld() {
-    if (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWld))
-    || (!Hlp_IsValidHandle(Ninja_[PatchName]_ReturnWP)) {
-        // With proper use, this should never happen
-        MEM_Error("Ninja_[PatchName]_LeaveWorld: World/waypoint not found!");
-        return;
-    };
-
-    // Obtain string containing the world where we came from
-    var _string returnWld; returnWld = get(Ninja_[PatchName]_ReturnWld);
-
-    // Obtain string containing the waypoint to return to
-    var _string returnWP; returnWP = get(Ninja_[PatchName]_ReturnWP);
-
     // Return to the previous world and waypoint
-    Ninja_[PatchName]_ChangeWorld(returnWld.s, returnWP.s);
+    Ninja_[PatchName]_ChangeWorld(Ninja_[PatchName]_ReturnWld, Ninja_[PatchName]_ReturnWP);
     Ninja_[PatchName]_NewWorld = FALSE; // Remember where we are currently
 };
 ```
