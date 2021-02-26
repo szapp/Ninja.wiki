@@ -1,3 +1,7 @@
+### v2.5.09: Feb 26, 2021
+* Supply ending divider symbol (analogous to [start divider](https://github.com/szapp/Ninja/wiki/Inject-Changes#ninja_symbols_start))
+* Do not go beyond the patch symbols (ending divider symbol) when manipulating NPCs and infos
+
 ### v2.4.09: Feb 6, 2021
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/708e36fa87e3045f3bd48ac233b2dd7560b1bc96...f4cb515eda5028abb0e0baeafc4ead682bc7bc45)
 * Adjust string count of parsers to avoid inline strings with duplicate names
