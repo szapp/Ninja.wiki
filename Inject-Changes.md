@@ -73,7 +73,7 @@ To prevent the unintentional overwriting of Daedalus symbols, a patch should avo
 
 This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `parentName.variableName`. If the name of the parent symbol follows the convention, the name of the child symbol will be unique as well.
 
-If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also a prefix like `Patch_` or `Ninja_` grants higher compatibility and is highly recommended: If a mod developer finds and wants to integrate the scripts of a patch directly into their mod, they are more inclined to change the symbols' names if there is the word `Patch` or `Ninja` included. Consequently, a conflict between that mod and the original patch is less likely.
+If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also a prefix like `Patch_` or `Ninja_` grants higher compatibility and is highly recommended: Say, a mod developer finds and wants to integrate the scripts of a patch directly into their mod. They will be more inclined to change the symbols' names if the names contain words that suggest them being part of a patch. Consequently, a conflict between that mod and the original patch is less likely.
 
 ### Preserved Symbols
 
