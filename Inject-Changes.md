@@ -69,6 +69,8 @@ To prevent the unintentional overwriting of Daedalus symbols, a patch should avo
 Ninja_PatchName_VariableName
 ```
 
+If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also the prefix `Ninja_` grants higher compatibility and is highly recommended. If a mod developer wants to integrate the scripts of a patch directly into their mod, they are more inclined to change the symbols' names if there is the word `Ninja` included. Consequently, a conflict between that mod and the original patch is less likely.
+
 ### Preserved Symbols
 
 Some symbols will not be overwritten. This includes empty functions and a set of selected symbols that would jeopardize the functionality of the underlying mod. A list of these symbols can be found [here](../blob/master/src/data/symbols.asm#L8-L999). If a patch, however, relies on changing them, this can be done subsequently by setting them from inside a function. Preserved functions can, in turn, be hooked. For more details, see [Daedalus Hooks](#daedalus-hooks) below.
