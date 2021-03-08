@@ -63,7 +63,7 @@ While overwriting symbols enables to re-add elements that may or may not be alre
 
 ### Naming Conventions
 
-To prevent the unintentional overwriting of Daedalus symbols, a patch should avoid common symbol names (e.g. `Var1` or `a`, `b`, `c`) and instead choose patch specific names. Patches should adhere to the following naming convention of its symbols. (This includes variables, constants, classes, prototypes, instances and functions.)
+To prevent the unintentional overwriting of Daedalus symbols, a patch should avoid common symbol names (e.g. `Var1` or `a`, `b`, `c`) and instead choose patch specific names. Patches should adhere to the following naming convention of its *global* symbols. (This includes variables, constants, classes, prototypes, instances and functions.) This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `function.variable`.
 
 ```D
 Ninja_PatchName_VariableName
