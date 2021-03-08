@@ -63,12 +63,19 @@ While overwriting symbols enables to re-add elements that may or may not be alre
 
 ### Naming Conventions
 
-To prevent the unintentional overwriting of Daedalus symbols, a patch should avoid common symbol names (e.g. `Var1` or `a`, `b`, `c`) and instead choose patch specific names. Patches should adhere to the following naming convention of its *global* symbols. (This includes variables, constants, classes, prototypes, instances and functions.)
+To prevent the unintentional overwriting of Daedalus symbols, a patch should avoid common symbol names (e.g. `Var1` or `a`, `b`, `c`) and instead choose patch specific names. Patches should adhere to the following naming convention of all its *global* symbols. (This includes variables, constants, classes, prototypes, instances and functions.)
+<pre>
+PatchName_VariableName          <i>(weak compatibility)</i>
 
-```D
-Ninja_PatchName_VariableName
-```
- This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `parent.variable`. If the name of the parent symbol follows the convention, the child symbol name is unique as well.
+<i>or</i>
+
+Ninja_PatchName_VariableName    <i>(strong compatibility)</i>
+
+<i>or</i>
+
+Patch_PatchName_VariableName
+</pre>
+This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `parent.variable`. If the name of the parent symbol follows the convention, the name of the child symbol will be unique as well.
 
 If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also the prefix `Ninja_` or `Patch_` grants higher compatibility and is highly recommended: If a mod developer finds and wants to integrate the scripts of a patch directly into their mod, they are more inclined to change the symbols' names if there is the word `Ninja` or `Patch` included. Consequently, a conflict between that mod and the original patch is less likely.
 
