@@ -6,16 +6,14 @@ As mentioned in [[Inserting NPC|Inject-Changes#inserting-npc]], NPC that are ins
 
 ```D
 func void Ninja_[PatchName]_Init() {
+    // Requires initialization of Ikarus
+    MEM_InitAll();
+
     // ...
 
-    if (!Hlp_IsValidNpc(hero)) {
-        // Try again next frame
-        FF_ApplyOnceExt(Ninja_[PatchName]_Init, 1, 1);
-        return;
-    };
-
+    // Insert the NPC if non-existent
     if (!Hlp_IsValidNpc(Ninja_[PatchName]_Npc1)) {
-        Wld_InsertNpc(Ninja_[PatchName]_Npc1, Npc_GetNearestWP(hero));
+        Wld_InsertNpc(Ninja_[PatchName]_Npc1, MEM_GetAnyWP());
     };
 
     // Set geographical position by daily routine
@@ -24,7 +22,7 @@ func void Ninja_[PatchName]_Init() {
     // ...
 };
 ```
-Although not required for inserting the NPC, the player (`hero`) is waited for to obtain a valid way point (remember: we cannot make any assumptions about existing way points in any mod). Afterwards the actual geographical position of the NPC is determined by applying its routine "SOMEROUTINE".
+We use the function `MEM_GetAnyWP` from LeGo to obtain a valid way point (remember: we cannot make any assumptions about existing way points in any mod). Afterwards the actual geographical position of the NPC is determined by applying its routine "SOMEROUTINE".
 
 One could remember the last known position of the NPC by saving the nearest waypoint as a string. However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem. An example of storing strings across saving and loading is giving in the code accompanying [[Add New World|Applications-and-Examples#add-new-world]] below.
 
