@@ -331,6 +331,7 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
     const int oCGame__TriggerChangeLevel_G1 = 6542464; //0x63D480
     const int oCGame__TriggerChangeLevel_G2 = 7109360; //0x6C7AF0
 
+    MEM_InitGlobalInst();
     var int waypointPtr; waypointPtr = _@s(waypoint);
     var int levelPtr; levelPtr = _@s(level);
     var int gamePtr; gamePtr = _@(MEM_Game);
@@ -340,7 +341,7 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
         CALL_PtrParam(_@(waypointPtr));
         CALL_PtrParam(_@(levelPtr));
         CALL__thiscall(_@(gamePtr), MEMINT_SwitchG1G2(oCGame__TriggerChangeLevel_G1,
-                                                      oCGame__TriggerChangeLevel_G1));
+                                                      oCGame__TriggerChangeLevel_G2));
         call = CALL_End();
     };
 };
