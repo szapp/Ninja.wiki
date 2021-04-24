@@ -1,6 +1,11 @@
+### v2.6.10: Apr 24, 2021
+* Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/f4cb515eda5028abb0e0baeafc4ead682bc7bc45...a7db05db2e8a2d0bd91aee84d4b15b904ae983f5)
+* Improve setting and handling of non-persistent NPC
+* Verify VDF more thoroughly
+
 ### v2.5.09: Feb 26, 2021
 * Supply ending divider symbol (analogous to [start divider](https://github.com/szapp/Ninja/wiki/Inject-Changes#ninja_symbols_start))
-* Do not go beyond the patch symbols (ending divider symbol) when manipulating NPCs and infos
+* Do not go beyond the patch symbols (ending divider symbol) when manipulating NPC and infos
 
 ### v2.4.09: Feb 6, 2021
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/708e36fa87e3045f3bd48ac233b2dd7560b1bc96...f4cb515eda5028abb0e0baeafc4ead682bc7bc45)
