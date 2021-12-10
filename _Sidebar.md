@@ -1,4 +1,4 @@
-<sup>[[Introduction|Introduction#wiki-wrapper]]  
+<sub>[[Introduction|Introduction#wiki-wrapper]]  
  &nbsp; &nbsp; [[Virtual Disk File System|Introduction#virtual-disk-file-system-vdfs]]  
  &nbsp; &nbsp; [[Formats|Introduction#formats]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Single File Formats|Introduction#single-file-formats]]  
@@ -6,17 +6,17 @@
  &nbsp; &nbsp; [[Limitations to Overcome|Introduction#limitations-to-overcome]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Scripts|Introduction#scripts]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Animations|Introduction#animations]]  
- &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]</sup>
+ &nbsp; &nbsp; &nbsp; &nbsp; [[Output Units|Introduction#output-units]]</sub>
 
-<sup>[[Solution|Solution#wiki-wrapper]]  
+<sub>[[Solution|Solution#wiki-wrapper]]  
  &nbsp; &nbsp; [[Implementation|Solution#implementation]]  
  &nbsp; &nbsp; [[Patch Structure|Solution#patch-structure]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
  &nbsp; &nbsp; [[Batch Script|Solution#batch-script]]  
- &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]</sup>
+ &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]</sub>
 
-<sup>[[Inject Changes|Inject-Changes#wiki-wrapper]]  
+<sub>[[Inject Changes|Inject-Changes#wiki-wrapper]]  
  &nbsp; &nbsp; [[Daedalus Scripts|Inject-Changes#daedalus-scripts]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Overwriting Symbols|Inject-Changes#overwriting-symbols]]  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [[Naming Conventions|Inject-Changes#naming-conventions]]  
@@ -40,46 +40,46 @@
  &nbsp; &nbsp; &nbsp; &nbsp; [[Common Symbols|Inject-Changes#common-symbols]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Localization|Inject-Changes#localization]]  
  &nbsp; &nbsp; [[Animations and Armor|Inject-Changes#animations-and-armor]]  
- &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]</sup>
+ &nbsp; &nbsp; [[Output Units|Inject-Changes#output-units]]</sub>
 
-<sup>[[Other Mechanics|Other-Mechanics#wiki-wrapper]]  
+<sub>[[Other Mechanics|Other-Mechanics#wiki-wrapper]]  
  &nbsp; &nbsp; [[Remove Invalid NPC|Other-Mechanics#remove-invalid-npc]]  
  &nbsp; &nbsp; [[Safety Checks in Externals|Other-Mechanics#safety-checks-in-externals]]  
  &nbsp; &nbsp; [[Preserve Integer Variables|Other-Mechanics#preserve-integer-variables]]  
  &nbsp; &nbsp; [[Detect zSpy|Other-Mechanics#detect-zspy]]  
- &nbsp; &nbsp; [[Incompatibility List for Mods|Other-Mechanics#incompatibility-list-for-mods]]</sup>
+ &nbsp; &nbsp; [[Incompatibility List for Mods|Other-Mechanics#incompatibility-list-for-mods]]</sub>
 
-<sup>[[Technical Details|Technical-Details#wiki-wrapper]]</sup>
+<sub>[[Technical Details|Technical-Details#wiki-wrapper]]</sub>
 
-<sup>[[Applications and Examples|Applications and Examples#wiki-wrapper]]  
+<sub>[[Applications and Examples|Applications and Examples#wiki-wrapper]]  
  &nbsp; &nbsp; [[Add New NPC|Applications-and-Examples#add-new-npc]]  
  &nbsp; &nbsp; [[Set AI Variables|Applications-and-Examples#set-ai-variables]]  
  &nbsp; &nbsp; [[Add New Dialogs|Applications-and-Examples#add-new-dialogs]]  
  &nbsp; &nbsp; [[Add New Spells|Applications-and-Examples#add-new-spells]]  
  &nbsp; &nbsp; [[Add New World|Applications-and-Examples#add-new-world]]  
- &nbsp; &nbsp; [[Translation Patch|Applications-and-Examples#translation-patch]]</sup>
+ &nbsp; &nbsp; [[Translation Patch|Applications-and-Examples#translation-patch]]</sub>
 
-<sup>[[Debugging|Debugging#wiki-wrapper]]  
+<sub>[[Debugging|Debugging#wiki-wrapper]]  
  &nbsp; &nbsp; [[Console|Debugging#Console]]  
- &nbsp; &nbsp; [[Logging|Debugging#Logging]]</sup>
+ &nbsp; &nbsp; [[Logging|Debugging#Logging]]</sub>
 
-<sup><a href="Installation-(EN)#wiki-wrapper">Installation <img src="media/flagEN.png"  height="9px"/></a> <a href="Installation-(DE)#wiki-wrapper"><img src="media/flagDE.png" height="9px"/></a>  
+<sub><a href="Installation-(EN)#wiki-wrapper">Installation <img src="media/flagEN.png"  height="9px"/></a> <a href="Installation-(DE)#wiki-wrapper"><img src="media/flagDE.png" height="9px"/></a>  
  &nbsp; &nbsp; <a href="Installation-(EN)#requirements">Requirements <img src="media/flagEN.png"  height="9px"/></a> <a href="Installation-(DE)#anforderungen"><img src="media/flagDE.png" height="9px"/></a>  
- &nbsp; &nbsp; <a href="Installation-(EN)#installation-instructions">Instructions <img src="media/flagEN.png"  height="9px"/></a> <a href="Installation-(DE)#installationsanleitung"><img src="media/flagDE.png" height="9px"/></a></sup>
+ &nbsp; &nbsp; <a href="Installation-(EN)#installation-instructions">Instructions <img src="media/flagEN.png"  height="9px"/></a> <a href="Installation-(DE)#installationsanleitung"><img src="media/flagDE.png" height="9px"/></a></sub>
 
-<sup><a href="Troubleshooting-(EN)#wiki-wrapper">Troubleshooting <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#wiki-wrapper"><img src="media/flagDE.png" height="9px"/></a>  
+<sub><a href="Troubleshooting-(EN)#wiki-wrapper">Troubleshooting <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#wiki-wrapper"><img src="media/flagDE.png" height="9px"/></a>  
  &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-ninja-is-active">Is Ninja Active <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ninja-aktiviert-ist"><img src="media/flagDE.png" height="9px"/></a>  
  &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="media/flagDE.png" height="9px"/></a>  
- &nbsp; &nbsp; <a href="Troubleshooting-(EN)#error-messages">Error Messages <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#fehlermeldungen"><img src="media/flagDE.png" height="9px"/></a></sup>
+ &nbsp; &nbsp; <a href="Troubleshooting-(EN)#error-messages">Error Messages <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#fehlermeldungen"><img src="media/flagDE.png" height="9px"/></a></sub>
 
-<sup>[**Download**](../releases)</sup>
+<sub>[**Download**](../releases)</sub>
 
-<sup>[[Checksums|Checksums#wiki-wrapper]]  
+<sub>[[Checksums|Checksums#wiki-wrapper]]  
  &nbsp; &nbsp; [[Setup|Checksums#setup]]  
- &nbsp; &nbsp; [[In-Game|Checksums#in-game]]</sup>
+ &nbsp; &nbsp; [[In-Game|Checksums#in-game]]</sub>
 
-<sup>[[Changelog|Changelog#wiki-wrapper]]</sup>
+<sub>[[Changelog|Changelog#wiki-wrapper]]</sub>
 
-<sup>[[Acknowledgements|Acknowledgements#wiki-wrapper]]</sup>
+<sub>[[Acknowledgements|Acknowledgements#wiki-wrapper]]</sub>
 
-<sup>[[Contact and Discussion|Contact-and-Discussion#wiki-wrapper]]</sup>
+<sub>[[Contact and Discussion|Contact-and-Discussion#wiki-wrapper]]</sub>
