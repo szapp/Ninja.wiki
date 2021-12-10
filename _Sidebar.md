@@ -72,7 +72,7 @@
  &nbsp; &nbsp; <a href="Troubleshooting-(EN)#confirm-that-a-patch-is-loaded">Is Patch Loaded <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#kontrollieren-ob-ein-patch-geladen-ist"><img src="media/flagDE.png" height="9px"/></a>  
  &nbsp; &nbsp; <a href="Troubleshooting-(EN)#error-messages">Error Messages <img src="media/flagEN.png"  height="9px"/></a> <a href="Troubleshooting-(DE)#fehlermeldungen"><img src="media/flagDE.png" height="9px"/></a></sup>
 
-<sup>[**Download**](../releases)</sup>
+<sup><a href="../releases">Download</a></sup>
 
 <sup>[[Checksums|Checksums#wiki-wrapper]]  
  &nbsp; &nbsp; [[Setup|Checksums#setup]]  
