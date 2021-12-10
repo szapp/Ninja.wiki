@@ -1,4 +1,4 @@
-<sup>[[Introduction|Introduction#wiki-wrapper]]  
+<sup>[Introduction|Introduction#wiki-wrapper]  
  &nbsp; &nbsp; [[Virtual Disk File System|Introduction#virtual-disk-file-system-vdfs]]  
  &nbsp; &nbsp; [[Formats|Introduction#formats]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[Single File Formats|Introduction#single-file-formats]]  
