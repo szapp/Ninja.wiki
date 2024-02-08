@@ -753,22 +753,61 @@ As well as patches are inter-game compatible, they can also be easily designed t
 <details><summary>Click to show code</summary>
 <p>
 
+> **Note:** The characters in this code snippet are already encoded, copy and save it with encoding 'Windows 1252'
+
 ```D
 /*
- * Guess localization (0 = EN, 1 = DE, 2 = PL, 3 = RU)
+ * Guess localization
+ * Indices are assigned in no particular order (new ones added at the end)
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#localization
+ *
+ * EN =  0 (default)
+ * DE =  1
+ * PL =  2
+ * RU =  3
+ * IT =  4
+ * ES =  5
+ * FR =  6
+ * CS =  7
+ * HU =  8
+ * RO =  9
+ * UK = 10
+ * TR = 11
+ * CY = 12
+ * ZH = 13
  */
-func int Ninja_[PatchName]_GuessLocalization() { // Adjust the name!
+func int Patch_[PatchName]_GuessLocalization() {
     var int pan; pan = MEM_GetSymbol("MOBNAME_PAN");
     if (pan) {
         var zCPar_Symbol panSymb; panSymb = _^(pan);
         var string panName; panName = MEM_ReadString(panSymb.content);
-        if (Hlp_StrCmp(panName, "Pfanne")) { // DE (Windows 1252)
+        if (Hlp_StrCmp(panName, "Pfanne")) {              // DE cp1252
             return 1;
-        } else if (Hlp_StrCmp(panName, "Patelnia")) { // PL (Windows 1250)
+        } else if (Hlp_StrCmp(panName, "Patelnia")) {     // PL cp1250
             return 2;
-        } else if (Hlp_StrCmp(panName, "Сковорода")) { // RU (Windows 1251)
+        } else if (Hlp_StrCmp(panName, "Ñêîâîðîäà")) {    // RU cp1251
             return 3;
+        } else if (Hlp_StrCmp(panName, "Padella")) {      // IT cp1252
+            return 4;
+        } else if (Hlp_StrCmp(panName, "Sartén")) {       // ES cp1252
+            return 5;
+        } else if (Hlp_StrCmp(panName, "Casserole")) {    // FR cp1252
+            return 6;
+        } else if (Hlp_StrCmp(panName, "Pánvièka")) {     // CS cp1250
+            return 7;
+        } else if (Hlp_StrCmp(panName, "Serpenyõ")) {     // HU cp1250
+            return 8;
+        } else if (Hlp_StrCmp(panName, "Tigaie")) {       // RO cp1250
+            return 9;
+        } else if (Hlp_StrCmp(panName, "Ïàòåëüíÿ")) {     // UK cp1251
+            return 10;
+        } else if (Hlp_StrCmp(panName, "Tava")) {         // TR cp1254
+            return 11;
+        } else if (Hlp_StrCmp(panName, "Padell")) {       // CY
+            return 12;
+        } else if (Hlp_StrCmp(panName, "å¹³åº•é”…"))
+               || (Hlp_StrCmp(panName, "é‹")) {     // ZH
+            return 13;
         };
     };
     return 0; // Otherwise EN
@@ -796,8 +835,9 @@ func void Ninja_[PatchName]_LocalizeTexts() {
     }
     else if (lang == 3) // RU (Windows 1251)
     {
-        Ninja_[PatchName]_SomeText = "Это русский";
+        Ninja_[PatchName]_SomeText = "Ýòî ðóññêèé";
     };
+    // { ... }
     // Else: Keep default -> English
 };
 ```
