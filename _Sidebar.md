@@ -80,7 +80,7 @@
 
 [[Changelog|Changelog#wiki-wrapper]]
 
-[[Support this project|Support-this-project#wiki-wrapper]] &nbsp;<img src="media/kofi1.png" alt="" height="12pt" />
+[Support this project](https://ko-fi.com/szapp) &nbsp;<img src="media/kofi1.png" alt="" height="12pt" />
 
 [[Acknowledgements|Acknowledgements#wiki-wrapper]]
 
