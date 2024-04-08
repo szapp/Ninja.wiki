@@ -68,12 +68,12 @@ To prevent the unintentional overwriting of Daedalus symbols, a patch should avo
 | | |
 --: | --:
 <code><b>PatchName_</b>VariableName</code> | *weak compatibility*
-<code><b>Patch_PatchName_</b>VariableName</code><br><code><b>Ninja_PatchName_</b>VariableName</code> |  *strong compatibility*
+<code><b>Patch_PatchName_</b>VariableName</code> |  *strong compatibility*
 | | |
 
 This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `parentName.variableName`. If the name of the parent symbol follows the convention, the name of the child symbol will be unique as well.
 
-If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also a prefix like `Patch_` or `Ninja_` grants higher compatibility and is highly recommended: Say, a mod developer finds and wants to integrate the scripts of a patch directly into their mod. They will be more inclined to change the symbols' names if the names contain words that suggest them being part of a patch. Consequently, a conflict between that mod and the original patch is less likely.
+If the patch name is unique enough, it might suffice as a prefix, i.e. `PatchName_VariableName`. Nevertheless, including not only the name of the patch, but also a prefix like `Patch_` grants higher compatibility and is highly recommended: Say, a mod developer finds and wants to integrate the scripts of a patch directly into their mod. They will be more inclined to change the symbols' names if the names contain words that suggest them being part of a patch. Consequently, a conflict between that mod and the original patch is less likely.
 
 ### Preserved Symbols
 
@@ -113,7 +113,7 @@ The simplest way to add a new menu entry with this function is demonstrated belo
  * Create menu item from script instance name
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
+func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
     const int zCMenuItem__Create_G1 = 5052784; //0x4D1970
     const int zCMenuItem__Create_G2 = 5105600; //0x4DE7C0
 
@@ -138,7 +138,7 @@ func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust nam
  * Menu initialization function called by Ninja every time a menu is opened
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_Menu(var int menuPtr) {
+func void Patch_[PatchName]_Menu(var int menuPtr) {
     MEM_InitAll();
 
     // Get menu and menu item list, corresponds to C_MENU_DEF.items[]
@@ -149,8 +149,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) {
     if (Hlp_StrCmp(menu.name, "MENU_OPT_GAME")) {
 
         // New menu instances
-        var string itm1Str; itm1Str = "MENUITEM_NINJA_[PATCHNAME]_INST";
-        var string itm2Str; itm2Str = "MENUITEM_NINJA_[PATCHNAME]_CHOICE";
+        var string itm1Str; itm1Str = "MENUITEM_PATCH_[PATCHNAME]_INST";
+        var string itm2Str; itm2Str = "MENUITEM_PATCH_[PATCHNAME]_CHOICE";
 
         // Get bottom most menu item and new menu items
         var int itmL; itmL = MEM_ArrayPop(items); // Typically "BACK"
@@ -159,8 +159,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) {
 
         // If the new ones do not exist yet, create them the first time
         if (!itm1) {
-            itm1 = Ninja_[PatchName]_CreateMenuItem(itm1Str);
-            itm2 = Ninja_[PatchName]_CreateMenuItem(itm2Str);
+            itm1 = PATCH_[PatchName]_CreateMenuItem(itm1Str);
+            itm2 = PATCH_[PatchName]_CreateMenuItem(itm2Str);
 
             // Also adjust vertical positions of the menu items
             var zCMenuItem itm;
@@ -202,7 +202,7 @@ To integrate new menu entries more seamlessly, more elaborate code is necessary.
  * Create menu item from script instance name
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
+func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
     const int zCMenuItem__Create_G1 = 5052784; //0x4D1970
     const int zCMenuItem__Create_G2 = 5105600; //0x4DE7C0
 
@@ -225,7 +225,7 @@ func int Ninja_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust nam
  * Copy essential properties from one to another menu entry
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPtr) {
+func void Patch_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPtr) {
     if (!dstPtr) || (!srcPtr) {
         return;
     };
@@ -246,7 +246,7 @@ func void Ninja_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPt
  * Get maximum menu item height
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func int Ninja_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
+func int Patch_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
     if (!itmPtr) {
         return 0;
     };
@@ -282,7 +282,7 @@ func int Ninja_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
  * Insert value into array at specific position
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
+func void Patch_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
                                              var int pos,
                                              var int value) { // Adjust name
     const int zCArray__InsertAtPos_G1 = 6267728; //0x5FA350
@@ -308,7 +308,7 @@ func void Ninja_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
  * Menu initialization function called by Ninja every time a menu is opened
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
+func void Patch_[PatchName]_Menu(var int menuPtr) { // Adjust name
     MEM_InitAll();
 
     // Get menu and menu item list, corresponds to C_MENU_DEF.items[]
@@ -319,8 +319,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
     if (Hlp_StrCmp(menu.name, "MENU_OPT_CONTROLS")) {
 
         // New menu instances (description and key binding)
-        var string itm1Str; itm1Str = "MENUITEM_KEY_NINJA_[PATCHNAME]";
-        var string itm2Str; itm2Str = "MENUITEM_INP_NINJA_[PATCHNAME]";
+        var string itm1Str; itm1Str = "MENUITEM_KEY_PATCH_[PATCHNAME]";
+        var string itm2Str; itm2Str = "MENUITEM_INP_PATCH_[PATCHNAME]";
 
         // Get new items
         var int itm1; itm1 = MEM_GetMenuItemByString(itm1Str);
@@ -329,12 +329,12 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
         // If the new ones do not exist yet, create them the first time
         if (!itm1) {
             var zCMenuItem itm;
-            itm1 = Ninja_[PatchName]_CreateMenuItem(itm1Str);
-            itm2 = Ninja_[PatchName]_CreateMenuItem(itm2Str);
+            itm1 = Patch_[PatchName]_CreateMenuItem(itm1Str);
+            itm2 = Patch_[PatchName]_CreateMenuItem(itm2Str);
 
             // Copy properties of first key binding entry (left column)
             var int itmF_left; itmF_left = MEM_ArrayRead(items, 1);
-            Ninja_[PatchName]_CopyMenuItemProperties(itm1, itmF_left);
+            Patch_[PatchName]_CopyMenuItemProperties(itm1, itmF_left);
             itm = _^(itmF_left);
             var int ypos_l; ypos_l = itm.m_parPosY;
 
@@ -343,9 +343,9 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
             rightname = STR_SubStr(rightname, 4, STR_Len(rightname)-4);
             var int itmF_right; itmF_right = MEM_GetMenuItemByString(rightname);
             if (itmF_right) {
-                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_right);
+                Patch_[PatchName]_CopyMenuItemProperties(itm2, itmF_right);
             } else { // If not found, copy from left column
-                Ninja_[PatchName]_CopyMenuItemProperties(itm2, itmF_left);
+                Patch_[PatchName]_CopyMenuItemProperties(itm2, itmF_left);
                 itm = _^(itm2);
                 itm.m_parPosX += 2700; // Default x position
             };
@@ -370,8 +370,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
             itm.m_parPosY = y + (ypos_r - ypos_l); // Maintain possible difference
 
             // Get maximum height of new entries
-            var int ystep; ystep = Ninja_[PatchName]_MenuItemGetHeight(itm1);
-            var int ystep_r; ystep_r = Ninja_[PatchName]_MenuItemGetHeight(itm2);
+            var int ystep; ystep = Patch_[PatchName]_MenuItemGetHeight(itm1);
+            var int ystep_r; ystep_r = Patch_[PatchName]_MenuItemGetHeight(itm2);
             if (ystep_r > ystep) {
                 ystep = ystep_r;
             };
@@ -384,8 +384,8 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
         };
 
         // Add new entries at the correct position
-        Ninja_[PatchName]_ArrayInsertAtPos(items, index, itm1);
-        Ninja_[PatchName]_ArrayInsertAtPos(items, index+1, itm2);
+        Patch_[PatchName]_ArrayInsertAtPos(items, index, itm1);
+        Patch_[PatchName]_ArrayInsertAtPos(items, index+1, itm2);
     };
 
     /* Modify other menus as well:
@@ -401,7 +401,7 @@ func void Ninja_[PatchName]_Menu(var int menuPtr) { // Adjust name
 
 To support localization a constant can be placed in the menu scripts
 ```D
-const int Ninja_[PatchName]_Lang = 0; // Will be set automatically
+const int Patch_[PatchName]_Lang = 0; // Will be set automatically
 ```
 that may be adjusted from the menu initialization function. The below script requires the language function as explained in [Localization](#localization).
 
@@ -413,11 +413,11 @@ that may be adjusted from the menu initialization function. The below script req
  * Set localization indicator in menu scripts
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func void Ninja_[PatchName]_SetMenuLocalization() { // Adjust name
+func void Patch_[PatchName]_SetMenuLocalization() { // Adjust name
     const int zCPar_SymbolTable__GetSymbol_G1 = 7316336; //0x6FA370
     const int zCPar_SymbolTable__GetSymbol_G2 = 8011328; //0x7A3E40
 
-    var string symbolName; symbolName = "Ninja_[PatchName]_Lang"; // Adjust name
+    var string symbolName; symbolName = "Patch_[PatchName]_Lang"; // Adjust name
     var int symTab; symTab = MEM_ReadInt(menuParserPointerAddress) + 16;
     var int namePtr; namePtr = _@s(symbolName);
 
@@ -432,7 +432,7 @@ func void Ninja_[PatchName]_SetMenuLocalization() { // Adjust name
     var int symbPtr;
     if (symbPtr) {
         var zCPar_Symbol symb; symb = _^(symbPtr);
-        symb.content = Ninja_[PatchName]_GuessLocalization(); // Adjust name
+        symb.content = Patch_[PatchName]_GuessLocalization(); // Adjust name
     };
 };
 ```
@@ -441,16 +441,16 @@ func void Ninja_[PatchName]_SetMenuLocalization() { // Adjust name
 
 Within the individual menu instances, this constant aids in setting the strings according to the detected lanuage. Here an example
 ```D
-const int Ninja_[PatchName]_Lang = 0; // Will be set automatically
+const int Patch_[PatchName]_Lang = 0; // Will be set automatically
 
 
-instance MenuItem_Ninja_[PatchName]_Menu(C_MENU_ITEM_DEF) {
+instance MenuItem_Patch_[PatchName]_Menu(C_MENU_ITEM_DEF) {
     // Set the text display according to the language
-    if (Ninja_[PatchName]_Lang == 1) { // DE (Windows 1252)
+    if (Patch_[PatchName]_Lang == 1) { // DE (Windows 1252)
         text[0] = "Das ist deutsch";
-    } else if (Ninja_[PatchName]_Lang == 2) { // PL (Windows 1250)
+    } else if (Patch_[PatchName]_Lang == 2) { // PL (Windows 1250)
         text[0] = "To jest polski";
-    } else if (Ninja_[PatchName]_Lang == 3) { // RU (Windows 1251)
+    } else if (Patch_[PatchName]_Lang == 3) { // RU (Windows 1251)
         text[0] = "Это русский";
     } else { // EN
         text[0] = "This is English";
@@ -518,7 +518,7 @@ User Constants | &nbsp;               | LeGo's user constants (`Userconst.d`) ar
 As described above in [Preserved Symbols](#preserved-symbols), Ninja does not allow to overwrite specific functions. It is encouraged to hook before or after these functions instead to preserve their original functionality. LeGo offers documentation on how to register such hooks [here](https://lego.worldofplayers.de/?HookDaedalus) and [here](https://lego.worldofplayers.de/?Beispiele_HookDaedalus). Using the string-parameter function is recommended to prevent an error if the original function does not exist, e.g.
 
 ```D
-HookDaedalusFuncS("function", "Ninja_PatchName_function");
+HookDaedalusFuncS("function", "Patch_PatchName_function");
 ```
 
 ## Inserting NPC
@@ -544,15 +544,15 @@ If the gameplay that takes place in the new world is expected to be rather short
  * This function is to be called from Ninja_[PatchName]_Init after proper
  * initialization of Ikarus and LeGo
  */
-func void Ninja_[PatchName]_SavingPolicyInit() {
-    HookDaedalusFunc(AllowSaving, Ninja_[PatchName]_SavingPolicy);
+func void Patch_[PatchName]_SavingPolicyInit() {
+    HookDaedalusFunc(AllowSaving, Patch_[PatchName]_SavingPolicy);
 };
 
 /*
  * Disallow saving when in the unknown world (hooks AllowSaving)
  */
-func int Ninja_[PatchName]_SavingPolicy() {
-    if (Ninja_[PatchName]_Quest == Ninja_[PatchName]_InWorld) {
+func int Patch_[PatchName]_SavingPolicy() {
+    if (Patch_[PatchName]_Quest == Patch_[PatchName]_InWorld) {
         // If the player is currently in the new world, disallow saving by all means
         return FALSE;
     } else {
@@ -815,7 +815,7 @@ func int Patch_[PatchName]_GuessLocalization() {
 
 // ...
 
-const string Ninja_[PatchName]_SomeText = "This is English";
+const string Patch_[PatchName]_SomeText = "This is English";
 
 // ...
 
@@ -823,19 +823,19 @@ const string Ninja_[PatchName]_SomeText = "This is English";
  * Function called from content or menu initialization function
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#localization
  */
-func void Ninja_[PatchName]_LocalizeTexts() {
-    var int lang; lang = Ninja_[PatchName]_GuessLocalization();
+func void Patch_[PatchName]_LocalizeTexts() {
+    var int lang; lang = Patch_[PatchName]_GuessLocalization();
     if (lang == 1) // DE (Windows 1252)
     {
-        Ninja_[PatchName]_SomeText = "Das ist deutsch";
+        Patch_[PatchName]_SomeText = "Das ist deutsch";
     }
     else if (lang == 2) // PL (Windows 1250)
     {
-        Ninja_[PatchName]_SomeText = "To jest polski";
+        Patch_[PatchName]_SomeText = "To jest polski";
     }
     else if (lang == 3) // RU (Windows 1251)
     {
-        Ninja_[PatchName]_SomeText = "Ýòî ðóññêèé";
+        Patch_[PatchName]_SomeText = "Ýòî ðóññêèé";
     };
     // { ... }
     // Else: Keep default -> English
