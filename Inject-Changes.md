@@ -37,19 +37,20 @@ The three types of resources – scripts, animations and output units – differ
 Modifying the Daedalus scripts with a patch is a very powerful feature. The scripts in Gothic are divided into 
 different categories, each with their own parser. Likewise they are treated independently by Ninja. Nevertheless, they are injected based on the same principles. After Gothic has loaded the respective scripts from the game or mod (i.e. the DAT file) Ninja looks for a corresponding file for each patch. If found it is parsed immediately after the DAT file. For multiple patches they are parsed in ascending order of their timestamps.
 
-Parser      | DAT File       | Expected File Path (Ninja) | Gothic 1 | Gothic 2 | Both
------------ | -------------- | -------------------------- | -------- | -------- | ----
-Content     | Gothic.dat     | \Ninja\PatchName\Content   | _G1.src  | _G2.src  | -
-Menu        | Menu.dat       | \Ninja\PatchName\Menu      | _G1.src  | _G2.src  | .src
-Particle FX | ParticleFX.dat | \Ninja\PatchName\PFX       | _G1.src  | _G2.src  | .src
-Sound FX    | SFX.dat        | \Ninja\PatchName\SFX       | _G1.src  | _G2.src  | .src
-Visual FX   | VisualFX.dat   | \Ninja\PatchName\VFX       | _G1.src  | _G2.src  | .src
-Camera      | Camera.dat     | \Ninja\PatchName\Camera    | _G1.src  | _G2.src  | .src
-Fight AI    | Fight.dat      | \Ninja\PatchName\Fight     | _G1.src  | _G2.src  | .src
+<table>
+<tr><th>Parser     </th><th>DAT File      </th><th>Expected File Path (Ninja)</th><th colspan="4">Specific Gothic version</th><th>All</th>
+<tr><td>Content    </td><td>Gothic.dat    </td><td>\Ninja\PatchName\Content  </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>-   </td></tr>
+<tr><td>Menu       </td><td>Menu.dat      </td><td>\Ninja\PatchName\Menu     </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+<tr><td>Particle FX</td><td>ParticleFX.dat</td><td>\Ninja\PatchName\PFX      </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+<tr><td>Sound FX   </td><td>SFX.dat       </td><td>\Ninja\PatchName\SFX      </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+<tr><td>Visual FX  </td><td>VisualFX.dat  </td><td>\Ninja\PatchName\VFX      </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+<tr><td>Camera     </td><td>Camera.dat    </td><td>\Ninja\PatchName\Camera   </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+<tr><td>Fight AI   </td><td>Fight.dat     </td><td>\Ninja\PatchName\Fight    </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
+</table>
 
 The source files work the same way as usual: They list the D files or further SRC files to be parsed with relative paths. However, Ninja does not allow the use of wildcards (? and *) and all consecutive files have to be listed explicitly.
 
-As mentioned previously ([[Inter-Game Compatibilty|Solution#inter-game-compatibility]]), there can be separate files for both games indicated by their file name postfix. A need for this postfix is enforced for the content scripts, i.e. the only valid content sources files are `\Ninja\PatchName\Content_G1.src` and `\Ninja\PatchName\Content_G2.src`.
+As mentioned previously ([[Inter-Game Compatibilty|Solution#inter-game-compatibility]]), there can be separate files for each game indicated by their file name postfix. A need for this postfix is enforced for the content scripts, i.e. the only valid content sources files are `\Ninja\PatchName\Content_G1.src`, `\Ninja\PatchName\Content_G112.src`, `\Ninja\PatchName\Content_G130.src` and `\Ninja\PatchName\Content_G2.src`.
 
 Daedalus symbol indices of patches shift around if the player loads or unloads different patches between saving and loading. Since DAT files are always loaded into the symbol table first, this only affects the symbols introduced by patches, not those of the underlying game or mod. Under normal circumstances this is not an issue. It should be kept in mind not to save symbol indices in variables, but to always refer to symbols by their name.
 
@@ -114,21 +115,19 @@ The simplest way to add a new menu entry with this function is demonstrated belo
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
 func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
-    const int zCMenuItem__Create_G1 = 5052784; //0x4D1970
-    const int zCMenuItem__Create_G2 = 5105600; //0x4DE7C0
+    const int zCMenuItem__Create[4] = { 5052784, 5120352, 5094928, 5105600 };
 
-    var int strPtr; strPtr = _@s(scriptName);
-
-    const int call = 0;
     if (CALL_Begin(call)) {
+        const int call = 0;
+        const int ret = 0;
+        const int strPtr = 0;
+        strPtr = _@s(scriptName);
         CALL_PtrParam(_@(strPtr));
         CALL_PutRetValTo(_@(ret));
-        CALL__cdecl(MEMINT_SwitchG1G2(zCMenuItem__Create_G1,
-                                      zCMenuItem__Create_G2));
+        CALL__cdecl(zCMenuItem__Create[GFA_IDX_EXE]);
         call = CALL_End();
     };
 
-    var int ret;
     return +ret;
 };
 
@@ -203,21 +202,19 @@ To integrate new menu entries more seamlessly, more elaborate code is necessary.
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
 func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust name
-    const int zCMenuItem__Create_G1 = 5052784; //0x4D1970
-    const int zCMenuItem__Create_G2 = 5105600; //0x4DE7C0
+    const int zCMenuItem__Create[4] = { 5052784, 5120352, 5094928, 5105600 };
 
-    var int strPtr; strPtr = _@s(scriptName);
-
-    const int call = 0;
     if (CALL_Begin(call)) {
+        const int call = 0;
+        const int ret = 0;
+        const int strPtr = 0;
+        strPtr = _@s(scriptName);
         CALL_PtrParam(_@(strPtr));
         CALL_PutRetValTo(_@(ret));
-        CALL__cdecl(MEMINT_SwitchG1G2(zCMenuItem__Create_G1,
-                                      zCMenuItem__Create_G2));
+        CALL__cdecl(zCMenuItem__Create[GFA_IDX_EXE]);
         call = CALL_End();
     };
 
-    var int ret;
     return +ret;
 };
 
@@ -774,7 +771,6 @@ As well as patches are inter-game compatible, they can also be easily designed t
  * UK = 10
  * TR = 11
  * CY = 12
- * ZH = 13
  */
 func int Patch_[PatchName]_GuessLocalization() {
     var int pan; pan = MEM_GetSymbol("MOBNAME_PAN");
@@ -805,9 +801,6 @@ func int Patch_[PatchName]_GuessLocalization() {
             return 11;
         } else if (Hlp_StrCmp(panName, "Padell")) {       // CY
             return 12;
-        } else if (Hlp_StrCmp(panName, "å¹³åº•é”…"))
-               || (Hlp_StrCmp(panName, "é‹")) {     // ZH
-            return 13;
         };
     };
     return 0; // Otherwise EN
@@ -849,12 +842,13 @@ Animations and armor are collectively "registered" in the MDS files. (In Gothic 
 
 Whenever Gothic is loading a model (`zCModelPrototype`) from its MDS/MSB file, Ninja looks for a file matching the model name and parses it directly afterwards. This means these changes are only applied once a model is loaded during the game. To replace or add new animations or register new armor, an MDS file corresponding to the respective model is required. The model is specified by the file name.
 
-Corresponds to | Expected File Path (Ninja) | Model    | Gothic 1 | Gothic 2 | Both
--------------- | -------------------------- | -------- | -------- | -------- | ----
-Humans.mds     | \Ninja\PatchName\Anims_    | Humans   | _G1.mds  | _G2.mds  | .mds
-Bloodfly.mds   |                            | Bloodfly |          |          |
-Gobbo.mds      |                            | Gobbo    |          |          | 
-&nbsp;         |                            | ...      |          |          | 
+<table>
+<tr><th>Corresponds to</th><th>Expected File Path (Ninja)</th><th>Model </th><th colspan="4">Specific Gothic version</th><th>All</th></tr>
+<tr><td>Humans.mds    </td><td>\Ninja\PatchName\Anims_   </td><td>Humans  </td><td>_G1.mds</td><td>_G112.mds</td><td>_G130.mds</td><td>_G2.mds</td><td>.mds</td></tr>
+<tr><td>Bloodfly.mds  </td><td>                          </td><td>Bloodfly</td><td>       </td><td>         </td><td>         </td><td>        </td><td>    </td></tr>
+<tr><td>Gobbo.mds     </td><td>                          </td><td>Gobbo   </td><td>       </td><td>         </td><td>         </td><td>        </td><td>    </td></tr>
+<tr><td>&nbsp;        </td><td>                          </td><td>...     </td><td>       </td><td>         </td><td>         </td><td>        </td><td>    </td></tr>
+</table>
 
 The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
 
@@ -885,9 +879,10 @@ Output units (i.e. dialog lines) are collectively stored in a single file `OU.bi
 
 As with normal loading of output units, the BIN file takes priority. If (and only if) no BIN file is found, Ninja looks for the CSL file. For the sake of transparency it is encouraged to always use CSL files, because they can be more easily altered manually.
 
-Expected File Path (Ninja) | Gothic 1 | Gothic 2 | Both
--------------------------- | -------- | -------- | ----
-\Ninja\PatchName\OU        | _G1.bin  | _G2.bin  | .bin
-&nbsp;                     | _G1.csl  | _G1.csl  | .csl
+<table>
+<tr><th>Expected File Path (Ninja)</th><th colspan="4">Specific Gothic version</th><th>All</th></tr>
+<tr><td>\Ninja\PatchName\OU       </td><td>_G1.bin </td><td>_G112.bin </td><td>_G130.bin </td><td>_G2.bin </td><td>.bin</td></tr>
+<tr><td>                          </td><td>_G1.csl </td><td>_G112.csl </td><td>_G130.csl </td><td>_G1.csl </td><td>.csl</td></tr>
+</table>
 
 The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
