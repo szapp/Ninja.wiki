@@ -2,7 +2,8 @@
 
 # Ninja  
 Ninja introduces the possibility of true modular modifications for the  
-video games Gothic and Gothic 2 Night of the Raven.
+video game series Gothic.  
+<kbd>Gothic</kbd> <kbd>Gothic Sequel</kbd> <kbd>Gothic 2</kbd> <kbd>Gothic 2 NotR</kbd>
 
 This page of the documentation outlines the chapters relevant for players.  
 The complete table of contents can be found [[here|Home#wiki-content]].  
