@@ -6,9 +6,9 @@ Ninja is available for download [here](../releases/latest). This is the only off
 
 Ninja is compatible with both Gothic and Gothic 2 Night of the Raven. It only requires the following.
 
-Gothic            | Gothic 2 NotR
------------------ | ---------------------
-Version 1.08k_mod | Reportversion 2.6.0.0
+Gothic            | Gothic Sequel | Gothic 2                | Gothic 2 NotR
+----------------- | ------------- | ----------------------- | ---------------------
+Version 1.08k_mod | Version 1.12f | Report version 1.30.0.0 | Reportversion 2.6.0.0
 
 
 Ninja is compatible with both SystemPack (>= 1.5) and Union (>= 1.0e), or also without them.
