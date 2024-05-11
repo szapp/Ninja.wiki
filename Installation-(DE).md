@@ -6,9 +6,9 @@ Ninja kann [hier](../releases/latest) heruntergeladen werden. Das ist der einzig
 
 Ninja ist kompatibel sowohl mit Gothic als auch Gothic 2 Die Nacht des Raben. Folgende sind die Anforderungen:
 
-Gothic            | Gothic 2 dNdR
------------------ | ---------------------
-Version 1.08k_mod | Reportversion 2.6.0.0
+Gothic            | Gothic Sequel | Gothic 2                | Gothic 2 dNdR
+----------------- | ------------- | ----------------------- | ---------------------
+Version 1.08k_mod | Version 1.12f | Report version 1.30.0.0 | Reportversion 2.6.0.0
 
 Ninja ist sowohl mit SystemPack (>= 1.5), wie auch mit Union (>= 1.0e) kompatibel, als auch ohne beides.
 
