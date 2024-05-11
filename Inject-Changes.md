@@ -465,7 +465,7 @@ The script extensions Ikarus and LeGo are handy if not necessary for most patche
 
 This should, however, not be misunderstood: Ninja merely supplies these scripts, but does not apply them. Only if a patch requires Ikarus or LeGo, they will be parsed. Without any patch active, Ninja does not perform any changes by itself.
 
-To enforce this compatibility, patches are consequently forbidden from containing Ikarus and LeGo themselves. To use these script packages, their names merely have to be added to the content source file (`Content_G1.src` and/or `Content_G2.src`) like so:
+To enforce this compatibility, patches are consequently forbidden from containing Ikarus and LeGo themselves. To use these script packages, their names merely have to be added to the content source file (`Content_G1.src` and/or `Content_G112.src` and/or `Content_G130.src` and/or `Content_G2.src`) like so:
 
 ```
 Ikarus
