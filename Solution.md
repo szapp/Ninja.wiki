@@ -58,9 +58,11 @@ The VDF timestamp decides the file preference among VDF volumes. Additionally, i
 
 Due to the way that the timestamp is encoded in the header of a VDF volume, it cannot exceed the year 2039. It should also be considered good practice to always use the current date and time for the timestamp instead of a future date.
 
-# Batch Script
+<a name="batch-script" />
 
-A Windows batch script is available to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. It can be downloaded [here](assets/init.bat) (right click, save as). The script will create the necessary directories and initialize files depending on the choices provided.
+# Patch Template
+
+A patch template with automatic initialization is available [here](https://github.com/szapp/patch-template) to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. The initialization will create the necessary directories and initialize files depending on the choices provided.
 
 To create a patch with Ninja, it is advised to first implement and to test all the desired changes in a normal Gothic mod-kit installation and to proceed once confident about the changes.
 
