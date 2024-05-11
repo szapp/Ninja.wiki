@@ -34,7 +34,7 @@ One of the installed patches uses an old version of Ninja and is thus outdated. 
 
 Ninja is not being loaded correctly. Reinstalling Ninja may fix the problem.  
 If using Union, make sure `Ninja.dll**` is added to the `PluginList` in `SystemPack.ini` (or `Union.ini` before Union 1.0h) and Union is updated to version 1.0e or higher. Under normal circumstances, this entry is created automatically when installing Ninja. When using Spine, it is also done automatically and should not be done manually.<br>
-Another cause for this problem is when Gothic is not started in the correct working directory. If you are starting Gothic from a link on your desktop, make sure that the path to the Gothic\System directory is entered under "Start in".
+Another cause for this problem is when Gothic is not started in the correct working directory. If you are starting Gothic from a link on your desktop, make sure that the path to the `[GothicDirectory]\System\` directory is entered under "Start in".
 <br><br>
 </p></details>
 <details><summary><b>Version mismatch of [Ikarus/LeGo]. Ikarus/LeGo must not be contained in any patch.</b></summary>
