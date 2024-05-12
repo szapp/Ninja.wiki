@@ -13,7 +13,7 @@
  &nbsp; &nbsp; [[Patch Structure|Solution#patch-structure]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
- &nbsp; &nbsp; [[Batch Script|Solution#batch-script]]  
+ &nbsp; &nbsp; [[Patch Template|Solution#patch-template]]  
  &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]
 
 [[Inject Changes|Inject-Changes#wiki-wrapper]]  
