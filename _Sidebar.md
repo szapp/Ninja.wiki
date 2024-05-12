@@ -14,6 +14,7 @@
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF File Tree|Solution#vdf-file-tree]]  
  &nbsp; &nbsp; &nbsp; &nbsp; [[VDF Header|Solution#vdf-header]]  
  &nbsp; &nbsp; [[Patch Template|Solution#patch-template]]  
+ &nbsp; &nbsp; [[Patch Validator|Solution#patch-validator]]  
  &nbsp; &nbsp; [[Inter-Game Compatibility|Solution#inter-game-compatibility]]
 
 [[Inject Changes|Inject-Changes#wiki-wrapper]]  
