@@ -1,13 +1,14 @@
 When there are changes in LeGo:
 
 1. Navigate to the directory "NinjaLeGo".
-2. Pull the changes from lego-dev/dev. lego-dev is github/Lehona/LeGo.
-3. Merge the changes into dev. Optionally push dev to origin (github/szapp/NinjaLeGo).
-4. Merge dev (--no-ff) into ninja.
-5. Bump version number (increase the triplet).
+2. Pull the changes from lego-dev/dev, or nowadays lego-dev/gameversions. lego-dev is github/Lehona/LeGo.
+3. Merge the changes into dev, or gameversions. Optionally push dev, or gameversions to origin (github/szapp/NinjaLeGo).
+4. Merge dev, or gameversions (--no-ff) into ninja.
+5. Bump version number in LeGo.d (increase the triplet).
 6. Commit and push to origin.
 7. Optionally add (non-annotated) tag and push, too (git tag XXX, git push origin XXX).
 8. Run the Powershell script in "NinjaScripts" by right clicking on it and selecting run with powershell. The VDF (here ".data" extension) is automatically moved to the appropriate sub directory of "Ninja".
+   Alternatively, update the NinjaScripts submodules (git submodule update --remote) and run the GitHub workflow on NinjaScripts to obtain the iklg.data.
 9. Navigate to the directory "Ninja".
 10. Update both the version number of Ninja (minor version number 0.00.XX), as well as the version of LeGo (last triplet) within the metadata file.
 12. Commit and push to origin (github/szapp/Ninja).
@@ -35,4 +36,5 @@ Publishing a new version:
 7. Publish release (after pushing last commits AND the tag!).
 8. Add outdated note to previous release notes.
 9. Upload Ninja.dll and Bugslayer.dll to Spine, increase version number and add change log.
-10. Copy and modify previous forum post informing about the new version.
+10. Upload respective files to Steam -- how?!
+11. Copy and modify previous forum post informing about the new version.

@@ -1,4 +1,16 @@
 :: Initialize new patch with Ninja
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::                            CAUTION                           ::
+::                                                              ::
+::                  !  D O   N O T   U S E  !                   ::
+::                                                              ::
+::  This batch file and method of initialization is outdated!   ::
+::  DO NOT use this script any more. Instead please visit       ::
+::  https://github.com/szapp/patch-template and create your     ::
+::  patch using the new patch template!                         ::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
 @ECHO OFF
 SET PAGE=0
 SET PAGES_MAX=4

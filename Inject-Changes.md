@@ -48,7 +48,7 @@ different categories, each with their own parser. Likewise they are treated inde
 <tr><td>Fight AI   </td><td>Fight.dat     </td><td>\Ninja\PatchName\Fight    </td><td>_G1.src</td><td>_G112.src</td><td>_G130.src</td><td>_G2.src</td><td>.src</td></tr>
 </table>
 
-The source files work the same way as usual: They list the D files or further SRC files to be parsed with relative paths. However, Ninja does not allow the use of wildcards (? and *) and all consecutive files have to be listed explicitly.
+The source files work the same way as usual: They list the D files or further SRC files to be parsed with relative paths. However, Ninja does not allow the use of wildcards (? and \*) and all consecutive files have to be listed explicitly.
 
 As mentioned previously ([[Inter-Game Compatibilty|Solution#inter-game-compatibility]]), there can be separate files for each game indicated by their file name postfix. A need for this postfix is enforced for the content scripts, i.e. the only valid content sources files are `\Ninja\PatchName\Content_G1.src`, `\Ninja\PatchName\Content_G112.src`, `\Ninja\PatchName\Content_G130.src` and `\Ninja\PatchName\Content_G2.src`.
 
@@ -124,7 +124,7 @@ func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust nam
         strPtr = _@s(scriptName);
         CALL_PtrParam(_@(strPtr));
         CALL_PutRetValTo(_@(ret));
-        CALL__cdecl(zCMenuItem__Create[GFA_IDX_EXE]);
+        CALL__cdecl(zCMenuItem__Create[IDX_EXE]);
         call = CALL_End();
     };
 
@@ -158,8 +158,41 @@ func void Patch_[PatchName]_Menu(var int menuPtr) {
 
         // If the new ones do not exist yet, create them the first time
         if (!itm1) {
+            var zCMenuItem itmNew;
+            var zCMenuItem itm;
+
             itm1 = PATCH_[PatchName]_CreateMenuItem(itm1Str);
             itm2 = PATCH_[PatchName]_CreateMenuItem(itm2Str);
+
+            // Align appearance of left menu item to the existing entry
+            repeat(index, MEM_ArraySize(items)); var int index;
+                // Find an existing left column entry
+                itm = _^(MEM_ArrayRead(items, index));
+                if (itm.m_parType == MENU_ITEM_TEXT)
+                && (itm.m_parItemFlags & IT_EFFECTS_NEXT) {
+                    break;
+                };
+            end;
+            itmNew = _^(itm1);
+            itmNew.m_parPosX    = itm.m_parPosX;
+            itmNew.m_pFont      = itm.m_pFont;
+            itmNew.m_pFontSel   = itm.m_pFontSel;
+            itmNew.m_parBackPic = itm.m_parBackPic;
+
+            // Align appearance of right menu item to the existing entry
+            repeat(index, MEM_ArraySize(items));
+                // Find an existing right column entry
+                itm = _^(MEM_ArrayRead(items, index));
+                if (itm.m_parType != MENU_ITEM_TEXT)
+                && (!(itm.m_parItemFlags & IT_SELECTABLE)) {
+                    break;
+                };
+            end;
+            itmNew = _^(itm2);
+            itmNew.m_parPosX    = itm.m_parPosX;
+            itmNew.m_pFont      = itm.m_pFont;
+            itmNew.m_pFontSel   = itm.m_pFontSel;
+            itmNew.m_parBackPic = itm.m_parBackPic;
 
             // Also adjust vertical positions of the menu items
             var zCMenuItem itm;
@@ -211,7 +244,7 @@ func int Patch_[PatchName]_CreateMenuItem(var string scriptName) { // Adjust nam
         strPtr = _@s(scriptName);
         CALL_PtrParam(_@(strPtr));
         CALL_PutRetValTo(_@(ret));
-        CALL__cdecl(zCMenuItem__Create[GFA_IDX_EXE]);
+        CALL__cdecl(zCMenuItem__Create[IDX_EXE]);
         call = CALL_End();
     };
 
@@ -243,7 +276,7 @@ func void Patch_[PatchName]_CopyMenuItemProperties(var int dstPtr, var int srcPt
  * Get maximum menu item height
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
-func int Patch_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
+func int Patch_[PatchName]_MenuItemGetHeight(var int itmPtr) {
     if (!itmPtr) {
         return 0;
     };
@@ -251,15 +284,13 @@ func int Patch_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
     var zCMenuItem itm; itm = _^(itmPtr);
     var int fontPtr; fontPtr = itm.m_pFont;
 
-    const int zCFont__GetFontY_G1 = 7209472; //0x6E0200
-    const int zCFont__GetFontY_G2 = 7902432; //0x7894E0
+    const int zCFont__GetFontY[4] = { /*G1*/7209472, /*G1A*/7440400, /*G2*/7510688, /*G2A*/7902432 };
 
     var int fontHeight;
     const int call = 0;
     if (CALL_Begin(call)) {
         CALL_PutRetValTo(_@(fontHeight));
-        CALL__thiscall(_@(fontPtr), MEMINT_SwitchG1G2(zCFont__GetFontY_G1,
-                                                      zCFont__GetFontY_G2));
+        CALL__thiscall(_@(fontPtr), zCFont__GetFontY[IDX_EXE]);
         call = CALL_End();
     };
 
@@ -282,8 +313,7 @@ func int Patch_[PatchName]_MenuItemGetHeight(var int itmPtr) { // Adjust name
 func void Patch_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
                                              var int pos,
                                              var int value) { // Adjust name
-    const int zCArray__InsertAtPos_G1 = 6267728; //0x5FA350
-    const int zCArray__InsertAtPos_G2 = 6458144; //0x628B20
+    const int zCArray__InsertAtPos[4] = { /*G1*/6267728, /*G1A*/6404400, /*G2*/6427552, /*G2A*/6458144 };
 
     var int valuePtr; valuePtr = _@(value);
 
@@ -291,8 +321,7 @@ func void Patch_[PatchName]_ArrayInsertAtPos(var int zCArray_ptr,
     if (CALL_Begin(call)) {
         CALL_IntParam(_@(pos));
         CALL_PtrParam(_@(valuePtr));
-        CALL__thiscall(_@(zCArray_ptr), MEMINT_SwitchG1G2(zCArray__InsertAtPos_G1,
-                                                          zCArray__InsertAtPos_G2));
+        CALL__thiscall(_@(zCArray_ptr), zCArray__InsertAtPos[IDX_EXE]);
         call = CALL_End();
     };
 };
@@ -411,8 +440,7 @@ that may be adjusted from the menu initialization function. The below script req
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes
  */
 func void Patch_[PatchName]_SetMenuLocalization() { // Adjust name
-    const int zCPar_SymbolTable__GetSymbol_G1 = 7316336; //0x6FA370
-    const int zCPar_SymbolTable__GetSymbol_G2 = 8011328; //0x7A3E40
+    const int zCPar_SymbolTable__GetSymbol[4] = { /*G1*/7316336, /*G1A*/7554816, /*G2*/7619584, /*G2A*/8011328 };
 
     var string symbolName; symbolName = "Patch_[PatchName]_Lang"; // Adjust name
     var int symTab; symTab = MEM_ReadInt(menuParserPointerAddress) + 16;
@@ -422,7 +450,7 @@ func void Patch_[PatchName]_SetMenuLocalization() { // Adjust name
     if (CALL_Begin(call)) {
         CALL_PtrParam(_@(namePtr));
         CALL_PutRetValTo(_@(symbPtr));
-        CALL__thiscall(_@(symTab), MEMINT_SwitchG1G2(zCPar_SymbolTable__GetSymbol_G1, zCPar_SymbolTable__GetSymbol_G2));
+        CALL__thiscall(_@(symTab), zCPar_SymbolTable__GetSymbol[IDX_EXE]);
         call = CALL_End();
     };
 
@@ -449,7 +477,11 @@ instance MenuItem_Patch_[PatchName]_Menu(C_MENU_ITEM_DEF) {
         text[0] = "To jest polski";
     } else if (Patch_[PatchName]_Lang == 3) { // RU (Windows 1251)
         text[0] = "Это русский";
-    } else { // EN
+    }
+
+    //...
+
+    else { // EN
         text[0] = "This is English";
     };
 
@@ -457,7 +489,41 @@ instance MenuItem_Patch_[PatchName]_Menu(C_MENU_ITEM_DEF) {
 };
 ```
 
-Like in the content scripts, it is also important to keep in mind avoid usage of constants in the menu scripts as well.
+This is just one example implementation. An alternative would be to use the above function it replace localized string constants in the menus directly using the following example function.
+
+<details><summary>Click to show code</summary>
+<p>
+
+```D
+/*
+ * Set localized strings in menu scripts
+ * Adjusted from: https://github.com/szapp/Ninja/wiki/Inject-Changes
+ */
+func void Patch_[PatchName]_UpdateMenuString(var string symbolName, var string content) {
+    const int zCPar_SymbolTable__GetSymbol[4] = { 7316336, 7554816, 7619584, 8011328 };
+    var int symTab; symTab = MEM_ReadInt(menuParserPointerAddress) + 16;
+
+    if (CALL_Begin(call)) {
+        const int call = 0;
+        const int namePtr = 0;
+        const int symbPtr = 0;
+        namePtr = _@s(symbolName);
+        CALL_PtrParam(_@(namePtr));
+        CALL_PutRetValTo(_@(symbPtr));
+        CALL__thiscall(_@(symTab), zCPar_SymbolTable__GetSymbol[IDX_EXE]);
+        call = CALL_End();
+    };
+
+    if (symbPtr) {
+        var zCPar_Symbol symb; symb = _^(symbPtr);
+        MEM_WriteString(symb.content, content);
+    };
+};
+```
+
+</p></details>
+
+Like in the content scripts, it is also important to keep in mind to avoid the usage of common constants in the menu scripts as well.
 
 ## Ikarus and LeGo
 
@@ -633,7 +699,7 @@ Size      | Type | Description
 288 bytes | char | Patchname
 256 bytes | char | Description
 
-How to access these fields is best illustrated by the following code with `Ninja_GetPatchName` and `Ninja_GetPatchDescription`.
+How to access these fields is best illustrated by the following code with `Patch_[PatchName]_GetPatchName` and `Patch_[PatchName]_GetPatchDescription`.
 
 <details><summary>Click to show code</summary>
 <p>
@@ -644,7 +710,7 @@ How to access these fields is best illustrated by the following code with `Ninja
  * Source: https://github.com/szapp/Ninja/wiki/Inject-Changes#helper-symbols
  */
 
-func int Ninja_GetPatchNum() {
+func int Patch_[PatchName]_GetPatchNum() { // Adjust name
     if (!NINJA_PATCHES) {
         return 0;
     };
@@ -652,16 +718,16 @@ func int Ninja_GetPatchNum() {
     return arr.numInArray;
 };
 
-func int Ninja_GetPatchObj(var int index) {
-    if (index >= Ninja_GetPatchNum()) {
-        MEM_Error("Ninja_GetPatchObj: Index out of bounds!");
+func int Patch_[PatchName]_GetPatchObj(var int index) {
+    if (index >= Patch_[PatchName]_GetPatchNum()) {
+        MEM_Error("Patch_[PatchName]_GetPatchObj: Index out of bounds!");
         return 0;
     };
     return MEM_ArrayRead(NINJA_PATCHES, index);
 };
 
-func string Ninja_GetPatchName(var int index) {
-    var int patch; patch = Ninja_GetPatchObj(index);
+func string Patch_[PatchName]_GetPatchName(var int index) {
+    var int patch; patch = Patch_[PatchName]_GetPatchObj(index);
     if (patch) {
         return STR_FromChar(patch+4);
     } else {
@@ -669,8 +735,8 @@ func string Ninja_GetPatchName(var int index) {
     };
 };
 
-func string Ninja_GetPatchDescription(var int index) {
-    var int patch; patch = Ninja_GetPatchObj(index);
+func string Patch_[PatchName]_GetPatchDescription(var int index) {
+    var int patch; patch = Patch_[PatchName]_GetPatchObj(index);
     if (patch) {
         return STR_FromChar(patch+4+288);
     } else {
@@ -693,8 +759,8 @@ const int NINJA_PATCHES = 0;
 
 // ...
 
-repeat(i, Ninja_GetPatchNum()); var int i;
-    if (Hlp_StrCmp(Ninja_GetPatchName(i), "PATCHNAME")) {
+repeat(i, Patch_[PatchName]_GetPatchNum()); var int i;
+    if (Hlp_StrCmp(Patch_[PatchName]_GetPatchName(i), "PATCHNAME")) {
         // The patch "PATCHNAME" is installed!
         break;
     };
@@ -742,6 +808,10 @@ if (MEM_FindParserSymbol("Variable") != -1) {
     value = 10; // Default value if the variable does not exist
 };
 ```
+
+Furthermore, this also holds for very standard symbols like classes that are part of every mod. Well, maybe they are not! It is perfectly plausible that a patch may have removed or renamed a class like `C_Focus` (in the content scripts) or `C_Menu` (in the menu scripts). Therefore, those very common classes need to be redefined under a new name when they are used.
+
+To get a better idea of which symbols might be available and which risk parser errors or incompatibilities, the [[patch validator|Solution#patch-validator]] is of great help during the development of a patch!
 
 ## Localization
 

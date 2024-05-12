@@ -12,12 +12,12 @@ func void Ninja_[PatchName]_Init() {
     // ...
 
     // Insert the NPC if non-existent
-    if (!Hlp_IsValidNpc(Ninja_[PatchName]_Npc1)) {
-        Wld_InsertNpc(Ninja_[PatchName]_Npc1, MEM_GetAnyWP());
+    if (!Hlp_IsValidNpc(Patch_[PatchName]_Npc1)) {
+        Wld_InsertNpc(Patch_[PatchName]_Npc1, MEM_GetAnyWP());
     };
 
     // Set geographical position by daily routine
-    Npc_ExchangeRoutine(Ninja_[PatchName]_Npc1, "SOMEROUTINE");
+    Npc_ExchangeRoutine(Patch_[PatchName]_Npc1, "SOMEROUTINE");
 
     // ...
 };
@@ -40,7 +40,7 @@ may cause a crash (actually parsing error) for any mod that may have removed the
 
 In order to approach this in a more secure way, here is a function that checks for the existence of an AI variable before setting it. If the constant of the AI variable does not exist, nothing happens.
 ```D
-func void Ninja_[PatchName]_SetAIVarSafe(var C_Npc slf, var string AIVarName, var int value) {
+func void Patch_[PatchName]_SetAIVarSafe(var C_Npc slf, var string AIVarName, var int value) {
     var int symb; symb = MEM_GetParserSymbol(AIVarName);
     if (symb) {
         var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
@@ -50,21 +50,21 @@ func void Ninja_[PatchName]_SetAIVarSafe(var C_Npc slf, var string AIVarName, va
 ```
 The recommended approach is to remove any AI variables from the NPC instance script and instead set them afterwards in a separate function. Here is an example:
 ```D
-func void Ninja_[PatchName]_InitSomeAIVars(var C_Npc slf) {
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresArmor",       TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresFakeGuild",   TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Murder",      TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Theft",       TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Sheepkiller", TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_NoFightParker",      TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_NewsOverride",       TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_EnemyOverride",      TRUE);
-    Ninja_[PatchName]_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
+func void Patch_[PatchName]_InitSomeAIVars(var C_Npc slf) {
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresArmor",       TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_IgnoresFakeGuild",   TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Murder",      TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Theft",       TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_Ignore_Sheepkiller", TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_NoFightParker",      TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_NewsOverride",       TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_EnemyOverride",      TRUE);
+    Patch_[PatchName]_SetAIVarSafe(slf, "AIV_DropDeadAndKill",    TRUE);
 };
 ```
 Similarly, checking for AI variables should be done analogously.
 ```D
-func int Ninja_[PatchName]_GetAIVarSafe(var C_Npc slf, var string AIVarName, var int dflt) {
+func int Patch_[PatchName]_GetAIVarSafe(var C_Npc slf, var string AIVarName, var int dflt) {
     var int symb; symb = MEM_GetParserSymbol(AIVarName);
     if (symb) {
         var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
@@ -76,7 +76,7 @@ func int Ninja_[PatchName]_GetAIVarSafe(var C_Npc slf, var string AIVarName, var
 ```
 The same holds for checking properties like the NPC guild. All these constants can never be presupposed. Here is an example of how to check for the guild membership of an NPC.
 ```D
-func int  Ninja_[PatchName]_GetNpcGuild(var C_Npc slf, var string GIL_NAME) {
+func int  Patch_[PatchName]_GetNpcGuild(var C_Npc slf, var string GIL_NAME) {
     var int symb; symb = MEM_GetParserSymbol(GIL_NAME);
     if (symb) {
         var int idx; idx = MEM_ReadInt(symb+zCParSymbol_content_offset);
@@ -109,11 +109,9 @@ To still be able to incorporate new spells into the game with a patch, these sta
  * Enlarging stating arrays is tricky
  * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples
  */
-func void Ninja_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNewTotal) {
-    const int zCPar_Symbol___zCPar_Symbol_G1 = 7306624; //0x6F7D80
-    const int zCPar_Symbol___zCPar_Symbol_G2 = 8001264; //0x7A16F0
-    const int zCPar_Symbol__AllocSpace_G1    = 7306832; //0x6F7E50
-    const int zCPar_Symbol__AllocSpace_G2    = 8001472; //0x7A17C0
+func void Patch_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNewTotal) { // Adjust name
+    const int zCPar_Symbol___zCPar_Symbol[4] = {/*G1*/7306624, /*G1A*/7544544, /*G2*/7609520, /*G2A*/8001264};
+    const int zCPar_Symbol__AllocSpace[4]    = {/*G1*/7306832, /*G1A*/7544784, /*G2*/7609728, /*G2A*/8001472};
 
     // First: Backup all the relevant information of the symbol
     var zCPar_Symbol symb; symb = _^(symbPtr);
@@ -135,20 +133,19 @@ func void Ninja_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNew
     // Free the content of the symbol
     const int call = 0;
     if (CALL_Begin(call)) {
-        CALL__thiscall(_@(symbPtr), MEMINT_SwitchG1G2(zCPar_Symbol___zCPar_Symbol_G1,
-                                                      zCPar_Symbol___zCPar_Symbol_G2));
+        CALL__thiscall(_@(symbPtr), zCPar_Symbol___zCPar_Symbol[IDX_EXE]);
         call = CALL_End();
     };
 
     // Reset the properties how we want them - mind the increase in elements
     symb.name = name;
     symb.bitfield = (bitfield & ~zCPar_Symbol_bitfield_ele) | numNewTotal;
-    symb.bitfield = symb.bitfield & ~4194304; // Set 'allocated' to false
+    symb.bitfield = symb.bitfield & ~zCPar_Symbol_bitfield_space; // Set 'allocated' to false
 
     // Have Gothic allocate the space for the content (we cannot do this ourselves, because it's tied to a pool)
     const int call2 = 0;
     if (CALL_Begin(call2)) {
-        CALL__thiscall(_@(symbPtr), MEMINT_SwitchG1G2(zCPar_Symbol__AllocSpace_G1, zCPar_Symbol__AllocSpace_G2));
+        CALL__thiscall(_@(symbPtr), zCPar_Symbol__AllocSpace[IDX_EXE]);
         call2 = CALL_End();
     };
 
@@ -163,7 +160,7 @@ func void Ninja_[PatchName]_EnlargeStatStringArr(var int symbPtr, var int numNew
 /*
  * Obtain number of spells in a safe way
  */
-func int Ninja_FirstMageKit_GetMaxSpell() {
+func int Patch_[PatchName]_GetMaxSpell() {
     var int symbPtr; var zCPar_Symbol symb;
     var int ret;
 
@@ -208,7 +205,7 @@ func int Ninja_FirstMageKit_GetMaxSpell() {
 /*
  * Set MAX_SPELL if the symbol exists
  */
-func void Ninja_FirstMageKit_SetMaxSpell(var int value) {
+func void Patch_[PatchName]_SetMaxSpell(var int value) {
     var int symbPtr; symbPtr = MEM_GetSymbol("MAX_SPELL");
     if (symbPtr) {
         var zCPar_Symbol symb; symb = _^(symbPtr);
@@ -220,12 +217,31 @@ func void Ninja_FirstMageKit_SetMaxSpell(var int value) {
 /*
  * Add a new spell at "runtime" (kind of). Expects the static arrays to be already enlarged (see above)
  */
-func void Ninja_[PatchName]_SetSpell(var int spellID, var string spellFxInst, var string spellFxAniLetter,
-                                    var string spellTxt) {
+func void Patch_[PatchName]_SetSpell(var int spellID, var string spellFxInst, var string spellFxAniLetter,
+                                     var string spellTxt) {
     // Set static arrays
-    MEM_WriteStatStringArr(spellFxInstanceNames, spellID, spellFxInst);
-    MEM_WriteStatStringArr(spellFxAniLetters,    spellID, spellFxAniLetter);
-    MEM_WriteStatStringArr(TXT_SPELLS,           spellID, spellTxt);
+    var int symbPtr; var zCPar_Symbol symb;
+
+    // MEM_WriteStatStringArr(spellFxInstanceNames, spellID, spellFxInst);
+    symbPtr = MEM_GetSymbol("spellFxInstanceNames");
+    if (symbPtr) {
+        symb = _^(symbPtr);
+        MEM_WriteStringArray(symb.content, spellID, spellFxInst);
+    };
+
+    // MEM_WriteStatStringArr(spellFxAniLetters,    spellID, spellFxAniLetter);
+    symbPtr = MEM_GetSymbol("spellFxAniLetters");
+    if (symbPtr) {
+        symb = _^(symbPtr);
+        MEM_WriteStringArray(symb.content, spellID, spellFxAniLetter);
+    };
+
+    // MEM_WriteStatStringArr(TXT_SPELLS,           spellID, spellTxt);
+    symbPtr = MEM_GetSymbol("TXT_SPELLS");
+    if (symbPtr) {
+        symb = _^(symbPtr);
+        MEM_WriteStringArray(symb.content, spellID, spellTxt);
+    };
 };
 ```
 </p></details>
@@ -240,22 +256,22 @@ The usage is straight forward as shown below. The script should be called once f
 const int NumNewSpells = 2;
 
 // Get MAX_SPELL (this constant might not exist in the mod, e.g. sometimes missing in translated scripts)
-var int MAX_SPELL; MAX_SPELL = Ninja_[PatchName]_GetMaxSpell();
+var int MAX_SPELL; MAX_SPELL = Patch_[PatchName]_GetMaxSpell();
 
 // Enlarge static arrays
-Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxInstanceNames"), MAX_SPELL + NumNewSpells);
-Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxAniLetters"),    MAX_SPELL + NumNewSpells);
-Ninja_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("TXT_SPELLS"),           MAX_SPELL + NumNewSpells);
+Patch_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxInstanceNames"), MAX_SPELL + NumNewSpells);
+Patch_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("spellFxAniLetters"),    MAX_SPELL + NumNewSpells);
+Patch_[PatchName]_EnlargeStatStringArr(MEM_GetSymbol("TXT_SPELLS"),           MAX_SPELL + NumNewSpells);
 
 // Assign new spell ID
 SPL_SpellA = MAX_SPELL;
 SPL_SpellB = MAX_SPELL + 1;
-Ninja_FirstMageKit_SetMaxSpell(MAX_SPELL + NumNewSpells);
+Patch_[PatchName]_SetMaxSpell(MAX_SPELL + NumNewSpells);
 
 // Add spells (also increments MAX_SPELL)
 //                         Spell ID    spellFXInstanceNames   spellFxAniLetters   TXT_SPELLS
-Ninja_[PatchName]_SetSpell(SPL_SpellA, "SpellA",              "FIB",              NAME_SPL_SpellA);
-Ninja_[PatchName]_SetSpell(SPL_SpellB, "SpellB",              "SLE",              NAME_SPL_SpellB);
+Patch_[PatchName]_SetSpell(SPL_SpellA, "SpellA",              "FIB",              NAME_SPL_SpellA);
+Patch_[PatchName]_SetSpell(SPL_SpellB, "SpellB",              "SLE",              NAME_SPL_SpellB);
 // More spells ...
 ```
 
@@ -263,12 +279,10 @@ Additionally, the mana processing functions need to be hooked and extended with 
 
 ```D
 // Add mana processing calls
-HookDaedalusFuncS("Spell_ProcessMana",
-                  "Ninja_[PatchName]_Spell_ProcessMana");
+HookDaedalusFuncS("Spell_ProcessMana", "Patch_[PatchName]_Spell_ProcessMana");
 
 // Also mana processing release (only if they are release spells)
-HookDaedalusFuncS("Spell_ProcessMana_Release",
-                  "Ninja_[PatchName]_Spell_ProcessMana_Release");
+HookDaedalusFuncS("Spell_ProcessMana_Release", "Patch_[PatchName]_Spell_ProcessMana_Release");
 ```
 
 These hooks should look something like the following.
@@ -280,7 +294,7 @@ These hooks should look something like the following.
 /*
  * Additions to the mana processing functions
  */
-func int Ninja_[PatchName]_Spell_ProcessMana(var int manaInvested) {
+func int Patch_[PatchName]_Spell_ProcessMana(var int manaInvested) {
     var int activeSpell; activeSpell = Npc_GetActiveSpell(self);
 
     if (activeSpell == SPL_SpellA) { return Spell_Logic_SpellA(manaInvested); };
@@ -290,7 +304,7 @@ func int Ninja_[PatchName]_Spell_ProcessMana(var int manaInvested) {
     PassArgumentI(manaInvested);
     ContinueCall();
 };
-func int Ninja_[PatchName]_Spell_ProcessMana_Release(var int manaInvested) {
+func int Patch_[PatchName]_Spell_ProcessMana_Release(var int manaInvested) {
     var int activeSpell; activeSpell = Npc_GetActiveSpell(self);
 
     if (activeSpell == SPL_SpellA) { return SPL_SENDCAST;                     };
@@ -327,9 +341,8 @@ To actually change the world from within the game, the following function will b
 <p>
 
 ```D
-func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
-    const int oCGame__TriggerChangeLevel_G1 = 6542464; //0x63D480
-    const int oCGame__TriggerChangeLevel_G2 = 7109360; //0x6C7AF0
+func void Patch_[PatchName]_ChangeWorld(var string level, var string waypoint) {
+    const int oCGame__TriggerChangeLevel[4] = { /*G1*/6542464, /*G1A*/6701312, /*G2*/6729088, /*G2A*/7109360 };
 
     MEM_InitGlobalInst();
     var int waypointPtr; waypointPtr = _@s(waypoint);
@@ -340,49 +353,48 @@ func void Ninja_[PatchName]_ChangeWorld(var string level, var string waypoint) {
     if (CALL_Begin(call)) {
         CALL_PtrParam(_@(waypointPtr));
         CALL_PtrParam(_@(levelPtr));
-        CALL__thiscall(_@(gamePtr), MEMINT_SwitchG1G2(oCGame__TriggerChangeLevel_G1,
-                                                      oCGame__TriggerChangeLevel_G2));
+        CALL__thiscall(_@(gamePtr), oCGame__TriggerChangeLevel[IDX_EXE]);
         call = CALL_End();
     };
 };
 ```
 </p></details>
 
-To actually traverse back and forth between the worlds the following wrapper functions are very useful. There, the variable `Ninja_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world. The last world as well as the nearest waypoint is stored before entering the new world. This allows to return exactly to where the player left the previous world.  
+To actually traverse back and forth between the worlds the following wrapper functions are very useful. There, the variable `Patch_[PathName]_NewWorld` allows to check if the player is currently in the patch specific world. The last world as well as the nearest waypoint is stored before entering the new world. This allows to return exactly to where the player left the previous world.  
 However, string variables are not persistent across saving and loading. This can be facilitated (since Ninja 2.2.02) with LeGo's PermMem (included in the code below). The package `LeGo_PermMem` will have to be initialized, see [[Initializing LeGo|Inject-Changes#initializing-lego]].
 ```D
-var string Ninja_[PatchName]_ReturnWld;
-var string Ninja_[PatchName]_ReturnWP;
-var int Ninja_[PatchName]_NewWorld; // Boolean
+var string Patch_[PatchName]_ReturnWld;
+var string Patch_[PatchName]_ReturnWP;
+var int Patch_[PatchName]_NewWorld; // Boolean
 
 /*
  * Enter the unknown world
  * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
-func void Ninja_[PatchName]_EnterWorld() {
+func void Patch_[PatchName]_EnterWorld() {
     // Bind strings to make them save/load persistent
-    PM_BindString(Ninja_[PatchName]_ReturnWld);
-    PM_BindString(Ninja_[PatchName]_ReturnWP);
+    PM_BindString(Patch_[PatchName]_ReturnWld);
+    PM_BindString(Patch_[PatchName]_ReturnWP);
 
     // Remember where we came from
-    Ninja_[PatchName]_ReturnWld = MEM_World.worldFilename;
+    Patch_[PatchName]_ReturnWld = MEM_World.worldFilename;
 
     // Remember waypoint to return to
-    Ninja_[PatchName]_ReturnWP = Npc_GetNearestWP(hero);
+    Patch_[PatchName]_ReturnWP = Npc_GetNearestWP(hero);
 
     // Enter the new world
-    Ninja_[PatchName]_ChangeWorld("NINJA[PATCHNAME].ZEN", "SOMEWAYPOINT");
-    Ninja_[PatchName]_NewWorld = TRUE; // Remember where we are currently
+    Patch_[PatchName]_ChangeWorld("NINJA[PATCHNAME].ZEN", "SOMEWAYPOINT");
+    Patch_[PatchName]_NewWorld = TRUE; // Remember where we are currently
 };
 
 /*
  * There is no place like ~
  * Source: https://github.com/szapp/Ninja/wiki/Applications-and-Examples#add-new-world
  */
-func void Ninja_[PatchName]_LeaveWorld() {
+func void Patch_[PatchName]_LeaveWorld() {
     // Return to the previous world and waypoint
-    Ninja_[PatchName]_ChangeWorld(Ninja_[PatchName]_ReturnWld, Ninja_[PatchName]_ReturnWP);
-    Ninja_[PatchName]_NewWorld = FALSE; // Remember where we are currently
+    Patch_[PatchName]_ChangeWorld(Patch_[PatchName]_ReturnWld, Patch_[PatchName]_ReturnWP);
+    Patch_[PatchName]_NewWorld = FALSE; // Remember where we are currently
 };
 ```
 
