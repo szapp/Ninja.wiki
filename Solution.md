@@ -64,6 +64,11 @@ Due to the way that the timestamp is encoded in the header of a VDF volume, it c
 
 A patch template with automatic initialization is available [here](https://github.com/szapp/patch-template) to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. The initialization will create the necessary directories and initialize files depending on the choices provided.
 
+Additionally the patch template also creates up to three GitHub workflows for continuous integration:
+1. Syntax check of Daedalus files using [parsiphae](https://github.com/szapp/parsiphae-action)
+2. Validation of the patch for compatibility using the [patch-validator](https://github.com/szapp/patch-validator)
+3. Building of ready-to-use VDF patch
+
 To create a patch with Ninja, it is advised to first implement and to test all the desired changes in a normal Gothic mod-kit installation and to proceed once confident about the changes.
 
 It is important to note that Ninja is a bad place to start if new to Gothic modding.
