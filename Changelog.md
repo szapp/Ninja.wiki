@@ -1,5 +1,12 @@
 ### v2.8.13: TBA
-> TBD
+* Port to 1.30 fix (Gothic II Classic) including support for [Ikarus](https://github.com/Lehona/Ikarus/commit/a5f9202885b9e43013809bbd928812c17bbfc403) and [LeGo](https://github.com/Lehona/LeGo/commit/340736d36f2d791119d8018e4e9fb83eaadcd822)
+* Port to 1.12f (Gothic Sequel) including support for [Ikarus](https://github.com/Lehona/Ikarus/commit/a19f128b98c54a67d8ea48e898ba62c40e6056d1) and [LeGo](https://github.com/Lehona/LeGo/commit/ab7b5f9f730532726dfa3c6f8ea33f5ccae4d8f4)
+* Support the [latest changes of Ikarus](https://github.com/Lehona/Ikarus/compare/bae41b582b568780193691f57564add6ba5b18ee...8b6d8c959b09606a343de174e6ccdd4bf8c7ecd0)
+* Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/2c7aa0eab917bdf1304fceeee0d87bdefa5e847b...785efd800b2ccae81b25d1c792fb04bbc28ea969)
+* Support additional changes in LeGo to fix PerMem initialization for Gothic 1
+* Supply patch specific index as Daedalus constant `NINJA_ID_{PatchName}`
+* Update author name in license
+* Streamline build pipeline for faster iterations and ensure reproducible builds
 
 ### v2.7.12: Sep 5, 2021
 * Support the [latest changes of Ikarus](https://github.com/Lehona/Ikarus/compare/93591080ecbb7880dd7808adb0b88c833421a77c...bae41b582b568780193691f57564add6ba5b18ee) (i.e. hotfix for latest change)
