@@ -636,6 +636,7 @@ Ninja introduces a few additional Daedalus symbols with further information that
 int NINJA_VERSION
 string NINJA_MODNAME
 zCArray* NINJA_PATCHES
+int NINJA_ID_{PATCHNAME}
 instance NINJA_SYMBOLS_START
 instance NINJA_SYMBOLS_START_{PATCHNAME}
 instance NINJA_SYMBOLS_END_{PATCHNAME}
@@ -766,6 +767,10 @@ repeat(i, Patch_[PatchName]_GetPatchNum()); var int i;
     };
 end;
 ```
+
+### NINJA_ID_PATCHNAME
+
+This integer constant contains the index of the current patch. It generally does not offer anything and is used internally. Yet, it may be useful in conjunction with `NINJA_PATCHES` (see above).
 
 ### NINJA_SYMBOLS_START
 
