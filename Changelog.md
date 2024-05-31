@@ -4,7 +4,7 @@
 * Support the [latest changes of Ikarus](https://github.com/Lehona/Ikarus/compare/bae41b582b568780193691f57564add6ba5b18ee...8b6d8c959b09606a343de174e6ccdd4bf8c7ecd0)
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/2c7aa0eab917bdf1304fceeee0d87bdefa5e847b...785efd800b2ccae81b25d1c792fb04bbc28ea969)
 * Support additional changes in LeGo to fix PerMem initialization for Gothic 1
-* Supply patch specific index as Daedalus constant `NINJA_ID_{PatchName}`
+* Supply patch specific index as Daedalus constant [`NINJA_ID_{PatchName}`](https://github.com/szapp/Ninja/wiki/Inject-Changes#ninja_id_patchname)
 * Update author name in license
 * Streamline build pipeline for faster iterations and ensure reproducible builds
 
