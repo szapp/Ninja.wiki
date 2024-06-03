@@ -527,7 +527,7 @@ Like in the content scripts, it is also important to keep in mind to avoid the u
 
 ## Ikarus and LeGo
 
-The script extensions Ikarus and LeGo are handy if not necessary for most patches. Since LeGo is under active development, using it in a patch poses a severe risk of incompatibility to other patches and the underlying mod. A mod that contains a newer version than that of the patch would cause issues, because the older version from the patch would overwrite the newer version of the mod. To prevent such incompatibilities, Ninja not only compares and verifies the versions, but also ships with always the latest versions of both Ikarus and LeGo. These versions are also adjusted to work better with patches, as described below in [Modifications to LeGo](#modifications-to-lego).
+The script extensions Ikarus and LeGo are handy if not necessary for most script(!) patches. Since LeGo is under active development, using it in a patch poses a severe risk of incompatibility to other patches and the underlying mod. A mod that contains a newer version than that of the patch would cause issues, because the older version from the patch would overwrite the newer version of the mod. To prevent such incompatibilities, Ninja not only compares and verifies the versions, but also ships with always the latest versions of both Ikarus and LeGo. These versions are also adjusted to work better with patches, as described below in [Modifications to LeGo](#modifications-to-lego).
 
 This should, however, not be misunderstood: Ninja merely supplies these scripts, but does not apply them. Only if a patch requires Ikarus or LeGo, they will be parsed. Without any patch active, Ninja does not perform any changes by itself.
 
@@ -539,6 +539,8 @@ LeGo
 
 // any other files
 ```
+
+Support for Gothic Sequel and Gothic 2 Classic is provided through the branches `gameversions` for each [Ikarus](https://github.com/Lehona/Ikarus/tree/gameversions) and [LeGo](https://github.com/Lehona/LeGo/tree/gameversions).
 
 ### Initializing LeGo
 
