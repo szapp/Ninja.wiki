@@ -3,7 +3,10 @@
 * Port to 1.12f (Gothic Sequel) including support for [Ikarus](https://github.com/Lehona/Ikarus/commit/a19f128b98c54a67d8ea48e898ba62c40e6056d1) and [LeGo](https://github.com/Lehona/LeGo/commit/ab7b5f9f730532726dfa3c6f8ea33f5ccae4d8f4)
 * Support the [latest changes of Ikarus](https://github.com/Lehona/Ikarus/compare/bae41b582b568780193691f57564add6ba5b18ee...8b6d8c959b09606a343de174e6ccdd4bf8c7ecd0)
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/2c7aa0eab917bdf1304fceeee0d87bdefa5e847b...785efd800b2ccae81b25d1c792fb04bbc28ea969)
-* Support additional changes in LeGo to fix PerMem initialization for Gothic 1
+* Support additional changes in LeGo to fix PerMem initialization for Gothic 1 on new game
+* Improve performance of writing patch-specific PermMem save-files
+* Purge outdated handles from patch-specific PermMem save-files
+* Simplify patch-specific LeGo initialization logic
 * Supply patch specific index as Daedalus constant [`NINJA_ID_{PatchName}`](https://github.com/szapp/Ninja/wiki/Inject-Changes#ninja_id_patchname)
 * Update author name in license
 * Streamline build pipeline for faster iterations and ensure reproducible builds
