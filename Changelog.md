@@ -1,4 +1,4 @@
-### v2.8.13: TBA
+### v2.8.13: Jun 3, 2024
 * Port to 1.30 fix (Gothic II Classic) including support for [Ikarus](https://github.com/Lehona/Ikarus/commit/a5f9202885b9e43013809bbd928812c17bbfc403) and [LeGo](https://github.com/Lehona/LeGo/commit/340736d36f2d791119d8018e4e9fb83eaadcd822)
 * Port to 1.12f (Gothic Sequel) including support for [Ikarus](https://github.com/Lehona/Ikarus/commit/a19f128b98c54a67d8ea48e898ba62c40e6056d1) and [LeGo](https://github.com/Lehona/LeGo/commit/ab7b5f9f730532726dfa3c6f8ea33f5ccae4d8f4)
 * Support the [latest changes of Ikarus](https://github.com/Lehona/Ikarus/compare/bae41b582b568780193691f57564add6ba5b18ee...8b6d8c959b09606a343de174e6ccdd4bf8c7ecd0)
