@@ -1,6 +1,7 @@
 <div align="center">
 
-# Ninja  
+![Ninja](https://github.com/szapp/Ninja/assets/20203034/adff73c7-a449-4a4c-8e80-0540deb67e6f)
+
 Ninja introduces the possibility of true modular modifications for the  
 video game series Gothic.  
 <kbd>Gothic</kbd> <kbd>Gothic Sequel</kbd> <kbd>Gothic 2</kbd> <kbd>Gothic 2 NotR</kbd>
