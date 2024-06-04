@@ -62,7 +62,7 @@ Due to the way that the timestamp is encoded in the header of a VDF volume, it c
 
 # Patch Template
 
-A patch template with automatic initialization is available [here](https://github.com/szapp/patch-template) to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. The initialization will create the necessary directories and initialize files depending on the choices provided.
+A [patch template](https://github.com/szapp/patch-template) with automatic initialization is available [here](https://github.com/szapp/patch-template) to guide through the first steps of setting up a new patch and its VDF volume with all necessary instructions. Its use is highly recommended when creating a patch. The initialization will create the necessary directories and initialize files depending on the choices provided.
 
 Additionally the patch template also creates up to three GitHub workflows for continuous integration:
 1. Syntax check of Daedalus files using [parsiphae](https://github.com/szapp/parsiphae-action)
@@ -75,7 +75,7 @@ It is important to note that Ninja is a bad place to start if new to Gothic modd
 
 # Patch Validator
 
-The [patch validator](https://github.com/szapp/patch-validator) is a GitHub Action that validates the patches general compatibility. Its use is highly recommended as it spots potentially undefined Daedalus symbols, following the naming convention, and names of resource files that might cause incompatibilities. The validation process is very simple - yet it alerts for many issues. The validation improves the quality of the patch and is highly recommended.
+The [patch validator](https://github.com/marketplace/actions/vdf-patch-validator) is a GitHub Action that validates the patches general compatibility. Its use is highly recommended as it spots potentially undefined Daedalus symbols, following the naming convention, and names of resource files that might cause incompatibilities. The validation process is very simple - yet it alerts for many issues. The validation improves the quality of the patch and is highly recommended.
 
 A patch created based on the [patch template](https://github.com/szapp/patch-template) already comes with the patch validator fully configured as automated GitHub workflow.
 
