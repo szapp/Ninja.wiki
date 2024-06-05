@@ -32,7 +32,8 @@ Ein installierter Patch nutzt eine veraltete Version von Ninja. Der Patch muss e
 <p>
 
 Ninja wird falsch geladen. Eine Neuinstallation von Ninja behebt dieses Problem in den meisten Fällen.  
-Bei Benutzung von Union, muss `Ninja.dll**` in der `PluginList` in der `SystemPack.ini` (oder `Union.ini` vor Union 1.0h) eingetragen sein und Union muss mindestens auf Version 1.0e aktualisiert sein. Dieser Eintrag sollte im Normalfall nicht nötig sein und wird beim Installieren von Ninja automatisch angelegt. Auch bei einer Installation über Spine wird dieser Eintrag automatisch vorgenommen und sollte nicht manuell erfolgen.
+Bei Benutzung von Union, muss `Ninja.dll**` in der `PluginList` in der `SystemPack.ini` (oder `Union.ini` vor Union 1.0h) eingetragen sein und Union muss mindestens auf Version 1.0e aktualisiert sein. Dieser Eintrag sollte im Normalfall nicht nötig sein und wird beim Installieren von Ninja automatisch angelegt. Auch bei einer Installation über Spine wird dieser Eintrag automatisch vorgenommen und sollte nicht manuell erfolgen.  
+Eine weitere Ursache könnte sein, dass Gothic nicht im richtigen Arbeitsverzeichnis gestartet wurde. Beim Ausführen von Gothic mit einer Verknüpfung auf dem Desktop, sollte in den Eigenschaften der Verknüpfung der Pfad `[GothicVerzeichnis]\System\` unter “Starten in” (oder ähnlich) eingetragen sein.
 <br><br>
 </p></details>
 <details><summary><b>Version mismatch of [Ikarus/LeGo]. Ikarus/LeGo must not be contained in any patch.</b></summary>
