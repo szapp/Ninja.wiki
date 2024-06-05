@@ -1,3 +1,6 @@
+### v2.9.14: Jun 5, 2024
+* Fix patch flags initialization on loading (hotfix)
+
 ### v2.9.13: Jun 4, 2024
 * Fix basic loader to correctly link Ninja (hotfix)
 
