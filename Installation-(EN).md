@@ -4,7 +4,7 @@ Ninja is available for download [here](../releases/latest). This is the only off
 
 # Requirements
 
-Ninja is compatible with both Gothic and Gothic 2 Night of the Raven. It only requires the following.
+Ninja is compatible with Gothic, Gothic Sequel, Gothic 2 and Gothic 2 Night of the Raven. It only requires the following.
 
 Gothic            | Gothic Sequel | Gothic 2                | Gothic 2 NotR
 ----------------- | ------------- | ----------------------- | ---------------------
