@@ -4,7 +4,7 @@ Ninja kann [hier](../releases/latest) heruntergeladen werden. Das ist der einzig
 
 # Anforderungen
 
-Ninja ist kompatibel sowohl mit Gothic als auch Gothic 2 Die Nacht des Raben. Folgende sind die Anforderungen:
+Ninja ist kompatibel mit Gothic, Gothic Sequel, Gothic 2 und Gothic 2 Die Nacht des Raben. Folgende sind die Anforderungen:
 
 Gothic            | Gothic Sequel | Gothic 2                | Gothic 2 dNdR
 ----------------- | ------------- | ----------------------- | ---------------------
