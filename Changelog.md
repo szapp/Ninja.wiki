@@ -1,4 +1,4 @@
-### v2.10.15: TBA
+### v3.0.15: TBA
 * Fix symbol creation on load to avoid crash with Gothic Sequel 1.12f
 * Fix unrecoverable error of Gothic's loading to safely skip equipped spell items that no longer exist
 
