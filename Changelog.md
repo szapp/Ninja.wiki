@@ -1,3 +1,7 @@
+### v2.10.15: TBA
+* Fix symbol creation on load to avoid crash with Gothic Sequel 1.12f
+* Fix unrecoverable error of Gothic's loading to safely skip equipped spell items that no longer exist
+
 ### v2.9.15: Jun 10, 2024
 * Support the [latest changes of LeGo](https://github.com/Lehona/LeGo/compare/785efd800b2ccae81b25d1c792fb04bbc28ea969...13a99f6369c0ba675cbf717a67e6c20ed521c785)
 
