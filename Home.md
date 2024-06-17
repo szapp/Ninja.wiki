@@ -119,7 +119,7 @@ And that's only counting the downloads of the official channels.
 [![GitHub](https://img.shields.io/github/downloads/szapp/Ninja/total?logo=github&label=github)](https://github.com/szapp/Ninja/releases)  
 [![Steam Gothic 1](https://img.shields.io/steam/downloads/2786936496?logo=steam&label=steam%3A%20gothic%201)](https://steamcommunity.com/sharedfiles/filedetails/?id=2786936496)  
 [![Steam Gothic 2](https://img.shields.io/steam/downloads/2786910489?logo=steam&label=steam%3A%20gothic%202)](https://steamcommunity.com/sharedfiles/filedetails/?id=2786910489)  
-[![World of Gothic](https://api.szapp.de/downloads/ninja/wog/badge?label=world%20of%20gothic)](https://www.worldofgothic.de/dl/download_652.htm)  
-[![Spine](https://api.szapp.de/downloads/ninja/spine/badge?label=spine)](https://clockwork-origins.com/spine)  
+[![World of Gothic](https://api.szapp.de/downloads/ninja/wog/badge?logo=wog&label=world%20of%20gothic)](https://www.worldofgothic.de/dl/download_652.htm)  
+[![Spine](https://api.szapp.de/downloads/ninja/spine/badge?logo=spine&label=spine)](https://clockwork-origins.com/spine)  
 
 </div>
