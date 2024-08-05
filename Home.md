@@ -111,7 +111,7 @@ This documentation is written primarily for patch developers.
 
 # Over a quarter million downloads!
 
-🎉 **Ninja has surpassed 250,000 downloads** 🎉  
+🎉 **Ninja has surpassed 300,000 downloads** 🎉  
 [![Combined downloads](https://api.szapp.de/downloads/ninja/total/badge)](#)
 
 And that's only counting the downloads of the official channels.
