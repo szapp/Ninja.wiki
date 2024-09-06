@@ -1,3 +1,6 @@
+### v3.1.15: Sep 6, 2024
+* Revert invalid-spell-fix partially to avoid critical bug
+
 ### v3.0.15: Sep 6, 2024
 * Fix symbol creation on load to avoid crash with Gothic Sequel 1.12f
 * Fix unrecoverable error of Gothic's loading to safely skip equipped spell items that no longer exist. [Details](https://github.com/szapp/Ninja/commit/1d9fe008c4a36e1021ec775002a5d00748b95c40).
