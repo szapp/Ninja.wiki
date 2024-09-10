@@ -866,7 +866,8 @@ func int Patch_[PatchName]_GuessLocalization() {
             return 5;
         } else if (Hlp_StrCmp(panName, "Casserole")) {    // FR cp1252
             return 6;
-        } else if (Hlp_StrCmp(panName, "Pánvièka")) {     // CS cp1250
+        } else if (Hlp_StrCmp(panName, "Pánvièka"))
+               || (Hlp_StrCmp(panName, "Pánev")) {        // CS cp1250
             return 7;
         } else if (Hlp_StrCmp(panName, "Serpenyõ")) {     // HU cp1250
             return 8;
