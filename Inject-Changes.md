@@ -960,7 +960,7 @@ As with normal loading of output units, the BIN file takes priority. If (and onl
 <table>
 <tr><th>Expected File Path (Ninja)</th><th colspan="4">Specific Gothic version</th><th>All</th></tr>
 <tr><td>\Ninja\PatchName\OU       </td><td>_G1.bin </td><td>_G112.bin </td><td>_G130.bin </td><td>_G2.bin </td><td>.bin</td></tr>
-<tr><td>                          </td><td>_G1.csl </td><td>_G112.csl </td><td>_G130.csl </td><td>_G1.csl </td><td>.csl</td></tr>
+<tr><td>                          </td><td>_G1.csl </td><td>_G112.csl </td><td>_G130.csl </td><td>_G2.csl </td><td>.csl</td></tr>
 </table>
 
 The preference of files by their postfix is analogous to [Daedalus Scripts](#daedalus-scripts) above.
