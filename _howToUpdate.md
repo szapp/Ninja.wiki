@@ -60,7 +60,7 @@ Walk through this check list in the specific chronological order.
 3. Update the submodules of [Lehona/Ikarus@gameversions](https://github.com/Lehona/Ikarus/tree/gameversions) and
    [szapp/NinjaLeGo@ninja](https://github.com/szapp/NinjaLeGo/tree/ninja).
     ```bash
-    git ???
+    git submodule update --remote
     ```
 4. Commit the changes and specify whether updating LeGo and/or Ikarus in the commit message.
     ```bash
