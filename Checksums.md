@@ -6,7 +6,7 @@ The integrity of the installation setup can be verified with the checksum below.
 
 &nbsp;   | File name            | SHA-256
 -------: | -------------------- | ----------------------------------------------------------------
-&#x2794; | **Ninja-3.1.16.exe** | E3FA6338267E26065714006424A27D7242BE8EAC1A7D425154E7BE8C7A9CC8B5
+&#x2794; | **Ninja-3.1.16.exe** | 043CF998D7059CACAF626F443181C67F91ADEB2BC7088CA918E1AEE94838D23D
 &nbsp;   | ~Ninja-3.1.15.exe~   | E5F8B9B8BB370C9459FC1E64B0807C23C68C011A07721EF21324FE4716913534
 &nbsp;   | ~Ninja-3.0.15.exe~   | 6A0ED74026419CB8F68AA843109199FA0D3DEDE5CCFCE455BD3ACBF71482E324
 &nbsp;   | ~Ninja-2.9.15.exe~   | F0D81D04B67E76151972EB290C58E32D7B0FD76A47B85E1543E5E3EC046265CD
@@ -34,7 +34,7 @@ The in-game console, as well as the zSpy, provides the CRC32 checksum for compar
 
 &nbsp;   | Version       | Build               | CRC32
 -------: | ------------- | ------------------- | ----------
-&#x2794; | **3.1.16**    | TBA                 | 0x5DE0E094
+&#x2794; | **3.1.16**    | TBA                 | 0x1BA44404
 &nbsp;   | ~3.1.15~      | 2024-09-06 15:02:00 | 0x139CBF57
 &nbsp;   | ~3.0.15~      | 2024-09-06 10:58:17 | 0x1DF05152
 &nbsp;   | ~2.9.15~      | 2024-06-10 19:29:08 | 0x1A4B4BEE
