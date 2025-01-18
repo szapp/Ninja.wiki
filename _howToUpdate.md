@@ -23,6 +23,13 @@ Walk through this check list in the specific chronological order.
 
 ## Are there changes in LeGo?
 
+If there is in fact an entirely new Ikarus or LeGo *version*, these should be released first.
+The version number should be adjusted, a new GitHub release published and a new release post
+written in the World of Players forum.
+
+If possible, an update of Ninja just follow right after on the same day to minimize the time
+that these diverge.
+
 1. Navigate to the directory "NinjaLeGo" in the terminal.
 2. Make sure the correct branch is selected and up-to-date.
     ```bash
