@@ -98,14 +98,17 @@ Walk through this check list in the specific chronological order.
     ```bash
     git checkout gameversions
     git merge master --no-ff
+    ```
+6. After confirming the commit message and changes, push the changes.
+    ```bash
     git push
     ```
-6. On GitHub navigate to the [releases page](https://github.com/Lehona/Ikarus/releases) and download the zip-archive of
+7. On GitHub navigate to the [releases page](https://github.com/Lehona/Ikarus/releases) and download the zip-archive of
    the previous release. Prepare a new zip-archive just like it.
-7. On the [releases page](https://github.com/Lehona/Ikarus/releases) click "Draft a new release" and select the new tag
+8. On the [releases page](https://github.com/Lehona/Ikarus/releases) click "Draft a new release" and select the new tag
    in the dropdown menu "Choose a tag". Upload the zip archive and press "Publish release" without specifying a title or
    body.
-8. Write a release post in the [Ikarus thread](https://forum.worldofplayers.de/forum/threads/1299679).
+9. Write a release post in the [Ikarus thread](https://forum.worldofplayers.de/forum/threads/1299679).
    Follow this template.  
    Title:
     ```
@@ -169,25 +172,30 @@ Ikarus does not require a Ninja-specific version. Hence there are no further ste
     ```bash
     git checkout stable
     git merge dev --no-ff
+    ```
+4. After adjusting the commit message and confirming the changes, push them.
+    ```bash
     git push
     ```
-3. Add an annotated tag to the commit.
+5. Add an annotated tag to the commit.
     ```bash
     git tag -a v2.X.X -m "LeGo 2.X.X"
     ```
-4. Push the tag to the repository.
+6. Push the tag to the repository.
     ```bash
     git push origin v2.X.X
     ```
-5. Now merge the version bump into the gameversions branch.
+7. Now merge the version bump into the gameversions branch.
     ```bash
     git checkout gameversions
     git merge dev --no-ff
+8. After confirming the commit message and changes, push the changes.
+    ```bash
     git push
     ```
-6. On GitHub navigate to the [releases page](https://github.com/Lehona/LeGo/releases) and download the 7z-archive of the
+9. On GitHub navigate to the [releases page](https://github.com/Lehona/LeGo/releases) and download the 7z-archive of the
    previous release. Prepare a new 7z-archive just like it, including the textures.
-7. On the [releases page](https://github.com/Lehona/LeGo/releases) click "Draft a new release" and select the new tag in
+10. On the [releases page](https://github.com/Lehona/LeGo/releases) click "Draft a new release" and select the new tag in
    the dropdown menu "Choose a tag" and follow this template.  
    Release title:
     ```
@@ -200,7 +208,7 @@ Ikarus does not require a Ninja-specific version. Hence there are no further ste
     - commit message 3
     ```
    Upload the 7z-archive and press "Publish release".
-8. Write a release post in the [LeGo thread](https://forum.worldofplayers.de/forum/threads/1505251).
+11. Write a release post in the [LeGo thread](https://forum.worldofplayers.de/forum/threads/1505251).
    Follow this template.  
    Title: None  
    Body (be sure to replace all occurrences of "2.X.X" and replace the bullet points with a German changelog):
@@ -235,6 +243,7 @@ The changes (whether releasing a new LeGo version or not) need to be integrated 
     ```bash
     git merge lego/gameversions --no-ff
     ```
+    If there is a new LeGo version, there will be a merge conflict in LeGo.d about the version number.
 5. Carefully inspect the changes and adjust what is necessary for compatibility in the Ninja-specific version.
 6. Bump version number (increase the triplet) in LeGo.d around line 18, e.g. "N014" to "N015".
 7. Bump the version.
