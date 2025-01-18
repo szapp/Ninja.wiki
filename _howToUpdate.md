@@ -21,7 +21,9 @@ The versioning is completely automated by the GitHub workflow "release" in the
 
 Walk through this check list in the specific chronological order.
 
-# Are there changes in Ikarus?
+## Are there changes in Ikarus?
+
+### Update changes for all game versions
 
 1. Navigate to the directory "Ikarus" in the terminal.
 2. Pull the latest changes from the branches master and gameversions.
@@ -42,7 +44,7 @@ Walk through this check list in the specific chronological order.
     git push
     ```
 
-If a new version is to released for Ikarus continue with these steps.
+### If a new version is to released for Ikarus continue with these steps.
 
 1. Checkout the master branch.
     ```bash
@@ -107,6 +109,8 @@ Ikarus does not require a Ninja-specific version. Hence there are no further ste
 
 ## Are there changes in LeGo?
 
+### Update changes for all game versions
+
 1. Navigate to the directory "LeGo" in the terminal.
 2. Pull the latest changes from the branches stable, dev, and gameversions.
     ```bash
@@ -128,7 +132,7 @@ Ikarus does not require a Ninja-specific version. Hence there are no further ste
     git push
     ```
 
-If a new version is to released for LeGo continue with these steps.
+### If a new version is to released for LeGo continue with these steps.
 
 1. Checkout the dev branch.
     ```bash
@@ -191,6 +195,8 @@ If a new version is to released for LeGo continue with these steps.
     [*]Weitere Änderung 3
     [/list]
     ```
+
+### Integrate changes into Ninja-specific LeGo scripts
 
 The changes (whether releasing a new LeGo version or not) need to be integrated into the Ninja-specific LeGo scripts.
 
@@ -260,7 +266,7 @@ However, if the current major version is 9 (e.g. 3.9.16), then the base version 
     git push
     ```
 
-## Release
+## Release Ninja
 
 After completing all the steps above, continue on GitHub in the repository
 [szapp/Ninja](https://github.com/szapp/Ninja).
