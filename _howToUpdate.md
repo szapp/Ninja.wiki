@@ -250,6 +250,12 @@ The changes (whether releasing a new LeGo version or not) need to be integrated 
 No extra steps have to be taken.
 Be sure to build Ninja locally to check for built errors and to verify the byte lengths.
 
+1. Navigate to the directory "Ninja" in the Windows CMD(!) terminal.
+2. Run the make command to trigger the build pipeline.
+   ```cmd
+   make
+   ```
+
 However, if the current major version is 9 (e.g. 3.9.16), then the base version bump needs to be manually prepared:
 
 1. Navigate to the directory "Ninja" in the terminal.
