@@ -327,6 +327,23 @@ After completing all the steps above, continue on GitHub in the repository
 7. Before publishing the release, edit the previous release and un-comment the outdated note at the top.
 8. Copy the old release notes to the new release draft, update them and publish the release. Mind to update the links.
 
+> [!Note]
+> Should the automatic build fail, that's absolutely no problem. To try again, follow these steps.
+> 1. Navigate to the directory "Ninja" in the terminal.
+> 2. Pull the automatically created bump commit and the new tag.
+>     ```bash
+>     git pull
+>     ```
+> 3. Delete the new tag both locally and on the remote.
+>     ```bash
+>     git tag -d vX.X.XX
+>     git push origin :vX.X.XX
+> 4. Reset the bump commit and force push it, to get the chance to trigger the whole pipeline again.
+>     ```bash
+>     git reset --head HEAD~1
+>     git push --force
+> 5. Make any adjustments to the code or the repository and redo the steps above.
+
 ### 3. Update Checksums
 
 1. Navigate to the "[Actions](https://github.com/szapp/Ninja/actions)" tab and click on the run with the new version tag
@@ -345,18 +362,19 @@ After completing all the steps above, continue on GitHub in the repository
 
 ### 4. Update Spine
 
-1. Download the binaries from the [new GitHub release](https://github.com/szapp/Ninja/releases).
-2. Open Spine and navigate to the tab "Entwickler" in the top menu and open the "Management" dialog (CTRL+M).
-3. Select Ninja and then click on the tab "Moddateien".
-4. Click the Plus "+" and add the Ninja.dll and Bugslayer.dll. Enter "System" in the directory prompt.
-5. Click on "Hochladen" to upload the files.
-6. Adjust the version number above and press "Absicken".
-7. In the dialog copy the English changelog from the GitHub Wiki. Format: just the bullet points prefixed with "-".
-8. Adjust the checkmark to mark as game save compatible.
-9. Use the dropdown menu to also add a German changelog.
-10. Submit the new release.
-11. Double check the new release by exiting out of Spine and restarting it. It should prompt for an update.
-12. Run the game, start a new game, and verify the version by typing `bmarvinb` <kbd>F2</kbd> `ninja` <kbd>Enter</kbd>.
+1. Download the setup from the [new GitHub release](https://github.com/szapp/Ninja/releases).
+2. Use 7zip to unpack the binaries Ninja.dll and BugslayerUtil.dll from the setup.
+3. Open Spine and navigate to the tab "Entwickler" in the top menu and open the "Mnagement" dialog (CTRL+M).
+4. Select Ninja and then click on the tab "Moddateien".
+5. Click the Plus "+" and add the Ninja.dll and Bugslayer.dll. Enter "System" in the directory prompt.
+6. Click on "Hochladen" to upload the files.
+7. Adjust the version number above and press "Absicken".
+8. In the dialog copy the English changelog from the GitHub Wiki. Format: just the bullet points prefixed with "-".
+9. Adjust the checkmark to mark as game save compatible.
+10. Use the dropdown menu to also add a German changelog.
+11. Submit the new release.
+12. Double check the new release by exiting out of Spine and restarting it. It should prompt for an update.
+13. Run the game, start a new game, and verify the version by typing `bmarvinb` <kbd>F2</kbd> `ninja` <kbd>Enter</kbd>.
 
 ### 5. Write release post in WoG
 
