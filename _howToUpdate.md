@@ -235,14 +235,15 @@ The changes (whether releasing a new LeGo version or not) need to be integrated 
     ```bash
     git merge lego/gameversions --no-ff
     ```
-5. Bump version number (increase the triplet) in LeGo.d around line 18, e.g. "N014" to "N015".
-6. Bump the version.
+5. Carefully inspect the changes and adjust what is necessary for compatibility in the Ninja-specific version.
+6. Bump version number (increase the triplet) in LeGo.d around line 18, e.g. "N014" to "N015".
+7. Bump the version.
     ```bash
     git add LeGo.d
     git commit -m "Bump Ninja-specific version number"
     git push
     ```
-7. Push a non-annotated tag, where `XXX` is the version triplet.
+8. Push a non-annotated tag, where `XXX` is the version triplet.
     ```bash
     git tag XXX
     git push origin XXX
