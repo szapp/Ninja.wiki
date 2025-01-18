@@ -290,9 +290,9 @@ Be sure to build Ninja locally to check for built errors and to verify the byte 
 However, if the current major version is 9 (e.g. 3.9.16), then the base version bump needs to be manually prepared:
 
 1. Navigate to the directory "Ninja" in the terminal.
-2. Enter `git pull` to make sure the local files are up-to-date.
+2. Make sure the local files are up-to-date.
     ```bash
-    git push
+    git pull
     ```
 3. Increment the base version and set the major version to -1 (not 0!) in metadata. For an example, see this
    [commit](https://github.com/szapp/Ninja/commit/0956f934364904f00a7b8b51acdb03b015b2277c).
