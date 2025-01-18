@@ -19,7 +19,10 @@ The versioning is completely automated by the GitHub workflow "release" in the
 
 # Release a new Ninja version
 
-Walk through this check list in the specific chronological order.
+Walk through this check list in the specific chronological order.  
+&nbsp;
+
+<table><td>
 
 **Contents**  
 
