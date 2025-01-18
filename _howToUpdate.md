@@ -21,6 +21,24 @@ The versioning is completely automated by the GitHub workflow "release" in the
 
 Walk through this check list in the specific chronological order.
 
+**Contents**  
+
+[Are there changes in Ikarus?](#are-there-changes-in-ikarus)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Update changes for all game versions](#update-changes-for-all-game-versions)  
+&nbsp;&nbsp;&nbsp;&nbsp;[If a new version is to be released](#if-a-new-version-is-to-be-released-for-ikarus)  
+[Are there changes in LeGo?](#are-there-changes-in-lego)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Update changes for all game versions](#update-changes-for-all-game-versions-1)  
+&nbsp;&nbsp;&nbsp;&nbsp;[If a new version is to released](#if-a-new-version-is-to-be-released-for-lego)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Integrate changes into Ninja-specific LeGo scripts](#integrate-changes-into-ninja-specific-lego-scripts)  
+[Are there changes in Ikarus or LeGo?](#are-there-changes-in-ikarus-or-lego)  
+[Are there changes in Ninja?](#are-there-changes-in-ninja)  
+[Release Ninja](#release-ninja)  
+&nbsp;&nbsp;&nbsp;&nbsp;[1. Adjust the changelog](#1-adjust-the-changelog)  
+&nbsp;&nbsp;&nbsp;&nbsp;[2. Trigger the version bump and automatic release](#2-trigger-the-version-bump-and-automatic-release)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3. Update Checksums](#3-update-checksums)  
+&nbsp;&nbsp;&nbsp;&nbsp;[4. Update Spine](#4-update-spine)  
+&nbsp;&nbsp;&nbsp;&nbsp;[5. Write release post in WoG](#5-write-release-post-in-wog)</td></table>
+
 ## Are there changes in Ikarus?
 
 ### Update changes for all game versions
@@ -44,7 +62,7 @@ Walk through this check list in the specific chronological order.
     git push
     ```
 
-### If a new version is to released for Ikarus continue with these steps.
+### If a new version is to be released for Ikarus
 
 1. Checkout the master branch.
     ```bash
@@ -132,7 +150,7 @@ Ikarus does not require a Ninja-specific version. Hence there are no further ste
     git push
     ```
 
-### If a new version is to released for LeGo continue with these steps.
+### If a new version is to be released for LeGo
 
 1. Checkout the dev branch.
     ```bash
