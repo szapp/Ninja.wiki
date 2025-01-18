@@ -34,7 +34,7 @@ The in-game console, as well as the zSpy, provides the CRC32 checksum for compar
 
 &nbsp;   | Version       | Build               | CRC32
 -------: | ------------- | ------------------- | ----------
-&#x2794; | **3.1.16**    | TBA                 | 0x1BA44404
+&#x2794; | **3.1.16**    | 2025-01-18 20:19:41 | 0x1BA44404
 &nbsp;   | ~3.1.15~      | 2024-09-06 15:02:00 | 0x139CBF57
 &nbsp;   | ~3.0.15~      | 2024-09-06 10:58:17 | 0x1DF05152
 &nbsp;   | ~2.9.15~      | 2024-06-10 19:29:08 | 0x1A4B4BEE
