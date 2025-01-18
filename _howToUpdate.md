@@ -35,7 +35,7 @@ Walk through this check list in the specific chronological order.
     ```
 4. Merge the upstream changes into the local branch.
     ```bash
-    git merge lego/gameversions --no-ff`
+    git merge lego/gameversions --no-ff
     ```
 5. Bump version number (increase the triplet) in LeGo.d around line 18, e.g. "N014" to "N015".
 6. Bump the version.
