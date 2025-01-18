@@ -1,3 +1,7 @@
+### v3.1.16: TBA
+* Support the [latest version of Ikarus](https://github.com/Lehona/Ikarus/releases/tag/v1.2.3)
+* Support the [latest version of LeGo](https://github.com/Lehona/LeGo/releases/tag/v2.9.0)
+
 ### v3.1.15: Sep 6, 2024
 * Revert invalid-spell-fix partially to avoid critical bug
 
