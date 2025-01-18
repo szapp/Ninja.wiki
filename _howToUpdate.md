@@ -21,14 +21,178 @@ The versioning is completely automated by the GitHub workflow "release" in the
 
 Walk through this check list in the specific chronological order.
 
+# Are there changes in Ikarus?
+
+1. Navigate to the directory "Ikarus" in the terminal.
+2. Pull the latest changes from the branches master and gameversions.
+    ```bash
+    git checkout master
+    git pull
+    git checkout gameversions
+    git pull
+    ```
+3. Merge the latest changes from master into the gameversions branch.
+    ```bash
+    git merge master --no-ff
+    ```
+4. If any changes are merged (i.e. the branches are not on par), copy them to the two extra Gothic file trees.
+5. Also check for any memory or class dependent changes that need to be ported to the two extra Gothic binaries.
+6. Once the gameversions branch cleaned and is up-to-date with the master branch, push the changes.
+    ```bash
+    git push
+    ```
+
+If a new version is to released for Ikarus continue with these steps.
+
+1. Checkout the master branch.
+    ```bash
+    git checkout master
+    ```
+2. Bump the version number in Ikarus.d around lines 6 **and** 149 and commit and push the changes.
+    ```bash
+    git add Ikarus.d
+    git commit -m "Bump version number"
+    git push
+    ```
+3. Add an annotated tag to the commit.
+    ```bash
+    git tag -a v1.2.X
+    ```
+   This will open the default editor (or vim). There, add bullet points to summarize the version. This is how it was
+   handled for the previous versions of Ikarus.
+    ```
+    Ikarus 1.2.X
+
+     - Commit messages
+     - of this
+     - version
+    ```
+4. Push the tag to the repository.
+    ```bash
+    git push origin v1.2.X
+    ```
+5. Now merge the version bump into the gameversions branch.
+    ```bash
+    git checkout gameversions
+    git merge master --no-ff
+    git push
+    ```
+6. On GitHub navigate to the [releases page](https://github.com/Lehona/Ikarus/releases) and download the zip-archive of
+   the previous release. Prepare a new zip-archive just like it.
+7. On the [releases page](https://github.com/Lehona/Ikarus/releases) click "Draft a new release" and select the new tag
+   in the dropdown menu "Choose a tag". Upload the zip archive and press "Publish release" without specifying a title or
+   body.
+8. Write a release post in the [Ikarus thread](https://forum.worldofplayers.de/forum/threads/1299679).
+   Follow this template.  
+   Title:
+    ```
+    Ikarus 1.2.3
+    ```
+   Body (be sure to replace all occurrences of "1.2.X" and replace the bullet points with a German changelog):
+    ```
+    Über die letzten Jahre haben sich einige Ausbesserungen an Ikarus angesammelt und wir möchten Version [b]1.2.X[/b] vorstellen. Größtenteils handelt es sich um interne Verbesserungen um seltenen Abstürzen entgegen zu wirken, kleine Fehler auszumerzen oder die Kompatibilität zu erhöhen.
+
+    Folgende Verbesserungen wurden eingebaut (click [url=https://github.com/Lehona/Ikarus/releases/tag/v1.2.X]here[/url] for English):[LIST][*]Stichpunkt 1
+    [*]Stickpunkt 2
+    [*]Stichpunkt 3[/LIST]Für die Arbeite mit Ikarus ändert sich dadurch nichts. Aufgrund der vielen Fixes ist die Aktualisierung sehr zu empfehlen.
+
+    Heruntergeladen können die Skripte zu [b]Ikarus 1.2.X[/b] hier: [url]https://github.com/Lehona/Ikarus/releases/tag/v1.2.X[/url]
+
+    Vielen Dank an alle, die vor und hinter den Kulissen an den Korrekturen mitgearbeitet haben.
+
+    Ich würde an dieser Stelle einen Moderatoren bitten, den Einleitungspost vom Ikarus-Thread mit dem Download-Link zur Version 1.2.3 zu ergänzen. Vielen Dank!
+    ```
+
+Ikarus does not require a Ninja-specific version. Hence there are no further steps to integrate it.
+
 ## Are there changes in LeGo?
 
-If there is in fact an entirely new Ikarus or LeGo *version*, these should be released first.
-The version number should be adjusted, a new GitHub release published and a new release post
-written in the World of Players forum.
+1. Navigate to the directory "LeGo" in the terminal.
+2. Pull the latest changes from the branches stable, dev, and gameversions.
+    ```bash
+    git checkout dev
+    git pull
+    git checkout stable
+    git pull
+    git checkout gameversions
+    git pull
+    ```
+3. Merge the latest changes from dev into the gameversions branch.
+    ```bash
+    git merge dev --no-ff
+    ```
+4. If any changes are merged (i.e. the branches are not on par), copy them to the two extra Gothic file trees.
+5. Also check for any memory or class dependent changes that need to be ported to the two extra Gothic binaries.
+6. Once the gameversions branch cleaned and is up-to-date with the dev branch, push the changes.
+    ```bash
+    git push
+    ```
 
-If possible, an update of Ninja just follow right after on the same day to minimize the time
-that these diverge.
+If a new version is to released for LeGo continue with these steps.
+
+1. Checkout the dev branch.
+    ```bash
+    git checkout dev
+    ```
+2. Bump the version number in LeGo.d around line 16 and commit and push the changes.
+    ```bash
+    git add LeGo.d
+    git commit -m "Bump version number"
+    git push
+    ```
+3. Merge the version bump into the stable branch.
+    ```bash
+    git checkout stable
+    git merge dev --no-ff
+    git push
+    ```
+3. Add an annotated tag to the commit.
+    ```bash
+    git tag -a v2.X.X -m "LeGo 2.X.X"
+    ```
+4. Push the tag to the repository.
+    ```bash
+    git push origin v2.X.X
+    ```
+5. Now merge the version bump into the gameversions branch.
+    ```bash
+    git checkout gameversions
+    git merge dev --no-ff
+    git push
+    ```
+6. On GitHub navigate to the [releases page](https://github.com/Lehona/LeGo/releases) and download the 7z-archive of the
+   previous release. Prepare a new 7z-archive just like it, including the textures.
+7. On the [releases page](https://github.com/Lehona/LeGo/releases) click "Draft a new release" and select the new tag in
+   the dropdown menu "Choose a tag" and follow this template.  
+   Release title:
+    ```
+    LeGo 2.X.X
+    ```
+   Body (drop/adjust commit messages. Contributors are mentioned elsewhere):
+    ```
+    - commit message 1
+    - commit message 2
+    - commit message 3
+    ```
+   Upload the 7z-archive and press "Publish release".
+8. Write a release post in the [LeGo thread](https://forum.worldofplayers.de/forum/threads/1505251).
+   Follow this template.  
+   Title: None  
+   Body (be sure to replace all occurrences of "2.X.X" and replace the bullet points with a German changelog):
+    ```
+    [size=3][url=https://github.com/Lehona/LeGo/releases/tag/v2.X.X]LeGo 2.X.X[/url][/size]
+
+    [LIST]
+    [*][b]Wichtige Änderung 1[/b]
+    [*][b]Wichtige Änderung 2[/b]
+    [*][b]Wichtige Änderung 3 (Dank an XXXXXX)[/b]
+    [*]Weitere Änderung 1
+    [*]Weitere Änderung 2 (Dank an XXXXXX)
+    [*]Weitere Änderung 3
+    [/list]
+    ```
+
+The changes (whether releasing a new LeGo version or not) need to be integrated into the Ninja-specific LeGo scripts.
 
 1. Navigate to the directory "NinjaLeGo" in the terminal.
 2. Make sure the correct branch is selected and up-to-date.
