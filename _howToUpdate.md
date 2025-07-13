@@ -5,13 +5,13 @@ minor version.
 
 - The minor version reflects the Ninja-specif LeGo version also found in `LeGo.d`.
 - The major version reflects changes in the Ninja code itself.
-- The base version holds no meaning and increases after the major version reaches 9.
+- The base version holds no meaning and increases after the major version reaches 9. Alternatively it may signify breaking changes.
 
 For technical reasons, the base and major version cannot exceed single digits. That means a major version 9 forces a
 base version bump on the next major update and a reset of the major version to 0. Unlike the majors version, the minor
 version (Ninja-specific LeGo version) increments without ever resetting.
 
-The versioning is completely automated by the GitHub workflow "release" in the
+The versioning is semi-automated by the GitHub workflow "release" in the
 [szapp/Ninja](https://github.com/szapp/Ninja) repository with the two exceptions.
 
 1. The Ninja-specific LeGo triplet has to be maintained in the LeGo scripts, see steps below.
@@ -60,7 +60,7 @@ Walk through this check list in the specific chronological order.
     ```
 4. If any changes are merged (i.e. the branches are not on par), copy them to the two extra Gothic file trees.
 5. Also check for any memory or class dependent changes that need to be ported to the two extra Gothic binaries.
-6. Once the gameversions branch cleaned and is up-to-date with the master branch, push the changes.
+6. Once the gameversions branch is cleaned and is up-to-date with the master branch, push the changes.
     ```bash
     git push
     ```
@@ -129,7 +129,7 @@ Walk through this check list in the specific chronological order.
     Ich würde an dieser Stelle einen Moderatoren bitten, den Einleitungspost vom Ikarus-Thread mit dem Download-Link zur Version 1.2.3 zu ergänzen. Vielen Dank!
     ```
 
-Ikarus does not require a Ninja-specific version. Hence there are no further steps to integrate it.
+Ikarus does not require a Ninja-specific version. Hence there are no further steps to integrate it, aside from the instructions further below.
 
 ## Are there changes in LeGo?
 
@@ -260,7 +260,7 @@ The changes (whether releasing a new LeGo version or not) need to be integrated 
 
 ## Are there changes in Ikarus or LeGo?
 
-1. Navigate to the directory "NinjaScripts" in the terminal.
+1. Navigate to the directory "Toolkit" in the terminal.
 2. Make sure the latest changes are reflected locally.
     ```bash
     git pull
@@ -275,6 +275,32 @@ The changes (whether releasing a new LeGo version or not) need to be integrated 
     git commit -am "Update Ikarus/LeGo"
     git push
     ```  
+5. The new Toolkit version is release by adding a new annotated tag based on the Ninja-specific LeGo version, e.g. "16.0":
+    ```bash
+    git tag -a vXXX.0 -m "Version XXX.0"
+    git push origin vXXX.0
+    ```
+   This will trigger the Github release and deployment to Steam automatically.
+6. Write a brief release post in the [Toolkit thread](https://forum.worldofplayers.de/forum/threads/1632399).
+   Follow this template.  
+   Title: Version XXX
+   Body (be sure to replace all occurrences of "XXX"):
+    ```
+    [size=3][url=https://github.com/szapp/Toolkit/releases/tag/vXXX.0]Toolkit XXX[/url][/size]
+
+    Die neusten Änderungen von Ikarus und LeGo sind kompatibel für modular Mods aufgenommen worden.
+
+    Aktueller Download über [Spine](https://clockwork-origins.com/spine/), im Steam Workshop von [Gothic 1](https://steamcommunity.com/sharedfiles/filedetails/?id=3524697500) und [Gothic 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3524696788) oder auf [GitHub](https://github.com/szapp/Toolkit/releases).
+    ```
+7. Finally upload the new version to Spine
+  1. Download the and unzip the generated release from GitHub to obtain the Toolkit.vdf.
+  2. Open Spine and navigate to the tab "Entwickler" in the top menu and open the "Mnagement" dialog (CTRL+M).
+  3. Select Ninja and then click on the tab "Moddateien".
+  4. Click the Plus "+" and add the Toolkit.vdf. Enter "Data" in the directory prompt.
+  5. Click on "Hochladen" to upload the files.
+  6. Adjust the version number above and press "Abschicken".
+  7. In the dialog adjust the checkmark to mark as game save compatible but leave the release notes empty.
+  8. Double check the new release by exiting out of Spine and restarting it. It should prompt for an update.
 
 ## Are there changes in Ninja?
 
@@ -287,7 +313,7 @@ Be sure to build Ninja locally to check for built errors and to verify the byte 
    make
    ```
 
-However, if the current major version is 9 (e.g. 3.9.16), then the base version bump needs to be manually prepared:
+If the current major version is 9 (e.g. 3.9.16), then the base version bump needs to be manually prepared:
 
 1. Navigate to the directory "Ninja" in the terminal.
 2. Make sure the local files are up-to-date.
@@ -315,26 +341,42 @@ After completing all the steps above, continue on GitHub in the repository
 2. Edit the page and add a section at the top with the next expected version and correct date format.
 3. Add the changes mimicking the format of the previous changelogs.
 
-### 2. Trigger the version bump and automatic release
+### 2. Trigger the version bump and release preparation
 
 1. Navigate to the "[Actions](https://github.com/szapp/Ninja/actions)" tab and click on
    "[release](https://github.com/szapp/Ninja/actions/workflows/release.yml)" in the left navigation pane.
 2. In the appearing banner click on "Run workflow".
 3. For changes in Ninja select "Yes", if only updating Ikarus/LeGo select "No" for and click "Run workflow".
-4. The workflow bumps the version number and release year in metadata in a commit and triggers the build workflow.
-5. The secondary workflow builds Ninja, creates a GitHub release and deploys it in the Steam workshop automatically.
-6. The GitHub release is created as a draft and is not published yet. The binaries are already attached.
-7. Before publishing the release, edit the previous release and un-comment the outdated note at the top.
-8. Copy the old release notes to the new release draft, update them and publish the release. Mind to update the links.
+   A prior dry-run can help to confirm the correct version number by inspecting the workflow run summary output.
+4. The workflow bumps the version number and release year in metadata in a commit.
+5. It then drafts a release.
+6. In order to build a signed release, pull the changes (the version bump commit) locally.
+    ```bash
+    git pull
+    ```
+7. Start the Certum software "SimplySign Desktop" which should start in the tray.
+8. Right click on the tray icon and select "Connect to SimplySign".
+9. Enter the token obtained from the SimpySign app on the phone. This will load and activate the certificate.
+10. Open the "Developer Command Prompt for VS 2022" (or similar year) as it contains the signtool.
+11. Navigate back to the Ninja directory and run the build command. Remake may be useful to ensure a clean start.
+    ```CMD
+    make remake
+    ```
+12. This will build and sign all DLLs and the setup as well as the packaged uninstall executable.
+13. The GitHub release draft is not published yet.
+14. Before publishing the release, edit the previous release and un-comment the outdated note at the top.
+15. Edit the release draft and attach the freshly built Ninja-X.X.XX.exe.
+16. Publishing the release triggers the deploy workflow which deploys Ninja to the Steam workshop automatically,
+    runs a Virus Total report, and adds a link to that to the release notes.
 
 > [!Note]
-> Should the automatic build fail, that's absolutely no problem. To try again, follow these steps.
+> Should the automatic version bump fail, that's absolutely no problem. To try again, follow these steps.
 > 1. Navigate to the directory "Ninja" in the terminal.
 > 2. Pull the automatically created bump commit and the new tag.
 >     ```bash
 >     git pull
 >     ```
-> 3. Delete the new tag both locally and on the remote.
+> 3. Delete the new tag both locally and on the remote, if any where created.
 >     ```bash
 >     git tag -d vX.X.XX
 >     git push origin :vX.X.XX
@@ -346,15 +388,14 @@ After completing all the steps above, continue on GitHub in the repository
 
 ### 3. Update Checksums
 
-1. Navigate to the "[Actions](https://github.com/szapp/Ninja/actions)" tab and click on the run with the new version tag
-   (should be the first or second one).
-2. In the bottom of the summary, copy the CRC32 of Ninja.dll and the SHA-256 of the setup in the annotations.
-3. Navigate to the "[Wiki](https://github.com/szapp/Ninja/wiki)" tab again and find the
+1. Obtain the CRC32 hash of the Ninja.dll and the SHA-256 hash of the setup in your local build directory.
+   Tools like 7zip offer context menus that show these checksums.
+2. Navigate to the "[Wiki](https://github.com/szapp/Ninja/wiki)" tab again and find the
    [Checksums page](https://github.com/szapp/Ninja/wiki/Checksums).
 4. Edit the page to add new rows at the top of the setup and in-game sections.
 5. Strike through the outdated checksums below.
 6. Add the respective checksums copied previously.
-7. For the In-Game secion, obtain the build date and time from the zSpy when running the new Ninja version as follows.  
+7. For the In-Game section, obtain the build date and time from the zSpy when running the new Ninja version as follows.  
 8. Since by now Ninja is already released on Steam, it is easiest to open Steam and let it update the workshop item.
 9. Then run Gothic through the Steam workshop launcher (workshop beta). The zSpy should start logging.
 10. Terminate Gothic and scroll up in the zSpy to find the build information of Ninja.
@@ -368,7 +409,7 @@ After completing all the steps above, continue on GitHub in the repository
 4. Select Ninja and then click on the tab "Moddateien".
 5. Click the Plus "+" and add the Ninja.dll and Bugslayer.dll. Enter "System" in the directory prompt.
 6. Click on "Hochladen" to upload the files.
-7. Adjust the version number above and press "Absicken".
+7. Adjust the version number above and press "Abschicken".
 8. In the dialog copy the English changelog from the GitHub Wiki. Format: just the bullet points prefixed with "-".
 9. Adjust the checkmark to mark as game save compatible.
 10. Use the dropdown menu to also add a German changelog.
