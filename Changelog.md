@@ -1,3 +1,9 @@
+### v4.0.16: Jul 13, 2025
+* Roll back reproducible builds
+* Remove VDF extraction of on-demand resources
+* Remodel build process
+* Incorporate code signing
+
 ### v3.1.16: Jan 18, 2025
 * Support the [latest release version of Ikarus](https://github.com/Lehona/Ikarus/releases/tag/v1.2.3)
 * Support the [latest release version of LeGo](https://github.com/Lehona/LeGo/releases/tag/v2.9.0)
