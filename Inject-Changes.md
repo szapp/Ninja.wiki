@@ -70,6 +70,7 @@ To prevent the unintentional overwriting of Daedalus symbols, a patch should avo
 --: | --:
 <code><b>PatchName_</b>VariableName</code> | *weak compatibility*
 <code><b>Patch_PatchName_</b>VariableName</code> |  *strong compatibility*
+<code><b>Mod_PatchName_</b>VariableName</code> |  *strong compatibility*
 | | |
 
 This is not necessary for *local* symbols, i.e. symbols defined *within* the scope of a function, class, prototype or instance, as their internal name is represented as `parentName.variableName`. If the name of the parent symbol follows the convention, the name of the child symbol will be unique as well.
