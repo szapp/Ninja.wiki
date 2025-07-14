@@ -1,3 +1,6 @@
+### v4.1.16: Jul 14, 2025
+* Improve fatal error messages with clearer instructions and web links.
+
 ### v4.0.16: Jul 13, 2025
 * Roll back reproducible builds
 * Remove VDF extraction of on-demand resources
