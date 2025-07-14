@@ -16,7 +16,9 @@ video game series Gothic.
 [![Steam Gothic 2](https://img.shields.io/badge/steam-Gothic%202-2a3f5a?logo=steam&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2786910489)
 
 This page of the documentation outlines the chapters relevant for players.  
-The complete table of contents can be found [[here|Home#wiki-content]].  
+The complete table of contents can be found [[here|Home#wiki-content]].
+
+Looking for [Toolkit](https://github.com/szapp/Toolkit)?  
 &nbsp;</div>
 
 <div align="center">
